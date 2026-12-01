@@ -1,0 +1,24 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Licence policy of this tree (checked by scripts/check_licence.py, rule L6).
+# Our files are GPL-3.0-or-later; files copied or derived from an upstream that grants
+# version 3 only are GPL-3.0-only (docs/PROVENANCE.md). The one file derived from Mbed TLS,
+# mimc/src/util/mimc_des.c, is Apache-2.0 AND GPL-3.0-or-later.
+license:
+  main: gpl-3.0-or-later
+  additional:
+    - gpl-3.0-only
+    - apache-2.0
+  report_missing: true
+  category: Copyleft
+copyright:
+  check: true
+  line: "Copyright 2026 Majid Ahmed"
+exclude:
+  extensions:
+    - html
+    - rst
+    - cfg
+  langs:
+    - HTML

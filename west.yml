@@ -1,0 +1,35 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# West manifest of the nfc-stack line of mimc (NCS workspace root, nRF Connect SDK v3.4.1).
+# The radios are driven by zephyr-nfc-stack (Zephyr module nfc_stack). The two former
+# driver modules (zephyr-pn7160, nfc-st25r3916) are not part of this workspace: they define
+# the same devicetree compatibles as nfc-stack.
+# zephyr-nfc-stack is pinned to a full SHA (its public API frozen at 1.0.0, CHANGELOG.md: the error table of include/nfc_stack/errors.h, the FAULT
+# state of stack.h, the types of include/nfc_stack/types.h).
+# Building in an NCS install that still has the two former modules: pass a ZEPHYR_MODULES
+# list without them (docs/BUILD_AND_TEST.md).
+
+manifest:
+  version: "0.13"
+
+  self:
+    path: .
+
+  remotes:
+    - name: ncs
+      url-base: https://github.com/nrfconnect
+
+  defaults:
+    remote: ncs
+
+  projects:
+    - name: nrf
+      repo-path: sdk-nrf
+      revision: v3.4.1
+      import: true
+
+    - name: zephyr-nfc-stack
+      url: https://github.com/majid-0/zephyr-nfc-stack
+      revision: 70858127de4630f196abdd2ed26b6ffd77c09145
+      path: modules/zephyr-nfc-stack

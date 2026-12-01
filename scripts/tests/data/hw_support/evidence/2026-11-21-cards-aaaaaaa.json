@@ -1,0 +1,52 @@
+{
+ "cases": {
+  "card-clone:cards/tag1.nfc@-,dk0/0": {
+   "card_label": "tag1",
+   "case_kind": "card-clone",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "card-replay:cards/tag1.nfc@dk0/1,dk0/0": {
+   "card_label": "tag1",
+   "case_kind": "card-replay",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "card-verify:cards/tag1.nfc@dk0/1,dk0/0": {
+   "card_label": "tag1",
+   "case_kind": "card-verify",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/Ntag215.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  }
+ },
+ "commit": "aaaaaaa1",
+ "date": "2026-11-21",
+ "profile": "cards",
+ "radios": {
+  "dk0/0": "nfc-st25r",
+  "dk0/1": "nfc-ce",
+  "dk0/2": "nfc-pn7160"
+ },
+ "schema": 1
+}

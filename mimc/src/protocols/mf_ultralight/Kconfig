@@ -1,0 +1,54 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_MF_ULTRALIGHT
+	bool "MIFARE Ultralight / NTAG21x"
+	default y
+	depends on MIMC_ISO14443_3A
+	depends on ENTROPY_HAS_DRIVER || TEST_RANDOM_GENERATOR
+	help
+	  Ultralight / NTAG card model, ".nfc" line loader, reader and card
+	  emulation (child of ISO14443-3A). Ultralight C authentication draws
+	  RndA (reader) and RndB (card) from sys_csrand_get(), so a CSPRNG is
+	  required: an entropy driver (Zephyr then picks a hardware or PSA
+	  CSPRNG), or CONFIG_TEST_RANDOM_GENERATOR in tests (Zephyr then
+	  picks CONFIG_TEST_CSPRNG_GENERATOR, which is not secure).
+
+if MIMC_MF_ULTRALIGHT
+
+config MIMC_MF_ULTRALIGHT_I2C_2K
+	bool "NTAG I2C 2K / NTAG I2C Plus 2K (492-page model)"
+	default n
+	help
+	  Read and emulate the two NTAG I2C 2K types whole (485 pages for the
+	  first generation, 492 for Plus). The card is read through the C2
+	  sector select (sectors 0 and 1, 256 tags each), like the 1K types.
+
+	  Costs RAM: the model page array grows from 256 to 492 pages (+944 B
+	  per struct mf_ultralight_data and per struct mimc_card), and the
+	  largest ".nfc" text grows from about 5.9 KB to about 11.5 KB, so
+	  MIMC_STORAGE_RAM_SLOT_SIZE defaults to 12288. Off: a 2K card's
+	  GET_VERSION maps to the generic Ultralight type (Origin) and its
+	  first 16 pages are read, exactly as before this option existed.
+
+config MIMC_MF_ULTRALIGHT_MAX_PAGES
+	int "Pages held by struct mf_ultralight_data"
+	default 492 if MIMC_MF_ULTRALIGHT_I2C_2K
+	default 256
+	range 492 510 if MIMC_MF_ULTRALIGHT_I2C_2K
+	range 16 510
+	help
+	  Size of the page array in the card model (4 bytes per page). 256
+	  holds every type except the I2C 2K pair (Plus 2K: 492 pages). A
+	  larger card is read partially (pages_read < pages_total). A card
+	  whose access pages (config pages, or UL-C pages 42..47) lie beyond
+	  this size is not emulated (mf_ultralight_listener_begin: -ENOTSUP,
+	  MF_UL_LISTENER_OFF).
+
+# Log level of the MIFARE Ultralight listener (module mimc_protocols_mf_ul, registered in mf_ultralight_listener.c) (Zephyr's template: CONFIG_MIMC_MF_ULTRALIGHT_LOG_LEVEL,
+# default LOG_DEFAULT_LEVEL). Never logs a password, PACK, key or card data.
+module = MIMC_MF_ULTRALIGHT
+module-str = mimc Ultralight
+source "subsys/logging/Kconfig.template.log_config"
+
+endif # MIMC_MF_ULTRALIGHT

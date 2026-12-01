@@ -1,0 +1,12 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_SLIX
+	bool "NXP SLIX (ICODE SLIX, SLIX-S, SLIX-L, SLIX2)"
+	default y
+	depends on MIMC_ISO15693_3
+	help
+	  SLIX card model, stack reader and card-emulation filter (child of
+	  ISO15693-3): NXP system information, signature read, listener
+	  password and privacy replay. Nothing is unlocked or verified. The
+	  listener is built only with MIMC_ISO15693_3_EMULATION.

@@ -1,0 +1,10 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * loyalty_card on the nRF54LM20 DK: both readers are nfc-stack radios, the ST25R3916B on spi21
+ * (nfc-radio0) and the PN7160 on i2c22 (nfc-radio1). The sample uses radio 0; the
+ * scenario ending in .pn7160 swaps the two (nfcs_lm20_dk_pn7160_first.overlay).
+ */
+
+#include "../../../boards/overlays/nfcs_lm20_dk_readers.overlay"

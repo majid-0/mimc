@@ -1,0 +1,16 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+sample:
+  name: classic_bench
+  description: Read-only MIFARE Classic bench check on ST25R3916B, PN7160 and NFCT
+tests:
+  sample.classic_bench.lm20dk:
+    build_only: true
+    tags:
+      - mimc
+      - nfc_radios
+    platform_allow:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    integration_platforms:
+      - nrf54lm20dk/nrf54lm20b/cpuapp

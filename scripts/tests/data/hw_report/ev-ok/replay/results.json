@@ -1,0 +1,131 @@
+{
+ "schema_version": 2,
+ "meta": {
+  "started": "2026-11-20 10:00:00",
+  "started_epoch": 1000.0,
+  "ended": "2026-11-20 10:05:00",
+  "ended_epoch": 1300.0,
+  "partial": false,
+  "commit": "0123abcd",
+  "argv": [],
+  "rules_file": "~/rules.toml",
+  "rules_sha256": null,
+  "radios": {
+   "dk0/0": {
+    "name": "nfc-st25r"
+   },
+   "dk0/1": {
+    "name": "nfc-ce"
+   },
+   "dk0/2": {
+    "name": "nfc-pn7160"
+   }
+  },
+  "profile": "cards",
+  "stage": null
+ },
+ "results": [
+  {
+   "fixture": "cards/tag1.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/1",
+   "reader": "dk0/0",
+   "kind": "card-replay",
+   "case_kind": "card-replay",
+   "verdict": "PASS",
+   "summary": "identical",
+   "t_start": 1010.0,
+   "t_end": 1020.0,
+   "known": null,
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "timings": {
+    "total": 1.0
+   },
+   "notes": [],
+   "card_label": "tag1",
+   "device_verify": "equal",
+   "card_changed": false,
+   "diffs": [
+    "read-back: Page 4 differs"
+   ]
+  },
+  {
+   "fixture": "cards/tag1.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/1",
+   "reader": "dk0/0",
+   "kind": "card-verify",
+   "case_kind": "card-verify",
+   "verdict": "PASS",
+   "summary": "verified",
+   "t_start": 1030.0,
+   "t_end": 1040.0,
+   "known": null,
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "timings": {
+    "total": 1.0
+   },
+   "notes": [],
+   "card_label": "tag1",
+   "device_verify": "different",
+   "card_changed": false
+  },
+  {
+   "fixture": "type4/Type4_1200.nfc",
+   "proto": "Type 4 Tag",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "kind": "read",
+   "case_kind": "read",
+   "verdict": "PASS-EXPECTED",
+   "summary": "expected",
+   "t_start": 1100.0,
+   "t_end": 1110.0,
+   "known": null,
+   "repeats": {
+    "runs": 3,
+    "pass": 3,
+    "bad": []
+   },
+   "timings": {
+    "total": 1.0
+   },
+   "notes": []
+  },
+  {
+   "fixture": "flipper_ours/Ntag215.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "kind": "write",
+   "case_kind": "write",
+   "verdict": "FAIL-WRITE",
+   "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..129 written",
+   "t_start": 1200.0,
+   "t_end": 1210.0,
+   "known": null,
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": [
+     {
+      "verdict": "FAIL-WRITE",
+      "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..129 written"
+     }
+    ]
+   },
+   "timings": {
+    "total": 1.0
+   },
+   "notes": []
+  }
+ ]
+}

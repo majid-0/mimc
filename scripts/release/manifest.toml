@@ -1,0 +1,116 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The release manifest: what the released tree holds. Read by scripts/check_release_tree.py.
+#
+# ship       the top-level entries a release may hold (R2 fails on any other); an entry
+#            listed here need not exist yet.
+# exclude    paths that never ship (R1): `path` is a glob over the tree-relative path
+#            (`**` crosses directories, `*` does not); `why` says why it is out; `link = true`
+#            marks a document directory whose mention in a shipped file is a dead link (R4).
+# max_file_kb  R3: no shipped file is larger.
+# r4_allow   files that name excluded paths on purpose (not links), each with its reason.
+
+max_file_kb = 1024
+
+ship = [
+  ".checkpatch.conf",
+  ".gitignore",
+  ".readthedocs.yaml",
+  ".reuse",
+  "CHANGELOG.md",
+  "CONTRIBUTING.md",
+  "CREDITS.md",
+  "LICENSE",
+  "LICENSES",
+  "docs/CARD_PRIVACY.md",
+  "README.md",
+  "SECURITY.md",
+  "apps",
+  "boards",
+  "cards",
+  "docs",
+  "license_config.yml",
+  "mimc",
+  "samples",
+  "scripts",
+  "west.yml",
+  "zephyr",
+]
+# `apps` ships until the shell moves to `samples/nfc_shell`; `.readthedocs.yaml` ships (the
+# docs site is built from it).
+
+[[exclude]]
+path = "docs/refactor/**"
+why = "expired design notes"
+link = true
+
+[[exclude]]
+path = "docs/specs/**"
+why = "expired specs"
+link = true
+
+[[exclude]]
+path = "docs/datasheets/**"
+why = "vendor PDFs, not ours to redistribute"
+link = true
+
+[[exclude]]
+path = ".github/**"
+why = "not in the first commit"
+link = true
+
+[[exclude]]
+path = "docs/_build/**"
+why = "build output"
+
+[[exclude]]
+path = "build*/**"
+why = "build output"
+
+[[exclude]]
+path = "**/__pycache__/**"
+why = "Python cache"
+
+[[exclude]]
+path = "**/.DS_Store"
+why = "macOS folder metadata"
+
+[[exclude]]
+path = "cards/keys.local.toml"
+why = "the stripped key bytes of real cards"
+
+[[exclude]]
+path = "cards/.keys.local.toml.tmp"
+why = "temporary copy of the key file"
+
+[[r4_allow]]
+path = "scripts/release/manifest.toml"
+why = "this file: it lists the excluded paths"
+
+[[r4_allow]]
+path = "scripts/tests/test_check_release_tree.py"
+why = "the checker's tests plant excluded paths"
+
+[[r4_allow]]
+path = "scripts/tests/test_release_archive.py"
+why = "the archive tests plant excluded paths in a scratch repository"
+
+[[r4_allow]]
+path = "scripts/stale_rules.toml"
+why = "the S12 and S14 patterns that keep links to the removed documents from coming back"
+
+[[r4_allow]]
+path = "scripts/tests/test_check_stale.py"
+why = "the S12 and S14 tests plant links to the removed documents"
+
+[[r4_allow]]
+path = "scripts/tests/test_support_docs.py"
+why = "asserts the support documents cite no removed document"
+
+[[r4_allow]]
+path = ".gitignore"
+why = "ignore lines for excluded output are not links"
+
+[[r4_allow]]
+path = "docs/PROVENANCE.md"
+why = "the provenance table lists the paths the release leaves out"

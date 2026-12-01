@@ -1,0 +1,66 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * PN7160 on the nRF54LM20 DK (nrf54lm20dk/nrf54lm20b/cpuapp), i2c22, the bus the
+ * three-radio image uses next to the ST25R3916B on spi21.
+ *
+ * i2c21 is the same peripheral as spi21 (0xc7000), which the ST25R3916B uses
+ * (st25r3916b_lm20_spi21.overlay), so a PN7160 on i2c21 can never be in an image
+ * with the ST25R. i2c22 (0xc8000; spi22/uart22 alias it) is unused on the DK.
+ *
+ * Wiring used on 2026-11-17 with the driver's tag_info sample
+ * (it read an ST25TN01K):
+ *   SDA  P1.08 (DK push button 2)
+ *   SCL  P1.09 (DK push button 1)
+ *   IRQ  P1.10, active high
+ *   VEN  P1.11, active high
+ *   I2C address 0x28, 100 kHz, internal pull-ups.
+ * Buffer sizes follow the driver's own boards/overlays/pn7160_i2c.overlay: a PN7160
+ * transfer is 3 + 255 = 258 bytes.
+ *
+ * The node label is pn7160; the app overlay names it as a radio with an alias:
+ *   aliases { nfc-radio0 = &pn7160; };
+ * Disable &button1 and &button2 in that overlay (mimc_lm20_dk_3radio.overlay
+ * does): no gpio-keys driver may configure the bus pins as inputs.
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+&pinctrl {
+	i2c22_default: i2c22_default {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SDA, 1, 8)>,
+				<NRF_PSEL(TWIM_SCL, 1, 9)>;
+			bias-pull-up;
+		};
+	};
+
+	i2c22_sleep: i2c22_sleep {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SDA, 1, 8)>,
+				<NRF_PSEL(TWIM_SCL, 1, 9)>;
+			low-power-enable;
+		};
+	};
+};
+
+&i2c22 {
+	status = "okay";
+	pinctrl-0 = <&i2c22_default>;
+	pinctrl-1 = <&i2c22_sleep>;
+	pinctrl-names = "default", "sleep";
+	clock-frequency = <I2C_BITRATE_STANDARD>;
+	/* PN7160 TML/NCI: max single xfer = 255 payload + 3-byte header = 258 */
+	zephyr,concat-buf-size = <258>;
+	zephyr,flash-buf-max-size = <258>;
+
+	pn7160: pn7160@28 {
+		compatible = "nxp,pn7160";
+		/* Out of Standby: its crystal restart could fail and miss a card (bench 2026-11-28). */
+		nxp,standby-disable;
+		reg = <0x28>;
+		irq-gpios = <&gpio1 10 GPIO_ACTIVE_HIGH>;
+		ven-gpios = <&gpio1 11 GPIO_ACTIVE_HIGH>;
+	};
+};

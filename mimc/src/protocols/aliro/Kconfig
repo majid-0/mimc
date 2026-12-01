@@ -1,0 +1,23 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_ALIRO
+	bool "Aliro (read model and replay)"
+	default y
+	depends on MIMC_ISO14443_4A
+	help
+	  Aliro card model, ".nfc" loader, reader and replaying card
+	  emulation (child of ISO14443-4A). The reader stops after AUTH0; no
+	  key agreement, signature or key derivation exists.
+
+if MIMC_ALIRO
+
+config MIMC_ALIRO_TRANSCRIPT_MAX
+	int "Largest recorded AUTH0 exchange (bytes)"
+	default 512
+	range 128 2048
+	help
+	  Capacity of the transcript in struct aliro_data (the AUTH0
+	  command and response as read).
+
+endif # MIMC_ALIRO

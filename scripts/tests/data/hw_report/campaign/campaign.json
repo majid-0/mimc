@@ -1,0 +1,16 @@
+{
+ "profile": "smoke",
+ "profiles_sha256": "0000",
+ "commit": "0123abcd",
+ "stages": [
+  {
+   "id": "reads",
+   "status": "complete",
+   "planned": [
+    "read:type4/Type4_1200.nfc@dk0/0,dk0/2",
+    "read:type4/Type4_uri.nfc@dk0/0,dk0/2"
+   ],
+   "dir": "reads"
+  }
+ ]
+}

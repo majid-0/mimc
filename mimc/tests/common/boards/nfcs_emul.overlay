@@ -1,0 +1,58 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * zephyr-nfc-stack's emulated readers for the card-model suites (common/nfcs_card), on
+ * mps2/an385 in QEMU: an ST25R3916B (binding st,st25r3916b) on Zephyr's emulated SPI
+ * controller and a PN7160 (binding nxp,pn7160, I2C address 0x28) on Zephyr's emulated I2C
+ * controller, their IRQ and VEN lines on Zephyr's emulated GPIO controller. Use with
+ * nfcs_emul.conf.
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	nfcs_emul_gpio: nfcs-emul-gpio {
+		compatible = "zephyr,gpio-emul";
+		status = "okay";
+		rising-edge;
+		falling-edge;
+		high-level;
+		low-level;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+
+	nfcs_emul_spi: spi@bef20000 {
+		compatible = "zephyr,spi-emul-controller";
+		status = "okay";
+		reg = <0xbef20000 0x1000>; /* a free address: the controller is emulated */
+		clock-frequency = <50000000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		nfcs_emul_st25r: st25r3916b@0 {
+			compatible = "st,st25r3916b";
+			reg = <0>;
+			spi-max-frequency = <10000000>;
+			irq-gpios = <&nfcs_emul_gpio 1 GPIO_ACTIVE_HIGH>;
+			st,supply-mode = "3v3";
+		};
+	};
+
+	nfcs_emul_i2c: i2c@bef10000 {
+		compatible = "zephyr,i2c-emul-controller";
+		status = "okay";
+		reg = <0xbef10000 0x1000>; /* a free address: the controller is emulated */
+		clock-frequency = <100000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		nfcs_emul_pn7160: pn7160@28 {
+			compatible = "nxp,pn7160";
+			reg = <0x28>;
+			irq-gpios = <&nfcs_emul_gpio 2 GPIO_ACTIVE_HIGH>;
+			ven-gpios = <&nfcs_emul_gpio 3 GPIO_ACTIVE_HIGH>;
+		};
+	};
+};

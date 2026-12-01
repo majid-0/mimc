@@ -1,0 +1,147 @@
+{
+ "schema_version": 2,
+ "meta": {
+  "started": "2026-11-20 10:00:00",
+  "started_epoch": 1000.0,
+  "ended": "2026-11-20 10:05:00",
+  "ended_epoch": 1300.0,
+  "partial": false,
+  "commit": "0123abcd",
+  "argv": [],
+  "rules_file": "~/rules.toml",
+  "rules_sha256": null,
+  "radios": {
+   "dk0/0": {
+    "name": "nfc-st25r"
+   },
+   "dk0/2": {
+    "name": "nfc-pn7160"
+   }
+  },
+  "profile": null,
+  "stage": null
+ },
+ "results": [],
+ "sections": {
+  "conformance": [
+   {
+    "id": "st25r_poll_dut",
+    "scenario": "x",
+    "pair": "dk0/0->dk0/1",
+    "verdict": "PASS",
+    "summary": "ok",
+    "counts": {},
+    "cases": [
+     {
+      "name": "test_st25r_poll_dut_wired",
+      "status": "PASS"
+     },
+     {
+      "name": "test_abort_wakes_blocked_wait_event",
+      "status": "PASS"
+     }
+    ],
+    "histogram": null,
+    "findings": [],
+    "twister": "",
+    "log": "",
+    "twister_rc": 0,
+    "run": 1,
+    "case_kind": "conformance",
+    "case_id": "conformance:st25r_poll_dut@dk0/0,dk0/1"
+   },
+   {
+    "id": "st25r_poll_dut",
+    "scenario": "x",
+    "pair": "dk0/0->dk0/1",
+    "verdict": "PASS",
+    "summary": "ok",
+    "counts": {},
+    "cases": [
+     {
+      "name": "test_st25r_poll_dut_wired",
+      "status": "PASS"
+     },
+     {
+      "name": "test_abort_wakes_blocked_wait_event",
+      "status": "PASS"
+     }
+    ],
+    "histogram": null,
+    "findings": [],
+    "twister": "",
+    "log": "",
+    "twister_rc": 0,
+    "run": 2,
+    "case_kind": "conformance",
+    "case_id": "conformance:st25r_poll_dut@dk0/0,dk0/1"
+   },
+   {
+    "id": "nfct_dut",
+    "scenario": "x",
+    "pair": "dk0/1->dk0/0",
+    "verdict": "PASS",
+    "summary": "ok",
+    "counts": {},
+    "cases": [
+     {
+      "name": "test_listen_reply_latency_histogram",
+      "status": "PASS"
+     }
+    ],
+    "histogram": {
+     "reads": 10000,
+     "count": 10000,
+     "min_us": 196,
+     "max_us": 200,
+     "late": 0,
+     "timeouts": 0,
+     "bad": 0,
+     "reselects": 0
+    },
+    "findings": [],
+    "twister": "",
+    "log": "",
+    "twister_rc": 0,
+    "run": 1,
+    "case_kind": "conformance",
+    "case_id": "conformance:nfct_dut@dk0/1,dk0/0"
+   },
+   {
+    "id": "nfct_dut",
+    "scenario": "x",
+    "pair": "dk0/1->dk0/0",
+    "verdict": "UNEXPECTED-SKIP",
+    "summary": "19 pass, 0 fail, 55 expected skip, 1 unexpected skip",
+    "counts": {},
+    "cases": [
+     {
+      "name": "test_listen_reply_latency_histogram",
+      "status": "PASS"
+     },
+     {
+      "name": "test_brand_new_case",
+      "status": "UNEXPECTED-SKIP"
+     }
+    ],
+    "histogram": {
+     "reads": 10000,
+     "count": 10000,
+     "min_us": 198,
+     "max_us": 201,
+     "late": 0,
+     "timeouts": 0,
+     "bad": 0,
+     "reselects": 0
+    },
+    "findings": [],
+    "twister": "",
+    "log": "",
+    "twister_rc": 0,
+    "run": 2,
+    "case_kind": "conformance",
+    "case_id": "conformance:nfct_dut@dk0/1,dk0/0"
+   }
+  ]
+ }
+}

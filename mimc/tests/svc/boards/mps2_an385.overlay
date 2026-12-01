@@ -1,0 +1,64 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * The app services on zephyr-nfc-stack's emulated readers, on mps2/an385 in QEMU: nfc-radio0 is
+ * an ST25R3916B (binding st,st25r3916b) on Zephyr's emulated SPI controller, the radio the
+ * suite's cards are placed on; nfc-radio1 is a PN7160 (binding nxp,pn7160, I2C address 0x28) on
+ * Zephyr's emulated I2C controller, the second radio of the calls that must refuse a second
+ * caller on any radio. Their IRQ and VEN lines are on Zephyr's emulated GPIO controller. Use
+ * with common/boards/nfcs_emul.conf (CMakeLists.txt adds it).
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	aliases {
+		nfc-radio0 = &nfcs_emul_st25r;
+		nfc-radio1 = &nfcs_emul_pn7160;
+	};
+
+	nfcs_emul_gpio: nfcs-emul-gpio {
+		compatible = "zephyr,gpio-emul";
+		status = "okay";
+		rising-edge;
+		falling-edge;
+		high-level;
+		low-level;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+
+	nfcs_emul_spi: spi@bef20000 {
+		compatible = "zephyr,spi-emul-controller";
+		status = "okay";
+		reg = <0xbef20000 0x1000>; /* a free address: the controller is emulated */
+		clock-frequency = <50000000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		nfcs_emul_st25r: st25r3916b@0 {
+			compatible = "st,st25r3916b";
+			reg = <0>;
+			spi-max-frequency = <10000000>;
+			irq-gpios = <&nfcs_emul_gpio 1 GPIO_ACTIVE_HIGH>;
+			st,supply-mode = "3v3";
+		};
+	};
+
+	nfcs_emul_i2c: i2c@bef10000 {
+		compatible = "zephyr,i2c-emul-controller";
+		status = "okay";
+		reg = <0xbef10000 0x1000>; /* a free address: the controller is emulated */
+		clock-frequency = <100000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		nfcs_emul_pn7160: pn7160@28 {
+			compatible = "nxp,pn7160";
+			reg = <0x28>;
+			irq-gpios = <&nfcs_emul_gpio 2 GPIO_ACTIVE_HIGH>;
+			ven-gpios = <&nfcs_emul_gpio 3 GPIO_ACTIVE_HIGH>;
+		};
+	};
+};

@@ -1,0 +1,41 @@
+# editors
+*.swp
+*~
+
+# build
+/build*/
+/scan/
+/doc/_build/
+
+# twister output (any outdir: twister-out, twister-out-*)
+/twister-out*/
+
+# IDE / tooling caches
+.cache/
+__pycache__/
+*.pyc
+
+# local run artifacts (matrix runners, twister/verify logs, reports)
+.nfc_matrix_*
+.p[0-9]*_*.log
+.verify_head_report.txt*
+/Checkpatch.txt
+/LicenseAndCopyrightCheck.txt
+/compliance.xml
+
+# local reference trees (not part of the product repo; see docs/BUILD_AND_TEST.md)
+/hals_temp/
+/flipperzero/
+/aliro/
+
+# cppcheck dumps (scripts/misra-check.sh writes them next to the sources)
+*.dump
+build-suites/
+/out/
+
+# cards: the stripped key bytes of real cards, never committed
+/cards/keys.local.toml
+/cards/.keys.local.toml.tmp
+/docs/_build/
+.worktrees/
+.DS_Store

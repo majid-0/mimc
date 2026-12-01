@@ -1,0 +1,30 @@
+Filetype: Flipper NFC device
+Version: 4
+# Device type can be FeliCa
+Device type: FeliCa
+# UID is common for all formats
+UID: 01 2E 4A 3B 5C 6D 7E 8F
+# FeliCa specific data
+Data format version: 4
+Manufacture id: 01 2E 4A 3B 5C 6D 7E 8F
+Manufacture parameter: 05 01 00 10 00 00 4B 4B
+IC Type: FeliCa Standard RC-S915
+# Felica Standard specific data
+System found: 1
+System 00: 0003 | Key version 0000 |
+Area found: 1
+Area 000: | Code 0000 | End 07FF | Services #000-#001 | Key version 0000 |
+Service found: 2
+Service 000: | Code 090F | Attrib. 0F | Public  | Random | Read Only  | Key version 0000 |
+Service 001: | Code 1008 | Attrib. 08 | Private | Random | Read/Write | Key version 0000 |
+Directory Tree: 
++++ ... are public services
+||| ... are private services
+|- AREA_0000/
+| +- serv_090F
+| |- serv_1008
+
+Public blocks read: 3
+Block 0000: | Service code 090F | Block index 00 | Data: 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F |
+Block 0001: | Service code 090F | Block index 01 | Data: 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F |
+Block 0002: | Service code 090F | Block index 02 | Data: A0 A1 A2 A3 A4 A5 A6 A7 A8 A9 AA AB AC AD AE AF |

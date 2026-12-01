@@ -1,0 +1,17 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_UTIL
+	bool "mimc util layer (frame buffer)"
+	default y
+	help
+	  Static bit/byte frame buffer (mimc_buf) used by every layer.
+
+config MIMC_UTIL_TEST_SUPPORT
+	bool "Util test support (functions only the tests call)"
+	default y
+	depends on ZTEST
+	help
+	  Test-only. Compiles mimc_ndef_build_wifi_wpa2(), which no product code
+	  calls; its declaration is in util/mimc_util_test_support.h. On in every
+	  ZTEST build, never in a product image.

@@ -1,0 +1,45 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_KEYS
+	bool "Keys file (MIFARE Ultralight, UL-C, Classic and MIFARE DESFire keys)"
+	default y
+	depends on MIMC_STORAGE
+	help
+	  mimc_keys_lookup/add/remove/list (<mimc/mimc_keys.h>): the app's keys
+	  file on the storage backend.
+
+if MIMC_KEYS
+
+config MIMC_KEYS_LINE_MAX
+	int "Longest keys-file line (characters)"
+	default 128
+	range 64 256
+	help
+	  One static buffer in keys/ holds one line while the file is streamed.
+	  The longest valid entry is 111 characters ("desfire " + 48 key digits
+	  + " app=FFFFFF key=13 type=3k3des uid=" + 20 UID digits); 128 leaves
+	  room for a trailing "# comment". A line over LINE_MAX - 1 characters is
+	  refused (-EBADMSG, with its line number).
+
+config MIMC_KEYS_CLASSIC_FACTORY
+	bool "Classic read: try the published factory keys after the saved ones"
+	default y
+	depends on MIMC_MF_CLASSIC
+	help
+	  Try the published factory keys after the saved Classic keys of a read:
+	  the NXP transport key, the MAD key A (NXP AN10787) and the NFC Forum
+	  NDEF key (NXP AN1304), each not already saved, while a row of
+	  CONFIG_MIMC_MF_CLASSIC_KEYS_MAX is free. A write never uses them; a
+	  keys-file error offers none. Off: the saved keys only.
+
+config MIMC_KEYS_TEST_RAW
+	bool "Keys file: raw-write seam for tests"
+	default n
+	depends on ZTEST
+	help
+	  Test-only. mimc_keys_test_put_raw() (keys/mimc_keys_test.h) writes the
+	  keys file without validation, so a test can make a malformed file.
+	  Never in a product build.
+
+endif # MIMC_KEYS

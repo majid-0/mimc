@@ -1,0 +1,2533 @@
+{
+ "cases": {
+  "read:aliro/Aliro_sample.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Aliro",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:aliro/Aliro_sample.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Aliro",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:aliro/Aliro_sample.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Aliro",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:aliro/Aliro_sample.nfc@dk0/2,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Aliro",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:classic/MfClassic_1K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:classic/MfClassic_1K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:classic/MfClassic_1K_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:classic/MfClassic_1K_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:classic/MfClassic_1K_partial.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:classic/MfClassic_1K_partial.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:classic/MfClassic_4K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL"
+  },
+  "read:classic/MfClassic_4K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:classic/MfClassic_Mini_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:classic/MfClassic_Mini_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:desfire/MfDesfire_2app.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare DESFire",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:desfire/MfDesfire_2app.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare DESFire",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:desfire/MfDesfire_2app.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare DESFire",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:desfire/MfDesfire_2app.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare DESFire",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:desfire/MfDesfire_2app.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare DESFire",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:desfire/MfDesfire_2app.nfc@dk0/2,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare DESFire",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:desfire/MfDesfire_2app.nfc@dk0/2,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare DESFire",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare DESFire",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare DESFire",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare DESFire",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare DESFire",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare DESFire",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/2,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare DESFire",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/2,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare DESFire",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:emv/Emv_visa.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "EMV",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:emv/Emv_visa.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "EMV",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:emv/Emv_visa.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "EMV",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:emv/Emv_visa.nfc@dk0/2,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "EMV",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:felica/Felica_lite_v4.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "FeliCa",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:felica/Felica_lite_v4.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "FeliCa",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:felica/Felica_standard.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "FeliCa",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:felica/Felica_standard.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "FeliCa",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:felica/Felica_standard_tree.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "FeliCa",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:felica/Felica_standard_tree.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "FeliCa",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Felica.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "FeliCa",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:flipper_ours/Felica.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "FeliCa",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-READ"
+  },
+  "read:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfClassic_1K_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfClassic_1K_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfClassic_2K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-READ"
+  },
+  "read:flipper_ours/MfClassic_2K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfClassic_2K_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL"
+  },
+  "read:flipper_ours/MfClassic_2K_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfClassic_4K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL"
+  },
+  "read:flipper_ours/MfClassic_4K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfClassic_4K_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-READ"
+  },
+  "read:flipper_ours/MfClassic_4K_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfClassic_Mini_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfClassic_Mini_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfClassic_Mini_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL"
+  },
+  "read:flipper_ours/MfClassic_Mini_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare DESFire",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare DESFire",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare DESFire",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare DESFire",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare DESFire",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/2,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare DESFire",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/2,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare DESFire",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfUltralight_AES.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_AES.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfUltralight_AES.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_AES.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_AES.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-READ"
+  },
+  "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL"
+  },
+  "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": "K-I2C2K",
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "ERROR"
+  },
+  "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": "K-I2C2K",
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "ERROR"
+  },
+  "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": "K-I2C2K",
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "ERROR"
+  },
+  "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfUltralight_Nano.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_Nano.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/MfUltralight_Nano.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_Nano.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/MfUltralight_Nano.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Ntag213_locked.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ntag213_locked.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Ntag213_locked.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ntag213_locked.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ntag213_locked.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Ntag215.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:flipper_ours/Ntag215.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Ntag215.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:flipper_ours/Ntag215.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:flipper_ours/Ntag215.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Ntag216.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ntag216.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Ntag216.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ntag216.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ntag216.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Slix_cap_accept_all_pass.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "SLIX",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Slix_cap_default.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "SLIX",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Slix_cap_missed.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "SLIX",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Ultralight_11.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ultralight_11.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Ultralight_11.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL"
+  },
+  "read:flipper_ours/Ultralight_11.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ultralight_11.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Ultralight_21.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ultralight_21.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Ultralight_21.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ultralight_21.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ultralight_21.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Ultralight_C.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ultralight_C.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:flipper_ours/Ultralight_C.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ultralight_C.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:flipper_ours/Ultralight_C.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:iso14443_3b/Iso14443_3b_nodep.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "ISO14443-3B",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:iso14443_3b/Iso14443_3b_sample.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "ISO14443-3B",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:iso14443_4b/Iso14443_4b_sample.nfc@dk0/2,dk0/0": {
+   "case_kind": "read",
+   "known": "K-4B",
+   "pass": 0,
+   "protocol": "ISO14443-4B",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-READ"
+  },
+  "read:iso15693_3/Iso15693_64x8.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "ISO15693-3",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:iso15693_3/Iso15693_sample.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "ISO15693-3",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "ISO14443-4A",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "ISO14443-4A",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "ISO14443-4A",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "ISO14443-4A",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "ISO14443-4A",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/2,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "ISO14443-4A",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/2,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "ISO14443-4A",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:isodep/Iso14443_4a_sample.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "ISO14443-4A",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:isodep/Iso14443_4a_sample.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "ISO14443-4A",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:isodep/Iso14443_4a_sample.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "ISO14443-4A",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:isodep/Iso14443_4a_sample.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "ISO14443-4A",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:isodep/Iso14443_4a_sample.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "ISO14443-4A",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:isodep/Iso14443_4a_sample.nfc@dk0/2,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "ISO14443-4A",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:isodep/Iso14443_4a_sample.nfc@dk0/2,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "ISO14443-4A",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:slix/Slix2_privacy.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "SLIX",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:slix/Slix_protected.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "SLIX",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:type4/Type4_1200.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:type4/Type4_1200.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Type 4 Tag",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:type4/Type4_1200.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:type4/Type4_1200.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:type4/Type4_1200.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Type 4 Tag",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:type4/Type4_1200.nfc@dk0/2,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:type4/Type4_1200.nfc@dk0/2,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Type 4 Tag",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:type4/Type4_empty.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:type4/Type4_empty.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Type 4 Tag",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:type4/Type4_empty.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:type4/Type4_empty.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:type4/Type4_empty.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Type 4 Tag",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:type4/Type4_empty.nfc@dk0/2,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:type4/Type4_empty.nfc@dk0/2,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Type 4 Tag",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:type4/Type4_uri.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:type4/Type4_uri.nfc@dk0/0,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Type 4 Tag",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:type4/Type4_uri.nfc@dk0/1,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:type4/Type4_uri.nfc@dk0/1,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "read:type4/Type4_uri.nfc@dk0/1,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Type 4 Tag",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:type4/Type4_uri.nfc@dk0/2,dk0/0": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "read:type4/Type4_uri.nfc@dk0/2,manual/phone": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Type 4 Tag",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:ultralight/Ntag213_locked.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": null,
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:ultralight/Ntag215.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": null,
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:ultralight/Ntag216.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": null,
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:ultralight/Ultralight_11.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": null,
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:ultralight/Ultralight_21.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": null,
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "read:ultralight/Ultralight_C.nfc@-": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": null,
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "write-refusal:classic/MfClassic_1K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:classic/MfClassic_1K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:classic/MfClassic_1K_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:classic/MfClassic_1K_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:classic/MfClassic_1K_partial.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write-refusal:classic/MfClassic_1K_partial.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:classic/MfClassic_4K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write-refusal:classic/MfClassic_4K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:classic/MfClassic_Mini_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write-refusal:classic/MfClassic_Mini_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_1K_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_1K_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_2K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_2K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_2K_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_2K_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_4K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_4K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_4K_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_4K_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_Mini_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_Mini_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_Mini_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/MfClassic_Mini_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/Ntag213_locked.nfc@dk0/0,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/Ntag213_locked.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/Ntag213_locked.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/Ntag215.nfc@dk0/0,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "write-refusal:flipper_ours/Ntag215.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write-refusal:flipper_ours/Ntag215.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "write-refusal:flipper_ours/Ntag216.nfc@dk0/0,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/Ntag216.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/Ntag216.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/Ultralight_11.nfc@dk0/0,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/Ultralight_11.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/Ultralight_11.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/Ultralight_21.nfc@dk0/0,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/Ultralight_21.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:flipper_ours/Ultralight_21.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:type4/Type4_1200.nfc@dk0/0,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:type4/Type4_1200.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:type4/Type4_1200.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:type4/Type4_1200.nfc@dk0/2,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:type4/Type4_uri.nfc@dk0/0,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:type4/Type4_uri.nfc@dk0/1,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:type4/Type4_uri.nfc@dk0/1,dk0/2": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write-refusal:type4/Type4_uri.nfc@dk0/2,dk0/0": {
+   "case_kind": "write-refusal",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:classic/MfClassic_1K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:classic/MfClassic_1K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:classic/MfClassic_1K_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write:classic/MfClassic_1K_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:classic/MfClassic_1K_partial.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:classic/MfClassic_1K_partial.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:classic/MfClassic_4K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write:classic/MfClassic_4K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:classic/MfClassic_Mini_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write:classic/MfClassic_Mini_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_1K_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_1K_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_2K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_2K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_2K_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_2K_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_4K_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write:flipper_ours/MfClassic_4K_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_4K_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write:flipper_ours/MfClassic_4K_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_Mini_4b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_Mini_4b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_Mini_7b.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfClassic_Mini_7b.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Mifare Classic",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/MfUltralight_AES.nfc@-": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "write:flipper_ours/MfUltralight_NTAG210.nfc@-": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "write:flipper_ours/MfUltralight_NTAG212.nfc@-": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "write:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@-": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "write:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@-": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "write:flipper_ours/MfUltralight_Nano.nfc@-": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "write:flipper_ours/Ntag213_locked.nfc@dk0/0,dk0/2": {
+   "case_kind": "write",
+   "known": "K-F1",
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write:flipper_ours/Ntag213_locked.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/Ntag213_locked.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/Ntag215.nfc@dk0/0,dk0/2": {
+   "case_kind": "write",
+   "known": "K-F1",
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write:flipper_ours/Ntag215.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "write:flipper_ours/Ntag215.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS-EXPECTED"
+  },
+  "write:flipper_ours/Ntag216.nfc@dk0/0,dk0/2": {
+   "case_kind": "write",
+   "known": "K-F1",
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write:flipper_ours/Ntag216.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/Ntag216.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/Ultralight_11.nfc@dk0/0,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/Ultralight_11.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/Ultralight_11.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/Ultralight_21.nfc@dk0/0,dk0/2": {
+   "case_kind": "write",
+   "known": "K-F1",
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write:flipper_ours/Ultralight_21.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "FAIL-WRITE"
+  },
+  "write:flipper_ours/Ultralight_21.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "NTAG/Ultralight",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:flipper_ours/Ultralight_C.nfc@-": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "NTAG/Ultralight",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "write:type4/Type4_1200.nfc@dk0/0,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:type4/Type4_1200.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:type4/Type4_1200.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:type4/Type4_1200.nfc@dk0/2,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:type4/Type4_empty.nfc@-": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 0,
+   "protocol": "Type 4 Tag",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  },
+  "write:type4/Type4_uri.nfc@dk0/0,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:type4/Type4_uri.nfc@dk0/1,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:type4/Type4_uri.nfc@dk0/1,dk0/2": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  },
+  "write:type4/Type4_uri.nfc@dk0/2,dk0/0": {
+   "case_kind": "write",
+   "known": null,
+   "pass": 1,
+   "protocol": "Type 4 Tag",
+   "runs": 1,
+   "suspect": false,
+   "verdict": "PASS"
+  }
+ },
+ "commit": "49f78503",
+ "date": "2026-11-22",
+ "profile": "verify",
+ "radios": {
+  "dk0/0": "nfc-st25r",
+  "dk0/1": "nfc-ce",
+  "dk0/2": "nfc-pn7160"
+ },
+ "schema": 1
+}

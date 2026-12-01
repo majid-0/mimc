@@ -1,0 +1,208 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The card families' nfc-stack paths (mimc/src/protocols/*/*_nfcs.c): against mimc's own cards
+# as card models on zephyr-nfc-stack's emulated ST25R3916B and PN7160 (tests/common/nfcs_card),
+# and against scripted exchanges.
+tests:
+  mimc.nfcs_families:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+  # The session runner (mimc/src/l3/mimc_run.c) on the emulated ST25R3916B with one Type 2
+  # card model: manual target selection (on_choose) and the default automatic activation.
+  mimc.nfcs_families.runner:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+    extra_args:
+      - MIMC_NFCS_RUNNER=ON
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_st25r.overlay"
+      - EXTRA_CONF_FILE="boards/runner.conf"
+  # The detect session lists a Classic card from the SAK on a radio with the RF link.
+  mimc.nfcs_families.scan_classic:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+    extra_args:
+      - MIMC_NFCS_RUNNER=ON
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_st25r.overlay"
+      - EXTRA_CONF_FILE="boards/runner_classic.conf"
+  # The same session on a radio with no RF link: no Classic from the SAK.
+  mimc.nfcs_families.scan_classic_nci:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+    extra_args:
+      - MIMC_NFCS_RUNNER=ON
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_pn7160.overlay"
+      - EXTRA_CONF_FILE="boards/scan_classic_nci.conf"
+  # The public sessions (mimc_poller_*, mimc_detect_*, mimc_writer_*, mimc_listener_*) on two
+  # emulated ST25R3916B and the NFCT model, mimc's cards hosted by card models (src/sess_*.c).
+  mimc.nfcs_families.sessions:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - MIMC_NFCS_SESSIONS=ON
+      - EXTRA_DTC_OVERLAY_FILE="boards/sessions.overlay"
+      - EXTRA_CONF_FILE="boards/sessions.conf"
+  # The same scenario in a build without the Ultralight and Classic families (src/sess_noul.c).
+  mimc.nfcs_families.sessions.noul:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - MIMC_NFCS_SESSIONS=ON
+      - EXTRA_DTC_OVERLAY_FILE="boards/sessions.overlay"
+      - EXTRA_CONF_FILE="boards/sessions.conf"
+    extra_configs:
+      - CONFIG_MIMC_MF_ULTRALIGHT=n
+      - CONFIG_MIMC_MF_CLASSIC=n
+  # The keys of a listen session (mimc_listener_start_auth(), src/sess_listen_keys.c): the sessions
+  # scenario with the MIFARE Plus card emulation built, so that a Plus SL3 card takes the rows the
+  # caller hands over and the session's copy is wiped (CONFIG_MIMC_MF_PLUS_EMULATION).
+  mimc.nfcs_families.sessions.plus:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - MIMC_NFCS_SESSIONS=ON
+      - EXTRA_DTC_OVERLAY_FILE="boards/sessions.overlay"
+      - EXTRA_CONF_FILE="boards/sessions.conf"
+    extra_configs:
+      - CONFIG_MIMC_MF_PLUS=y
+      - CONFIG_MIMC_MF_PLUS_EMULATION=y
+      - CONFIG_NFC_STACK_CE_APDU=y
+  # The NFC-F listen of the emulated ST25R3916B (CONFIG_NFC_STACK_ST25R3916_LISTEN_F, off by
+  # default in the stack, run on the emulated chip only): the sessions scenario with it, so that
+  # the caps state listen on NFC-F at RAW and a FeliCa card starts (src/sess_listen_kinds.c). The
+  # DK images set it (apps/nfc_shell/boards/*.conf); every other scenario is without it.
+  mimc.nfcs_families.sessions.listen_f:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - MIMC_NFCS_SESSIONS=ON
+      - EXTRA_DTC_OVERLAY_FILE="boards/sessions.overlay"
+      - EXTRA_CONF_FILE="boards/sessions.conf"
+    extra_configs:
+      - CONFIG_NFC_STACK_ST25R3916_LISTEN_F=y
+      # FeliCa listen needs the stack's largest frame (build-asserted in mimc_nfcs_emul.c).
+      - CONFIG_NFC_STACK_CE_FRAME_MAX=256
+  # A whole listen session of an ISO-DEP type A card (mimc_nfcs_emul.c) through
+  # mimc_listener_start() on the NFCT model, the test as the model's reader.
+  mimc.nfcs_families.listen:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - MIMC_NFCS_LISTEN=ON
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_nfct.overlay"
+      - EXTRA_CONF_FILE="boards/listen.conf"
+  # The same with the MIFARE Plus card emulation built: a session the callback ended wipes the
+  # session's copy of the Plus rows before anybody has stopped it (src/test_listen_session.c).
+  mimc.nfcs_families.listen.plus:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - MIMC_NFCS_LISTEN=ON
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_nfct.overlay"
+      - EXTRA_CONF_FILE="boards/listen.conf"
+    extra_configs:
+      - CONFIG_MIMC_MF_PLUS=y
+      - CONFIG_MIMC_MF_PLUS_EMULATION=y
+      - CONFIG_NFC_STACK_CE_APDU=y
+  # The large configuration (32 KB Type 4 message, 8 KB DESFire file, 4096-byte frames, 128 KB
+  # RAM slots): the card text saved and loaded back (src/test_large.c), no radio.
+  mimc.nfcs_families.large:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - EXTRA_CONF_FILE="boards/large.conf"
+  # The capabilities mimc states for the emulated PN7160 (the stack's NCI backend, no rf.h
+  # handle) and mimc_protocol_supported() from them (the same case file runs in the runner
+  # scenario on the emulated ST25R3916B), and a detect session and a poller session on a card model
+  # of each technology on that radio (src/test_poll_cards.c: the proof of its poll caps).
+  mimc.nfcs_families.supported_nci:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+    extra_args:
+      - MIMC_NFCS_RUNNER=ON
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_pn7160.overlay"
+      - EXTRA_CONF_FILE="boards/pn7160.conf"

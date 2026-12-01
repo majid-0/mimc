@@ -1,0 +1,21 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# nfc_shell application Kconfig.
+#
+# nRF54LM20 DK (--no-sysbuild, no MCUboot): the image links at 0 and the card
+# storage partition nfc_storage (slot1 relabelled, boards/
+# nrf54lm20dk_nrf54lm20b_cpuapp.overlay) starts right after the code. Without
+# a limit the linker's FLASH region is the whole RRAM (2036 KB), so a grown
+# image would link and overwrite the LittleFS volume when flashed. The load
+# size is the partition's start address, read from the devicetree, so the
+# Cortex-M linker script shrinks ROM to [0, nfc_storage) and an image that
+# would overlap fails to link ("region `FLASH' overflowed").
+# Not with USE_DT_CODE_PARTITION (sysbuild + MCUboot): that image links at
+# slot0, its size comes from zephyr,code-partition, and a load size equal to
+# nfc_storage's address would run ROM into slot1.
+
+configdefault FLASH_LOAD_SIZE
+	default $(dt_nodelabel_reg_addr_hex,nfc_storage) if BOARD_NRF54LM20DK && !USE_DT_CODE_PARTITION && $(dt_nodelabel_exists,nfc_storage)
+
+source "Kconfig.zephyr"

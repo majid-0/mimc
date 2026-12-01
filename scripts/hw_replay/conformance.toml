@@ -1,0 +1,44 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Expected results of the DK conformance suites for scripts/hw_replay.py --conformance.
+# Source: docs/hardware/HOWTO.md HW-2 (st25r_poll_dut), HW-3 (nfct_dut) and HW-19 (the B/F/V/LPCD
+# cases are expected SKIP on the ST25R <-> NFCT pair). One table per suite id of
+# [[conformance.suite]] in boards.toml.
+#
+# expected_skip: a case that SKIPs and matches `match` (a regex, full match on the test name)
+#   is fine and shown with its reason. Any other SKIP is a finding and fails the run.
+# required_pass: cases that must PASS (a skip or a missing case is a FAIL).
+# histogram: limits for the HW-3 latency line (late/bad/timeouts maximum, max_us exclusive).
+#
+# The lists are derived from the HW-2 / HW-3 / HW-19 text. The first run on the DK can show a
+# test name this file does not know yet: add it here with its reason, or fix the stack.
+
+[suite.st25r_poll_dut]
+required_pass = ["test_st25r_poll_dut_wired"]
+
+  [[suite.st25r_poll_dut.expected_skip]]
+  match = "test_raw_rf_error_eio_then_normal"
+  why = "HW-2 C22: no RF-error hook for an NFCT peer"
+  [[suite.st25r_poll_dut.expected_skip]]
+  match = "test_max_frame_both_ways"
+  why = "HW-2 C8: the NFCT max_frame (255) is below the ST25R's 256; the poll half does not run"
+  [[suite.st25r_poll_dut.expected_skip]]
+  match = "test_listen_.*"
+  why = "HW-2: every listen case, the NFCT cannot read"
+  [[suite.st25r_poll_dut.expected_skip]]
+  match = "test_(frame|apdu)_.*|test_apdu_.*|test_classic_cmd_.*|test_activate_.*|test_abort_wakes_blocked_activate|test_abort_wakes_blocked_exchange|test_abort_before_call_not_lost|test_halted_card_reactivation|test_exchange_without_activation|test_exact_capacity_reply_fits|test_oversize_rejected|test_timeout_honoured|test_host_timeout_vs_rf_fwt|test_per_tech_tx_air_time_in_host_wait"
+  why = "HW-2: the FRAME/APDU poll cases, the ST25R polls at RAW only"
+  [[suite.st25r_poll_dut.expected_skip]]
+  match = "test_raw_(b|f|v|bfv)_.*|test_tech_bfv_.*|test_lpcd_.*"
+  why = "HW-19: B/F/V/LPCD cases, the NFCT is technology A only"
+
+[suite.nfct_dut]
+required_pass = ["test_listen_reply_latency_histogram"]
+histogram = { late = 0, bad = 0, timeouts = 0, max_us = 2500 }
+
+  [[suite.nfct_dut.expected_skip]]
+  match = "test_raw_.*|test_frame_.*|test_apdu_.*|test_classic_cmd_.*|test_activate_.*|test_halted_card_reactivation|test_exchange_without_activation|test_max_frame_both_ways|test_abort_wakes_blocked_activate|test_abort_wakes_blocked_exchange|test_abort_before_call_not_lost|test_exact_capacity_reply_fits|test_oversize_rejected|test_timeout_honoured|test_host_timeout_vs_rf_fwt|test_per_tech_tx_air_time_in_host_wait"
+  why = "HW-3: poll cases, the NFCT does not poll"
+  [[suite.nfct_dut.expected_skip]]
+  match = "test_tech_bfv_.*|test_lpcd_.*|test_listen_f_.*"
+  why = "HW-19: B/F/V/LPCD, the NFCT is technology A only"

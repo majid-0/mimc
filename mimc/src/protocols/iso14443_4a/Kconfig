@@ -1,0 +1,44 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_ISO14443_4A
+	bool "ISO/IEC 14443-4 type A (ISO-DEP)"
+	default y
+	depends on MIMC_ISO14443_3A
+	help
+	  ISO-DEP card model and card-emulation filter (child of
+	  ISO14443-3A): RATS/ATS, I/R/S blocks, chaining, WTX. Parent of Type 4,
+	  MIFARE DESFire, EMV and Aliro.
+
+if MIMC_ISO14443_4A
+
+config MIMC_ISO14443_4A_BLOCK_SIZE
+	int "ISO-DEP frame size FSD/FSC (bytes)"
+	default 256
+	range 19 4096
+	help
+	  The frame size in the standard's sense (ISO/IEC 14443-4 s5.2.2): PCB,
+	  CID, NAD, INF and the two EDC bytes. Sets the FSDI/FSCI the stack
+	  announces (Table 5), capped by the radio link. An I-block carries at
+	  most this size minus 3 INF bytes (minus 4 with a CID); larger APDUs
+	  are chained.
+
+config MIMC_ISO14443_4A_APDU_MAX
+	int "Largest APDU a context assembles (bytes)"
+	default 261
+	range 7 8191
+	help
+	  Capacity of the APDU buffers of a 4A listener. 261 holds
+	  a short-form C-APDU (CLA INS P1 P2 Lc 255 Le) and a short R-APDU.
+	  A chained C-APDU beyond it is acknowledged to its end and answered
+	  SW 6700.
+
+config MIMC_ISO14443_4A_WTX_MAX_MS
+	int "Longest total S(WTX) wait per block (ms)"
+	default 5000
+	range 100 60000
+	help
+	  Upper bound of the frame waiting time the card model reports
+	  (iso14443_4a_fwt_us), whatever FWI the card's ATS advertises.
+
+endif # MIMC_ISO14443_4A

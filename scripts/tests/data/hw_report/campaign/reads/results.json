@@ -1,0 +1,49 @@
+{
+ "schema_version": 2,
+ "meta": {
+  "started": "2026-11-20 10:00:00",
+  "started_epoch": 1000.0,
+  "ended": "2026-11-20 10:05:00",
+  "ended_epoch": 1300.0,
+  "partial": false,
+  "commit": "0123abcd",
+  "argv": [],
+  "rules_file": "~/rules.toml",
+  "rules_sha256": null,
+  "radios": {
+   "dk0/0": {
+    "name": "nfc-st25r"
+   },
+   "dk0/2": {
+    "name": "nfc-pn7160"
+   }
+  },
+  "profile": "smoke",
+  "stage": "reads"
+ },
+ "results": [
+  {
+   "fixture": "type4/Type4_uri.nfc",
+   "proto": "Type 4 Tag",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "kind": "replay",
+   "case_kind": "read",
+   "case_id": "read:type4/Type4_uri.nfc@dk0/0,dk0/2",
+   "verdict": "PASS",
+   "summary": "identical",
+   "t_start": 1010.0,
+   "t_end": 1020.0,
+   "known": null,
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "timings": {
+    "total": 1.0
+   },
+   "notes": []
+  }
+ ]
+}

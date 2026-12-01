@@ -1,0 +1,11 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_SVC
+	bool "NFC app services (clone, replay, verify)"
+	default n
+	depends on MIMC_L3 && MIMC_DEVICE && MIMC_KEYS
+	help
+	  Whole-card flows built only on the public <mimc/...> headers.
+	  No heap; no thread of its own.
+	  Selected by the shell, the first app that calls it.

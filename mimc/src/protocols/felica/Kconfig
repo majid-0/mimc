@@ -1,0 +1,40 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_FELICA
+	bool "FeliCa (read without encryption)"
+	default y
+	help
+	  FeliCa card model, reader and card-emulation filter. The reader uses
+	  Read Without Encryption only.
+
+if MIMC_FELICA
+
+config MIMC_FELICA_MAX_BLOCKS
+	int "Blocks of a Lite dump"
+	default 28
+	range 1 64
+	help
+	  Capacity of the block array of a FeliCa Lite or Lite-S model.
+
+config MIMC_FELICA_MAX_SYSTEMS
+	int "Systems of a Standard card model"
+	default 2
+	range 1 8
+
+config MIMC_FELICA_MAX_AREAS
+	int "Areas per system"
+	default 4
+	range 1 32
+
+config MIMC_FELICA_MAX_SERVICES
+	int "Services per system"
+	default 8
+	range 1 64
+
+config MIMC_FELICA_MAX_PUBLIC_BLOCKS
+	int "Public blocks read per service"
+	default 16
+	range 1 256
+
+endif # MIMC_FELICA

@@ -1,0 +1,43 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The Twister suites scripts/run_all_suites.sh runs on mps2/an385 (scripts/run_suites.sh picks the
+# platform from these lists): one suite directory per line; # starts a comment. check_stale.py S7
+# keeps the lists in step with the testcase.yaml files.
+# Suites past 88 % of qemu_cortex_m3's 64 KB RAM run on mps2/an385
+# (4 MB RAM) instead, never on both. The shell app has no qemu image any more: its tests are
+# apps/nfc_shell/tests below (on the stack's emulated chips), its DK images are built by the
+# ci_build matrix (apps/nfc_shell/sample.yaml).
+mimc/tests/svc
+mimc/tests/storage_ram
+apps/nfc_shell/tests
+# 95.4 % of qemu RAM with the ISO-DEP L3 contexts.
+mimc/tests/storage_fs
+# Its RAM-backend variant only (the .fs variant runs on qemu above).
+mimc/tests/keys
+# mimc/tests/device_file base (16 Classic, 15693, SLIX, FeliCa and 3B/4B fixtures embedded: 1 KB over qemu RAM) and its .classic256 variant; the no_ul variant runs on qemu above.
+mimc/tests/device_file
+# The card families on the nfc-stack path: testcase.yaml allows mps2/an385 only.
+mimc/tests/nfcs_families
+# Classic on the nfc-stack path (pair and model, each also at 256 blocks, the ST25R3916B and
+# PN7160 links, the NFCT, the one API): testcase.yaml allows mps2/an385 only.
+mimc/tests/nfcs_classic
+# DESFire, MIFARE Plus and Ultralight on the nfc-stack path: their testcase.yaml allow mps2/an385
+# only, so on qemu_cortex_m3 (unit.txt) they ran "0 of 0" and passed without a test.
+mimc/tests/nfcs_desfire
+mimc/tests/nfcs_mf_plus
+mimc/tests/nfcs_ultralight
+mimc/tests/nfcs_nfcv
+mimc/tests/nfcs_nfcbf
+# EMV and Aliro on the nfc-stack path, with the model, file and store cases of both and the
+# apdu_1024 variant (the removed emv and aliro suites' cases).
+mimc/tests/nfcs_apps
+# samples/read_tag: its ztest on the emulated ST25R3916B and PN7160, a card model on the antenna.
+samples/read_tag
+# samples/emulate_tag: its ztest on the emulated chips of the bench (boards/overlays/nfcs_bench.overlay).
+samples/emulate_tag
+# samples/clone_replay: its ztest on the emulated ST25R3916B, a card model on the antenna.
+samples/clone_replay/tests
+# samples/write_ndef: its ztest on the emulated ST25R3916B and PN7160.
+samples/write_ndef/tests
+# samples/loyalty_card: its ztest on the emulated ST25R3916B and PN7160.
+samples/loyalty_card/tests

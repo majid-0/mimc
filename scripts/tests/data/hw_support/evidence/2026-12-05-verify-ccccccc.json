@@ -1,0 +1,22 @@
+{
+ "cases": {
+  "read:type4/x.nfc@dk0/0,dk0/2": {
+   "case_kind": "read",
+   "known": null,
+   "pass": 0,
+   "protocol": "Type 4 Tag",
+   "runs": 0,
+   "suspect": false,
+   "verdict": "SKIP"
+  }
+ },
+ "commit": "ccccccc1",
+ "date": "2026-12-05",
+ "profile": "verify",
+ "radios": {
+  "dk0/0": "nfc-st25r",
+  "dk0/1": "nfc-ce",
+  "dk0/2": "nfc-pn7160"
+ },
+ "schema": 1
+}

@@ -1,0 +1,107 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_STORAGE
+	bool "NFC card storage (.nfc files)"
+	default y
+	help
+	  Byte-stream storage for ".nfc" card files and the keys file
+	  (mimc/src/storage/mimc_storage.h, private to the module), and the
+	  public file API on top of it (mimc_card_save/load/list/remove/cat
+	  in <mimc/mimc_device.h>). One backend, chosen below.
+
+if MIMC_STORAGE
+
+choice MIMC_STORAGE_BACKEND
+	prompt "Storage backend"
+	default MIMC_STORAGE_RAM
+
+config MIMC_STORAGE_RAM
+	bool "RAM (static slots, lost at reset)"
+	help
+	  Cards live in static RAM slots: tests, and boards without a file
+	  system. Nothing survives a reset.
+
+config MIMC_STORAGE_FS
+	bool "File system (LittleFS at /nfc)"
+	depends on FILE_SYSTEM_LITTLEFS
+	help
+	  Cards are files <MIMC_STORAGE_FS_MOUNT>/<name>.nfc on a mounted
+	  file system (LittleFS), saved atomically: written to <name>.tmp,
+	  then renamed over <name>.nfc. The app mounts the file system (a
+	  devicetree "zephyr,fstab,littlefs" node with automount). LittleFS
+	  only: its rename replaces the target in one commit; FATFS unlinks
+	  the target first, which breaks the atomic save.
+
+endchoice
+
+if MIMC_STORAGE_FS
+
+config MIMC_STORAGE_FS_MOUNT
+	string "fs backend: card directory"
+	default "/nfc"
+	help
+	  Directory that holds the cards (<name>.nfc) and the keys file
+	  (keys.txt). Normally the mount point of the fstab node; a missing
+	  directory is created on first use. No trailing '/'.
+
+config MIMC_STORAGE_FS_TEST_HOOKS
+	bool "fs backend: failure-injection hooks for tests"
+	depends on ZTEST
+	help
+	  Test-only: mimc_storage_fs_test_fail_write_after() makes a later
+	  write fail mid-save, and mimc_storage_fs_test_forget() makes the
+	  next call redo first-use (the stale .tmp sweep) as after a reboot.
+	  Depends on ZTEST, so a product build never has them.
+
+endif # MIMC_STORAGE_FS
+
+config MIMC_STORAGE_NAME_MAX
+	int "Longest card name (characters)"
+	default 24
+	range 1 64
+	help
+	  A card name is [A-Za-z0-9_-]{1,MIMC_STORAGE_NAME_MAX}; "keys"
+	  is reserved for the keys file.
+
+config MIMC_STORAGE_LINE_MAX
+	int "Chunk buffer for streaming .nfc files (bytes)"
+	default 258
+	range 258 1024
+	help
+	  One static buffer (in device/) that a ".nfc" file is read and
+	  written through while it is saved, loaded or printed. A line of up
+	  to 255 bytes and its "\r\n" fit it whole (the parser takes a
+	  short line in one part); a longer line (a long hex value)
+	  passes through it in parts, so no line length is refused here.
+
+if MIMC_STORAGE_RAM
+
+config MIMC_STORAGE_RAM_SLOTS
+	int "RAM backend: files held (cards and the keys file)"
+	default 3
+	range 1 16
+	help
+	  How many files the RAM backend holds; the keys file counts as one.
+	  The default holds what the shell keeps: two cards (one read, one
+	  to emulate) and the keys file. It reserves one more
+	  slot of the same size for staging: a save is written there and
+	  swapped in on commit, so a failed save leaves the old file intact.
+
+config MIMC_STORAGE_RAM_SLOT_SIZE
+	int "RAM backend: bytes per slot"
+	default 16384 if MIMC_MF_PLUS_EMULATION
+	default 12288 if MIMC_MF_ULTRALIGHT_I2C_2K
+	default 6144
+	range 512 131072
+	help
+	  Largest file a slot holds. NTAG216 saves to about 5.6 KB. A build
+	  assert (device/) requires room for the largest .nfc text of this
+	  build; the I2C 2K opt-in raises that to Plus 2K's 492 pages (about
+	  11.5 KB), so its default is 12288. The Plus SL3 emulation block
+	  store raises it again (4096 B of block data as hex, about 12.5 KB),
+	  so its default is 16384.
+
+endif # MIMC_STORAGE_RAM
+
+endif # MIMC_STORAGE

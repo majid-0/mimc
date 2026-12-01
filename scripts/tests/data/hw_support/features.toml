@@ -1,0 +1,66 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Test data: nine features of hw_report --support.
+
+[[feature]]
+id = "nfc-st25r:NTAG/Ultralight:read"
+radio = "nfc-st25r"
+protocol = "NTAG/Ultralight"
+operation = "read"
+mock_suites = ["mimc/tests/mf_ultralight", "mimc/tests/pair_ultralight"]
+
+[[feature]]
+id = "nfc-ce:NTAG/Ultralight:emulate"
+radio = "nfc-ce"
+protocol = "NTAG/Ultralight"
+operation = "emulate"
+mock_suites = ["mimc/tests/mf_ultralight", "mimc/tests/pair_ultralight"]
+
+[[feature]]
+id = "nfc-pn7160:NTAG/Ultralight:write"
+radio = "nfc-pn7160"
+protocol = "NTAG/Ultralight"
+operation = "write"
+mock_suites = ["mimc/tests/mf_ultralight", "mimc/tests/pair_ultralight"]
+
+[[feature]]
+id = "nfc-pn7160:NTAG/Ultralight:read"
+radio = "nfc-pn7160"
+protocol = "NTAG/Ultralight"
+operation = "read"
+mock_suites = ["mimc/tests/mf_ultralight", "mimc/tests/pair_ultralight"]
+
+[[feature]]
+id = "nfc-st25r:-:clone"
+radio = "nfc-st25r"
+protocol = "-"
+operation = "clone"
+mock_suites = ["mimc/tests/l3"]
+
+[[feature]]
+id = "nfc-ce:-:replay"
+radio = "nfc-ce"
+protocol = "-"
+operation = "replay"
+mock_suites = ["mimc/tests/l3"]
+
+[[feature]]
+id = "nfc-st25r:-:verify"
+radio = "nfc-st25r"
+protocol = "-"
+operation = "verify"
+mock_suites = ["mimc/tests/l3"]
+
+[[feature]]
+id = "nfc-st25r:Type 4 Tag:read"
+radio = "nfc-st25r"
+protocol = "Type 4 Tag"
+operation = "read"
+mock_suites = ["mimc/tests/type4"]
+
+[[feature]]
+id = "nfc-ce:Type 4 Tag:emulate"
+radio = "nfc-ce"
+protocol = "Type 4 Tag"
+operation = "emulate"
+mock_suites = ["mimc/tests/type4"]

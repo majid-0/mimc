@@ -1,0 +1,22 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+sample:
+  name: clone_replay
+  description: Clone a card to a .nfc file, replay it, verify it, with the mimc app services
+tests:
+  # The behaviour is tested by tests/ on mps2/an385 (an emulated chip and a card model).
+  # The bench image: PN7160 reader (nfc-radio2), ST25R3916B card (nfc-radio0).
+  samples.clone_replay.lm20dk.three_radio:
+    build_only: true
+    tags:
+      - mimc
+      - ci_build
+      - nfc_radios
+    platform_allow:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    integration_platforms:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    extra_args:
+      - DTC_OVERLAY_FILE=boards/three_radio_lm20.overlay
+      - CONF_FILE=prj.conf;boards/three_radio_lm20.conf

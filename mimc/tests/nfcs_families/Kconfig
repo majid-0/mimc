@@ -1,0 +1,32 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config TEST_NFCS_RUNNER
+	bool "The session runner on the emulated ST25R3916B"
+	depends on ZTEST
+
+config TEST_NFCS_RUNNER_CLASSIC
+	bool "The detect session lists a Classic card on the emulated ST25R3916B (RF link)"
+	depends on ZTEST
+
+config TEST_NFCS_SCAN_CLASSIC_NCI
+	bool "The detect session on a radio with no RF link, Classic built: no Classic from the SAK"
+	depends on ZTEST
+
+config TEST_NFCS_FAMILIES_LISTEN
+	bool "A listen session of an ISO-DEP card on the NFCT model"
+	depends on ZTEST
+
+config TEST_NFCS_SESSIONS
+	bool "The public sessions on two emulated ST25R3916B and the NFCT model"
+	depends on ZTEST
+
+config TEST_NFCS_NCI
+	bool "mimc_protocol_supported() on the emulated PN7160 (no radio capabilities)"
+	depends on ZTEST
+
+config TEST_NFCS_LARGE
+	bool "The large configuration: card text and storage, no radio"
+	depends on ZTEST
+
+source "Kconfig.zephyr"

@@ -1,0 +1,55 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+sample:
+  name: loyalty_card
+  description: 'A stamp card: a counter in an NDEF text record, read and written back'
+tests:
+  # The behaviour is tested by tests/ on mps2/an385 (an emulated chip and a card model).
+  # The nRF54LM20 DK image: ST25R3916B on spi21 (nfc-radio0) reads and writes; PN7160 on i2c22 is nfc-radio1.
+  # Flashing and the RF check are done by hand at a bench (docs/hardware/HOWTO.md).
+  samples.loyalty_card.lm20dk:
+    build_only: true
+    tags:
+      - mimc
+      - ci_build
+      - nfc_radios
+    platform_allow:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    integration_platforms:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+  # The same image with the PN7160 as radio 0 (and the ST25R3916B as radio 1).
+  samples.loyalty_card.lm20dk.pn7160:
+    build_only: true
+    tags:
+      - mimc
+      - ci_build
+      - nfc_radios
+    platform_allow:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    integration_platforms:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../boards/overlays/nfcs_lm20_dk_pn7160_first.overlay"
+  # On zephyr-nfc-stack's emulated ST25R3916B (nfc-radio0) in QEMU: the session runner,
+  # the scan on the stack and the sample's timeout run; no card answers the emulated chip,
+  # so the code that handles a tag does not run here.
+  samples.loyalty_card.nfcs_emul:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+    harness: console
+    harness_config:
+      type: multi_line
+      ordered: true
+      regex:
+        - "No tag"
+        - "No tag"
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../boards/overlays/nfcs_emul_st25r.overlay"
+      - EXTRA_CONF_FILE="../../boards/overlays/nfcs_emul_st25r.conf"

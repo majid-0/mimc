@@ -1,0 +1,23 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_DEVICE
+	bool "NFC device (one card of any protocol)"
+	default y
+	depends on MIMC_PROTOCOLS && MIMC_ISO14443_3A
+	help
+	  struct mimc_card (<mimc/mimc_device.h>): one card of any enabled
+	  protocol, in a union sized by the largest of them. It is built on
+	  the protocols layer (models, ".nfc" loaders), and every protocol in
+	  this build sits on ISO14443-3A, so the device needs both.
+
+config MIMC_DEVICE_TEST_STREAM
+	bool "Test only: the \"Test stream\" key (long-line hex streaming)"
+	default n
+	depends on ZTEST && MIMC_DEVICE
+	help
+	  Test seam. The reserved ".nfc" key "Test stream" streams
+	  its hex value into a buffer the test registers
+	  (device/mimc_device_test.h), and the serializer can append it, so
+	  the long-line streaming path of mimc_card_parse_part runs before
+	  any protocol has a streamable key. Never in a product build.

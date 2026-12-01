@@ -1,0 +1,33 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * The nRF54LM20 DK with both readers as nfc-stack radios, each the chip node itself
+ * (zephyr-nfc-stack's bindings st,st25r3916b and nxp,pn7160), with no mimc radio node above:
+ *
+ *   nfc-radio0  the ST25R3916B on spi21 (nfcs_lm20_dk_st25r.overlay).
+ *   nfc-radio1  the PN7160 on i2c22 @ 0x28, SDA P1.08, SCL P1.09, IRQ P1.10, VEN P1.11
+ *               (pn7160_lm20_i2c22.overlay, the pins of mimc_lm20_dk_3radio.overlay).
+ *
+ * The PN7160 is on i2c22, not i2c21: i2c21 is spi21's peripheral. P1.08 and P1.09 are the
+ * DK's push buttons 2 and 1; they are disabled so no gpio-keys driver configures the bus
+ * pins as inputs. A sample that uses radio 0 runs on the PN7160 with
+ * nfcs_lm20_dk_pn7160_first.overlay added after this one.
+ */
+
+#include "nfcs_lm20_dk_st25r.overlay"
+#include "pn7160_lm20_i2c22.overlay"
+
+&button1 {
+	status = "disabled"; /* P1.09, the I2C clock */
+};
+
+&button2 {
+	status = "disabled"; /* P1.08, the I2C data */
+};
+
+/ {
+	aliases {
+		nfc-radio1 = &pn7160;
+	};
+};

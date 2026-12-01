@@ -1,0 +1,21 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The Twister suites scripts/run_all_suites.sh runs on qemu_cortex_m3 (scripts/run_suites.sh picks the
+# platform from these lists): one suite directory per line; # starts a comment. check_stale.py S7
+# keeps the lists in step with the testcase.yaml files.
+mimc/tests/util_buf
+mimc/tests/util_crc
+mimc/tests/util_des
+mimc/tests/util_aes
+mimc/tests/util_ev2
+mimc/tests/util_kv
+mimc/tests/util_ndef_build
+mimc/tests/util_apdu
+mimc/tests/util_isodep
+mimc/tests/util_crypto1
+mimc/tests/util_isodep_link
+# The nfcs_* suites (the card families on the nfc-stack path) are in mps2.txt only: their
+# testcase.yaml allow mps2/an385 and nothing else, so listed here they ran "0 of 0" on qemu_cortex_m3.
+mimc/tests/device_model
+mimc/tests/device_file
+mimc/tests/keys

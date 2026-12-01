@@ -1,0 +1,570 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Expected-difference rules for scripts/hw_replay.py. A read-back difference that no rule covers
+# is a FAIL. Every rule says why (code or spec reference). Keys of a .nfc file are matched by
+# name (`keys`) or regex (`key_regex`, full match on the name without the `#2` repeat suffix).
+#
+# side = "reader" (default): compares the reader's saved copy with the source card as stored on
+#        the card board before emulation (`nfc cat` after `nfc put`).
+# side = "card": compares the emulated card, saved back by `nfc stop`, with that same source.
+# side = "cross": two reads of one real tag (readers compared with each other, repeats).
+# side = "generation": copy k+1 against copy k in a --generations chain. NO rule has this side
+#        yet: every difference between generations is a FAIL until a rule is added here with
+#        its reason (add one only for a consequence of an unreadable page, never to cover a
+#        wrongly built copy).
+# side = "write": the card saved after `nfc write`, data pages only, against the fixture.
+# side = "pingpong": copy k+1 against copy k in a --pingpong chain (the radios swap roles each
+#        hop). The last copy against the source takes the "reader" and "pingpong" rules.
+# expect: any | const (value) | le_source | ge_source (max_delta) | minus (value) |
+#         mask_clear (mask, hex) | zeros | beyond_pages_read | fsci_clamp (block_size) |
+#         fsci_fixed (fsci: the card radio presents this FSCI; T0's high nibble unchanged) |
+#         rid_random (a 4-byte UID starting 08 on both sides: a random ID the card radio drew)
+# card_names: the rule applies only when one of these radios (`nfc radios` name) was the card
+#   (in a ping-pong chain: either radio of the pair).
+# base: radix for numeric expects (default 10; T0/TA/TC bytes are 16).
+# when_no_keys: the rule applies only if no key of any listed kind was added from the fixture.
+# when_flags: context flags that must be true. `protected_no_key`: the fixture is protected
+#   (NTAG21x PROT / counter PWD, or Ultralight C) and the file carries no key for it.
+# device_types: the fixture's `NTAG/Ultralight type` (or Device type) must be one of these.
+
+[put_check]
+# `nfc put` + `nfc cat` must keep the fixture's data. A field of the fixture that changed
+# between the file and the board's stored copy is a FAIL when its key matches one of these
+# (data the library never normalises); other differences (Version, Device type naming, ...)
+# are reported as a note only, because the library rewrites headers to Version 4.
+strict_key_regex = ["Page \\d+", "Block \\d+", "UID", "ATQA", "SAK", "T0", "TA\\(1\\)",
+  "TB\\(1\\)", "TC\\(1\\)", "T1\\.\\.\\.Tk", "Data Content", "Security Status", "NDEF Data",
+  "Counter \\d", "Tearing \\d", "Password.*"]
+
+# Normalisations applied to the SOURCE value before it is compared with the board's copy.
+# ATQA: a file with `Version` <= 2 stores it LSB first (44 00); the board saves it MSB first
+# (00 44). Same value, so the two bytes are swapped for those versions.
+# Source: Flipper iso14443_3a.c swaps when version > NFC_LSB_ATQA_FORMAT_VERSION (= 2);
+# our loader iso14443_3a_file.c does the same.
+[[put_check.normalize]]
+key = "ATQA"
+op = "swap_bytes"
+when_version_le = 2
+
+[report]
+# Values printed in the report. Everything else (Page n, Block n, passwords, data) shows only
+# "differs", so no key material can reach a report.
+show_values = ["UID", "ATQA", "SAK", "T0", "TA(1)", "TB(1)", "TC(1)", "Pages read", "Pages total",
+  "Counter 0", "Counter 1", "Counter 2", "Tearing 0", "Tearing 1", "Tearing 2", "Version",
+  "Protocol info"]
+
+# Legacy / specific Device type names -> the protocol row printed by `nfc info`.
+[aliases]
+"NTAG203" = "NTAG/Ultralight"
+"NTAG213" = "NTAG/Ultralight"
+"NTAG215" = "NTAG/Ultralight"
+"NTAG216" = "NTAG/Ultralight"
+"Mifare Ultralight" = "NTAG/Ultralight"
+"Mifare Ultralight C" = "NTAG/Ultralight"
+"Mifare Ultralight 11" = "NTAG/Ultralight"
+"Mifare Ultralight 21" = "NTAG/Ultralight"
+"ISO15693" = "ISO15693-3"
+
+# Keys are taken from the fixture itself and nowhere else (no dictionary, no defaults).
+[keys.classic]
+max_keys = 8                                    # MIMC_MF_CLASSIC_KEYS_MAX default
+sectors = { "Mini" = 5, "1K" = 16, "2K" = 32, "4K" = 40 }  # Key A / Key B from each readable sector trailer
+# Trailer layout (also drives cards.strip / join): sector s < small_sectors has
+# blocks_per_small_sector blocks, the rest start at large_first_block with blocks_per_large_sector;
+# the trailer is the last block of its sector. Key byte ranges are inclusive.
+small_sectors = 32
+blocks_per_small_sector = 4
+large_first_block = 128
+blocks_per_large_sector = 16
+trailer_len = 16
+key_a = [0, 5]
+key_b = [10, 15]
+# Every line of a Classic dump is a comment, `Block N` or one of these headers (device header,
+# mimc_device_text.c; 3A part, iso14443_3a_file.c; mf_classic_file.c); cards.strip refuses others.
+headers = ["Filetype", "Version", "Device type", "UID", "ATQA", "SAK", "Data format version", "Mifare Classic type"]
+
+[keys.ulc]
+types = ["Mifare Ultralight C"]
+key_page = 44                                   # pages 44..47, 16 bytes in page order
+auth0_page = 42                                 # AUTH0 in byte 0 (48 = nothing protected)
+
+[keys.ulpwd]
+types = ["NTAG210", "NTAG212", "NTAG213", "NTAG215", "NTAG216"]
+# Strip-only: these also carry a PWD / PACK, so cards.strip / join treat those bytes as secret,
+# but the read cases (keys_for, protection) keep reading `types` only (no behaviour change).
+# Every type with PWD_AUTH in mimc/src/protocols/mf_ultralight/mf_ultralight.c type_info
+# (Flipper mf_ultralight_features[]) has PWD at CFG0 + 2 and PACK at CFG0 + 3
+# (MF_UL_CFG_PWD_OFFSET / MF_UL_CFG_PACK_OFFSET, mf_ultralight_listener.c is_pwd_or_pack).
+# CFG0 / Pages total: UL11 16 / 20, UL21 37 / 41, NTAG210 16 / 20, NTAG212 37 / 41,
+# NTAG213(F) 41 / 45, 215(F) 131 / 135, 216(F) 227 / 231 (all total - 4); NTAG I2C Plus
+# 1K / 2K 227 / 236 / 492 (cfg0_page).
+strip_types = ["Mifare Ultralight 11", "Mifare Ultralight 21", "NTAG213F", "NTAG215F", "NTAG216F", "NTAG I2C Plus 1K", "NTAG I2C Plus 2K"]
+cfg0_page = { "NTAG I2C Plus 1K" = 227, "NTAG I2C Plus 2K" = 227 }  # CFG0 not at the end
+# Ultralight-family types without PWD_AUTH (type_info). cards.strip refuses a type in none of
+# [keys.ulc].types, types, strip_types and this list. UL AES keys are never in a dump (plan 4.3).
+no_pwd_types = ["Mifare Ultralight", "NTAG203", "Mifare Ultralight Nano", "Mifare Ultralight AES", "NTAG I2C 1K", "NTAG I2C 2K"]
+# Pages counted from the end of the card (Pages total): CFG0 (AUTH0 in byte 3), CFG1 (ACCESS
+# in byte 0), PWD. Added only when the card is protected: ACCESS.PROT, or NFC_CNT_EN with
+# NFC_CNT_PWD_PROT (then the counter is readable only after PWD_AUTH).
+cfg0_from_end = 4
+access_from_end = 3
+pwd_from_end = 2
+# PACK is the page after PWD: bytes 0..1 (2..3 are RFUI). Byte ranges are inclusive.
+pack_from_end = 1
+pack_bytes = [0, 1]
+pwd_bytes = [0, 3]
+# Last user-memory page of an NTAG21x, counted from the end (Pages total - 6: NTAG215 has user
+# pages 4..129 of 135). Used by the write cases to build a blank target and to name the pages
+# that `nfc write` must fill.
+user_end_from_end = 6
+prot_bit = "0x80"
+cnt_en_bit = "0x10"
+cnt_pwd_bit = "0x08"
+
+# Device types cards.strip passes without a key layout: each reason is checked in the type's
+# serializer (mimc/src/protocols/*/*_file.c). Any other Device type is refused, and so is a
+# type below carrying a Classic / Ultralight layout line. Mifare Plus (its emulation build
+# stores block data) and NTAG 424 DNA (no format yet) are not listed, so they are refused.
+[keys.keyless]
+"ISO14443-3A" = "UID, ATQA, SAK only (iso14443_3a_file.c)"
+"ISO14443-3B" = "UID, Application data, Protocol info only (iso14443_3b_file.c)"
+"ISO14443-4A" = "the 3A keys plus the ATS bytes (iso14443_4a_file.c)"
+"ISO14443-4B" = "the 3B keys only (iso14443_4b_file.c:5-6)"
+"ISO15693-3" = "UID, DSFID, AFI, IC reference, lock bits, block data, security status (iso15693_3_file.c)"
+"FeliCa" = "key versions only; the Lite card key block is checked (keys.felica) (felica_file.c)"
+"Mifare DESFire" = "key settings, key versions and file data; never key bytes (mf_desfire_file.c)"
+"Type 4 Tag" = "the NDEF message only (type4_file.c)"
+"EMV" = "PPSE / application FCI, GPO and records: card data, no key (emv_file.c:5-8)"
+"Aliro" = "SELECT and AUTH0 request / response and the transcript: no long-term key (aliro_file.c:5-7)"
+"SLIX" = "no secret present when no Password line is non-zero; a non-zero one is refused (slix_file.c:42-47, 303-312)"
+
+# FeliCa Lite: the dump holds every Lite block as `Block <index>`: SF1, SF2, 16 data bytes
+# (felica_file.c:658-664). Index 22 is block 0x87, the card key CK (felica.c
+# felica_lite_index: 0x80..0x88 at 15..23). A block the card refuses is stored as zeros
+# (felica_poller.c:306-309), so a real read holds no CK; a non-zero CK row is refused.
+[keys.felica]
+lite_ck_row = "Block 22"
+lite_data_from = 2
+
+# The comment lines this stack's serializers write (every mimc_kv_write_comment / comment()
+# call in mimc/src/device/mimc_device_text.c and mimc/src/protocols/*/*_file.c). cards.strip
+# keeps a comment only when the whole line (trailing spaces trimmed) is "# " + an `exact`
+# entry, or the device-type list "# Device type can be <name>, <name>..." whose names are all
+# from `device_type_names` (mimc_device_text.c save_types_comment; the names cannot hold a hex
+# pair run). Every other comment line is dropped from the public text.
+[keys.comments]
+exact = [
+    "UID is common for all formats",
+    "ISO14443-3A specific data", "ISO14443-3B specific data", "ISO14443-4A specific data",
+    "ISO15693-3 specific data", "SLIX specific data", "Type 4 Tag specific data",
+    "Mifare DESFire specific data", "EMV specific data", "Aliro specific data",
+    "Mifare Plus specific data", "NTAG/Ultralight specific data", "Mifare Classic specific data",
+    "Mifare Classic blocks, '??' means unknown data",
+    "FeliCa specific data", "Felica Lite specific data", "Felica Standard specific data",
+    "Aliro framing: CSA Aliro 1.0 (26-42802-001)",
+    "Data Storage Format Identifier", "Application Family Identifier",
+    "IC Reference - Vendor specific meaning", "Lock Bits",
+    "Number of memory blocks, valid range = 1..256",
+    "Size of a single memory block, valid range = 01...20 (hex)",
+    "Partial card: blocks not read are stored as 00",
+    "Block Security Status: 01 = locked, 00 = not locked",
+    "SLIX capabilities field affects emulation modes. Possible options: Default, AcceptAllPasswords",
+    "Passwords are optional. If a password is omitted, a default value will be used",
+    "Protection pointer configuration", "SLIX Lock Bits",
+    "This is the card's originality signature, stored as read from the card. It is never verified here.",
+]
+device_type_names = [
+    "ISO14443-3A", "ISO14443-3B", "ISO14443-4A", "ISO14443-4B", "ISO15693-3", "FeliCa",
+    "NTAG/Ultralight", "Mifare Classic", "Mifare DESFire", "SLIX", "Type 4 Tag", "EMV", "Aliro",
+    "Mifare Plus", "NTAG 424 DNA",
+]
+
+# Ultralight family. `pages`: the total page count of every type of [keys.ulc].types,
+# [keys.ulpwd].types / strip_types / no_pwd_types, from mimc/src/protocols/mf_ultralight/
+# mf_ultralight.c type_info (I2C 2K / Plus 2K: MF_UL_PAGES_I2C_2K / _PLUS_2K, mf_ultralight.h);
+# cards.strip requires `Pages total` to equal the declared type's count, except the generic
+# type: a Type 2 tag with no GET_VERSION is sized from its capability container (P6-T2SIZE),
+# from its table count up to `generic_max_pages` (CONFIG_MIMC_MF_ULTRALIGHT_MAX_PAGES
+# default); it has no key pages. `headers`: every
+# non-row key of the format (mimc_device_text.c, iso14443_3a_file.c, mf_ultralight_file.c);
+# with exact `Page N` rows the only lines cards.strip accepts in an Ultralight dump.
+[keys.ultralight]
+generic_type = "Mifare Ultralight"
+generic_max_pages = 256
+pages = { "Mifare Ultralight" = 16, "NTAG203" = 42, "Mifare Ultralight C" = 48, "Mifare Ultralight 11" = 20, "Mifare Ultralight 21" = 41, "NTAG213" = 45, "NTAG215" = 135, "NTAG216" = 231, "Mifare Ultralight Nano" = 14, "Mifare Ultralight AES" = 60, "NTAG210" = 20, "NTAG212" = 41, "NTAG213F" = 45, "NTAG215F" = 135, "NTAG216F" = 231, "NTAG I2C 1K" = 231, "NTAG I2C Plus 1K" = 236, "NTAG I2C 2K" = 485, "NTAG I2C Plus 2K" = 492 }
+headers = ["Filetype", "Version", "Device type", "UID", "ATQA", "SAK", "Data format version", "NTAG/Ultralight type", "Signature", "Mifare version", "Counter 0", "Counter 1", "Counter 2", "Tearing 0", "Tearing 1", "Tearing 2", "Pages total", "Pages read", "Failed authentication attempts"]
+
+# ---- Personal data (plan 4.3, AQ8): cards.mask_personal, permanent, applied at clone time ----
+# In a dump whose Device type is listed (one that only looks like it, `emv` or `EMV2`, is
+# refused), only the line names below pass: `lines` (mimc_device_text.c, iso14443_3a_file.c,
+# iso14443_4a_file.c, emv_file.c:22-28), `line_regex` and the TLV lines. `key_regex` lines
+# are walked as BER-TLV and every PAN digit but the last `keep_last` becomes 0: tag 5A (BCD,
+# trailing F pad kept) and tag 57 (the digits before the D separator); lengths and every
+# other byte are unchanged. `tlv_lines` are walked and must hold no PAN tag. In every walked
+# line each tag must be in `tags` (masked), `refuse` or `keep`: any other tag refuses the
+# dump, and so does a `text` tag (ASCII) holding more than `text_digits_max` digits in a
+# row. A 5A or 57 PAN must be 12..19 digits (5A: 6..10 bytes, one trailing F pad) and the
+# 57 one equal a 5A one; records without a PAN refuse; after the mask, `probe_digits`
+# consecutive digits of a PAN anywhere in the dump (BCD or hex at any alignment, ASCII or
+# its hex) refuse. Another PAN location is never masked by widening this table alone.
+[mask.emv_pan]
+device_types = ["EMV"]
+lines = [
+    "Filetype", "Version", "Device type", "UID", "ATQA", "SAK",
+    "T0", "TA(1)", "TB(1)", "TC(1)", "T1...Tk", "ATS",
+    "Application AID", "Record Count",
+]
+line_regex = ["Record \\d+ SFI", "Record \\d+ Number"]
+tlv_lines = ["PPSE FCI", "Application FCI", "GPO Data", "GPO Response"]
+key_regex = ["Record \\d+"]
+tags = ["5A", "57"]
+refuse = [
+    "56", "9F6B", "9F1F", "9F20",   # Track 1 data, Track 2 data (the 9F6B copy), Track 1 / 2 discretionary data
+    "5F20",                         # cardholder name
+]
+keep = [
+    "6F", "A5", "BF0C", "61", "73", "70", "77",              # templates: FCI, FCI proprietary, issuer discretionary, application, directory discretionary, record, GPO format 2
+    "84", "4F", "50", "87", "88", "9F38", "5F2D", "9F11", "9F12", "9F4D", "9F0A",  # PPSE and application selection (FCI)
+    "83", "80", "82", "94",                                  # GPO: command template, format 1 answer, AIP, AFL
+    "5F24", "5F25", "5F28", "5F30", "5F34", "9F07", "9F08",  # record: dates, country, service code, PAN sequence, usage control, version
+    "8C", "8D", "8E", "9F0D", "9F0E", "9F0F", "9F42", "9F44", "9F49", "9F69", "9F6C", "9F6E",  # record: DOLs, CVM list, action codes, currency, card qualifiers
+    "8F", "90", "92", "93", "9F32", "9F46", "9F47", "9F48", "9F4A",  # record: offline authentication keys and certificates
+]
+text = ["50", "9F12", "5F2D"]  # ASCII: application label, preferred name, language preference
+text_digits_max = 12
+keep_last = 4
+probe_digits = 6  # after the mask, no run this long of a PAN may remain anywhere
+
+# ---- ISO-DEP: the presented ATS (mimc/src/protocols/iso14443_4a/iso14443_4a_listener.c) ----
+
+[[rule]]
+id = "isodep-ta1-106"
+protocols = ["ISO14443-4A", "Mifare DESFire", "EMV", "Aliro", "Type 4 Tag"]
+keys = ["TA(1)"]
+expect = "const"
+value = "80"
+why = "The emulating listener presents TA(1)=80 (106 kbit/s both ways) whatever the stored ATS holds; the reader saves what it received."
+source = "DECISIONS P4-27; iso14443_4a_listener.c present_ats(): a.ta1 = TA1_106_ONLY. Library-wide policy for every radio, not NFCT specific."
+
+[[rule]]
+id = "isodep-tc1-no-nad"
+protocols = ["ISO14443-4A", "Mifare DESFire", "EMV", "Aliro", "Type 4 Tag"]
+keys = ["TC(1)"]
+expect = "mask_clear"
+mask = "01"
+base = 16
+why = "The presented TC(1) clears the NAD-supported bit; the listener drops NAD blocks. At the APDU level on the stack the caller gives no TC(1): a radio of rf.h sends the stack's own, 02 (DID supported, NAD not), whatever the stored ATS holds. So a stored 02 reads as stored, a stored 03 reads as this rule expects, and another stored TC(1) differs and is not covered here. A PN7160 card presents 02 too since stack 974fd4a (LI_A_RATS_TC1 with DID)."
+source = "DECISIONS P4-33; present_ats(): tc1 & ~TC1_NAD. zephyr-nfc-stack ccecfb33: subsys/nfc_stack/ce/ce_isodep.c rats() (TC(1) = TC1_DID, 02); include/nfc_stack/ce.h 'Type 4 tag, activation and ISO-DEP'. zephyr-nfc-stack 974fd4a: subsys/nfc_stack/nci/nci_backend.c (LI_A_RATS_TC1 = TC1_DID)."
+
+[[rule]]
+id = "isodep-fsci-clamp"
+protocols = ["ISO14443-4A", "Mifare DESFire", "EMV", "Aliro", "Type 4 Tag"]
+keys = ["T0"]
+expect = "fsci_clamp"
+block_size = 256
+base = 16
+why = "T0 low nibble (FSCI) is min(stored FSCI, fsxi_for(min(MIMC_ISO14443_4A_BLOCK_SIZE, link))) with link = the card radio's max frame (RAW) or max frame + 2 (above RAW); the Y(1) high nibble must be unchanged. At the APDU level on the stack the host gives that FSCI to the stack, which announces it when it is not above the largest FSCI whose frame without its CRC_A fits both the radio's frame and CONFIG_NFC_STACK_CE_FRAME_MAX, and its own otherwise. The check takes the formula with the card radio's `max frame` from `nfc info`, with and without the 2 CRC bytes."
+source = "iso14443_4a_listener.c present_ats() and session_link(); mimc_isodep_fsxi_for(); mimc_nfcs_emul.c ats_fsci(). zephyr-nfc-stack ccecfb33: include/nfc_stack/ce.h struct nfcs_ce_ats (fsci); subsys/nfc_stack/ce/ce_isodep.c nfcs_ce_isodep_start()."
+
+[[rule]]
+id = "isodep-tb1-stack-fwi"
+protocols = ["ISO14443-4A", "Mifare DESFire", "EMV", "Aliro", "Type 4 Tag"]
+keys = ["TB(1)"]
+expect = "tb1_fwi_floor"
+fwi_floor = 8
+base = 16
+card_names = ["nfct@d6000", "nfc-ce", "st25r@0", "nfc-st25r"]
+why = "TB(1) of an emulated ISO-DEP card on a radio of rf.h: mimc states the stored TB(1) (mimc_nfcs_emul.c ats_take(), each nibble capped at 8, FWI_T4AT,MAX and SFGI_T4AT,MAX: card files with FWI 9 to 14 exist) and the stack presents the larger of that FWI and its own, 8 on both radios today, and the stated SFGI. So a stored FWI of 8 reads as stored; only a stored FWI below 8, or a nibble above 8, differs, and it must read (max(min(FWI, 8), fwi_floor) << 4) | min(SFGI, 8), fwi_floor 8. Earlier runs (2026-11-26 and 2026-11-27, 81 -> 80 and 70 -> 80) were before the stack took TB(1): an 81 -> 80 is now a regression. Scoped to these two radios (both names each has had): a PN7160 card presents the stated TB(1) without the raise (stack 08bf97a)."
+source = "zephyr-nfc-stack 3424fc7: include/nfc_stack/ce.h struct nfcs_ce_ats tb1 (FWI raised to the stack's, SFGI as given, a nibble above 8 -EINVAL at nfcs_start()); subsys/nfc_stack/ce/ce_isodep.c rats(). mimc_nfcs_emul.c ats_take(). To be confirmed by the next bench run."
+
+[[rule]]
+id = "pn7160-listen-fsci-8"
+protocols = ["ISO14443-4A", "Mifare DESFire", "EMV", "Aliro", "Type 4 Tag"]
+keys = ["T0"]
+expect = "fsci_fixed"
+fsci = 8
+base = 16
+card_names = ["nfc-pn7160", "pn7160@28"]
+why = "A PN7160 card presents its own FSCI (8 = 256 B) in T0 whatever the stored ATS holds. The stack's NCI backend writes nothing for T0: of the ATS it writes the historical bytes, the highest bit rate TA(1) offers and the DID bit of TC(1). NCI 2.0 has no parameter for the FSCI, so the one the host states has no effect on a controller. Y(1) (the high nibble) must be unchanged. Seen on silicon 2026-11-17 (T0 75 -> 78 and 77 -> 78) and 2026-11-27."
+source = "zephyr-nfc-stack ccecfb33: include/nfc_stack/ce.h 'Controller' (T0 with FSCI is the controller's, NCI 2.0 Table 42 has no parameter for it) and struct nfcs_ce_ats (fsci); subsys/nfc_stack/nci/nci_backend.c listen_params_of(). Bench runs 2026-11-17 and 2026-11-27, dk0/2 -> dk0/0."
+
+[[rule]]
+id = "pn7160-listen-rid-random"
+protocols = ["ISO14443-3A", "ISO14443-4A", "Mifare DESFire", "EMV", "Aliro", "Type 4 Tag"]
+keys = ["UID"]
+expect = "rid_random"
+card_names = ["nfc-pn7160", "pn7160@28"]
+why = "A 4-byte NFCID1 whose first byte is 08 is a random ID (RID) by ISO/IEC 14443-3. The stack's NCI backend writes the profile's NFCID1 to LA_NFCID1 as given. What the controller does with one that starts 08 is not stated in the stack's files and rests on the bench alone: the PN7160 presents 08 and three new random bytes at every session (2026-11-17: Emv_visa UID 08 B2 C4 D6 read as 08 B4 E6 1A, 08 0B EE 6A, ... over four runs; 2026-11-27: one read, again 08 and other bytes than stored). The stored bytes cannot be presented; the RID marker is kept."
+source = "ISO/IEC 14443-3 (UID0 = 08h: single-size random ID); zephyr-nfc-stack ccecfb33: subsys/nfc_stack/nci/nci_backend.c listen_params_of() (LA_NFCID1 is the profile's NFCID1). Bench runs 2026-11-17 and 2026-11-27. That the PN7160 UM documents the 08h case: UNVERIFIED."
+
+[[rule]]
+id = "pn7160-listen-4b-protocol-info"
+protocols = ["ISO14443-4B"]
+keys = ["Protocol info"]
+expect = "const"
+value = "80 81 84"
+card_names = ["nfc-pn7160", "pn7160@28"]
+why = "A 4B card the PN7160 emulates (the stack's ISO-DEP card on NFC-B) with the stored protocol info 80 71 85 reads as 80 81 84. Byte 1 is equal. Byte 2, 71 -> 81: the FSCI (high nibble, 7 -> 8) is the controller's own, it builds FSCI itself; Protocol_Type (low nibble) is kept. Byte 3, 85 -> 84: FWI and ADC are kept and the CID bit of FO (b1) is clear because mimc clears it: mimc states 80 71 84, its 4B listener taking no CID and no NAD, and the stack writes that bit to the controller as the DID bit. Another value read is not covered."
+source = "zephyr-nfc-stack b3df102e: include/nfc_stack/ce.h 'Controller' (of a stated Protocol Info the controller takes the highest bit rate, Protocol_Type b1, FWI, b3 of ADC and the DID bit of FO; FSCI, the minimum TR2B, the NAD bit, b4 of ADC and the rest of byte 1 are its own). mimc_nfcs_emul.c protocol_info_take(); docs/NFC_STACK_MAPPING.md, the mimc_listener_start() row (NAD and CID bits clear); mimc/tests/nfcs_nfcbf/src/test_listen.c (the bytes 80 71 84). Bench run 2026-11-27, read of Iso14443_4b_sample, dk0/2 -> dk0/0."
+
+# ---- NTAG / Ultralight ----
+
+[[rule]]
+id = "ul-unauth-pages-read-minus-2"
+protocols = ["NTAG/Ultralight"]
+keys = ["Pages read"]
+expect = "minus"
+value = 2
+device_types = ["NTAG213", "NTAG215", "NTAG216"]
+when_flags = ["protected_no_key"]
+why = "A protected NTAG21x read without PWD_AUTH (the file carries no PWD) leaves the last two pages (PWD, PACK) unknown: the poller stores zeros and reports pages_read - 2 (Flipper behaviour). An unprotected or authenticated card, or a plain Ultralight, must read in full."
+source = "mf_ultralight_poller.c h_default_pass(): d->pages_read -= 2U. The listener serves PWD/PACK as zeros."
+
+[[rule]]
+id = "ul-partial-read-without-key"
+protocols = ["NTAG/Ultralight"]
+keys = ["Pages read"]
+expect = "le_source"
+when_flags = ["protected_no_key"]
+why = "Pages behind AUTH0 are not readable without the password or key. The fixture is protected and its file carried no key, so a partial read is expected. An unprotected card, or one whose key came from the file, must read in full."
+source = "mf_ultralight_poller.c h_pages() (a partial read keeps what was read), h_default_pass()."
+
+[[rule]]
+id = "ul-pages-beyond-read"
+protocols = ["NTAG/Ultralight"]
+key_regex = ["Page \\d+"]
+expect = "beyond_pages_read"
+when_flags = ["protected_no_key"]
+why = "A page at or beyond both the source's AUTH0 and the read-back's `Pages read` was never read: the reader stores zeros (or the AUTH0/PROT it inferred in the config pages). Pages below AUTH0 must match."
+source = "mf_ultralight_poller.c h_default_pass(): page[cfg][AUTH0] = pages_read, ACCESS |= PROT; unread pages stay zero."
+
+[[rule]]
+id = "ntag21x-tearing-not-read"
+protocols = ["NTAG/Ultralight"]
+device_types = ["NTAG210", "NTAG212", "NTAG213", "NTAG215", "NTAG216", "NTAG213F", "NTAG216F"]
+key_regex = ["Tearing [0-2]"]
+expect = "zeros"
+why = "NTAG21x has no CHECK_TEARING_EVENT (NTAG213/215/216 datasheet, command set), so the reader does not send it on these types and saves every tearing flag as 00; a dump made by another reader may hold BD (the no-tearing value of an Ultralight EV1)."
+source = "mf_ultralight_nfcs.c: tearing read only with MF_UL_F_CHECK_TEARING; night run 2026-11-27, card tag4 (Tearing 2: BD -> 00)."
+
+[[rule]]
+id = "ul-nfc-counter-increments"
+protocols = ["NTAG/Ultralight"]
+keys = ["Counter 2"]
+expect = "ge_source"
+max_delta = 4
+why = "The NFC counter (NTAG21x, NFC_CNT_EN) counts +1 per field on the first READ of the emulated card, so a reader that may read it sees the stored value plus the reads of this session. The +4 is a MARGIN of field cycles (reads in this session), not a derived number; tighten it once the hardware runs show the real maximum."
+source = "mf_ultralight_listener.c mimc_counter(); the poller reads READ_CNT after the pages (h_counters)."
+
+[[rule]]
+id = "card-nfc-counter-increments"
+protocols = ["NTAG/Ultralight"]
+keys = ["Counter 2"]
+expect = "ge_source"
+max_delta = 4
+side = "card"
+why = "`nfc stop` saves the emulated card back as the reader changed it (dirty = counter change). The counter may only rise, by a few field cycles (the prototype saw +2 for one scan plus one read: the poller's field reset and default-pass open a second field)."
+source = "mf_ultralight_listener.c mimc_counter() (mimc_cnt_done reset on FIELD_OFF); DESIGN write-back P2b-6."
+
+# ---- generation chain (--generations) ----
+
+[[rule]]
+id = "gen-nfc-counter-rises"
+side = "generation"
+protocols = ["NTAG/Ultralight"]
+keys = ["Counter 2"]
+expect = "ge_source"
+max_delta = 4
+why = "A copy that carries the NFC counter (the fixture's password was added, so the counter was readable) counts +1 per field when it is emulated and read again, so the next copy holds a higher value. It may rise, by a few field cycles, never fall. A copy read without the password has no readable counter and stays equal."
+source = "mf_ultralight_listener.c mimc_counter(); mf_ultralight_poller.c h_counters(). The +4 is a MARGIN of fields per generation (scan + read = 2 seen), not a derived number."
+
+[[rule]]
+id = "pp-nfc-counter-rises"
+side = "pingpong"
+protocols = ["NTAG/Ultralight"]
+keys = ["Counter 2"]
+expect = "ge_source"
+max_delta = 4
+why = "As gen-nfc-counter-rises, per ping-pong hop: each emulated copy counts +1 per field of the read, so the next copy may hold a few more, never fewer. (The last copy against the source is covered by ul-nfc-counter-increments.)"
+source = "As gen-nfc-counter-rises."
+
+[[rule]]
+id = "gen-pn7160-rid-random"
+side = "generation"
+protocols = ["ISO14443-3A", "ISO14443-4A", "Mifare DESFire", "EMV", "Aliro", "Type 4 Tag"]
+keys = ["UID"]
+expect = "rid_random"
+card_names = ["nfc-pn7160", "pn7160@28"]
+why = "As pn7160-listen-rid-random, per generation: each emulation of a copy whose UID is a random ID (08 first) presents a new one, so copy k+1 holds other random bytes than copy k. Not a wrongly built copy: the stored UID cannot be presented by this chip; size and the 08 marker must stay."
+source = "As pn7160-listen-rid-random; bench 2026-11-17 --generations 3 Emv_visa dk0/2->dk0/0 (08 CB 31 18 -> 08 55 76 57 -> 08 D1 0B 1F)."
+
+[[rule]]
+id = "pp-pn7160-rid-random"
+side = "pingpong"
+protocols = ["ISO14443-3A", "ISO14443-4A", "Mifare DESFire", "EMV", "Aliro", "Type 4 Tag"]
+keys = ["UID"]
+expect = "rid_random"
+card_names = ["nfc-pn7160", "pn7160@28"]
+why = "As gen-pn7160-rid-random, per ping-pong hop in which the PN7160 is one of the pair (the hop where it emulates draws a new random ID)."
+source = "As pn7160-listen-rid-random."
+
+[[rule]]
+id = "pp-pn7160-listen-fsci-8"
+side = "pingpong"
+protocols = ["ISO14443-4A", "Mifare DESFire", "EMV", "Aliro", "Type 4 Tag"]
+keys = ["T0"]
+expect = "fsci_fixed"
+fsci = 8
+base = 16
+card_names = ["nfc-pn7160", "pn7160@28"]
+why = "As pn7160-listen-fsci-8, per ping-pong hop: the hop in which the PN7160 emulates a copy presents FSCI 8 whatever the copy holds (T0 75 -> 78, 77 -> 78), Y(1) unchanged; from then on every copy holds 8. Scoped to a pair with the PN7160 (card_names in a chain matches either radio)."
+source = "As pn7160-listen-fsci-8; bench 2026-11-17 --pingpong 4 dk0/0<->dk0/2 (hop 1->2)."
+
+# A ping-pong between the ST25R3916B and the PN7160. Since stack 08bf97a both radios present
+# the stored ATQA size bits and TC(1) 02, and the stated TB(1) (the ST25R3916B with its FWI
+# raised to 8), so a hop changes TB(1) only for a stored FWI below 8 and TC(1) only for a stored
+# value other than 02. `card_names` in a chain matches either radio of the pair, so a rule
+# cannot be tied to the hops of one radio. Type 4 Tag only: the one chain that was run.
+
+[[rule]]
+id = "pp-rf-listen-tb1-stack-fwi"
+side = "pingpong"
+protocols = ["Type 4 Tag"]
+keys = ["TB(1)"]
+expect = "tb1_fwi_floor"
+fwi_floor = 8
+base = 16
+card_names = ["nfc-pn7160", "pn7160@28"]
+why = "As isodep-tb1-stack-fwi, per hop: the hop the ST25R3916B emulates raises a stored FWI below 8 to 8 and keeps the SFGI; a hop the PN7160 emulates presents the copy's TB(1) as it is, so no later hop differs. A stored FWI of 8 differs on no hop. Not tied to the hop: a raise passes on any hop of a chain with the PN7160."
+source = "As isodep-tb1-stack-fwi; zephyr-nfc-stack 08bf97a: subsys/nfc_stack/nci/nci_backend.c (the stated TB(1) to LI_A_RATS_TB1). To be confirmed by the next bench run."
+
+[[rule]]
+id = "pp-rf-listen-tc1-stack"
+side = "pingpong"
+protocols = ["Type 4 Tag"]
+keys = ["TC(1)"]
+expect = "const"
+value = "02"
+card_names = ["nfc-pn7160", "pn7160@28"]
+why = "A hop of a copy whose TC(1) is not 02: both radios present 02 (DID supported, NAD not) whatever the copy holds, the stack's own on the ST25R3916B and LI_A_RATS_TC1 with DID on the PN7160, so the first hop reads 02 and no later one differs. A difference reaches a rule only when the values differ, so a stored 02 never needs it. Not tied to the hop."
+source = "zephyr-nfc-stack ccecfb33: subsys/nfc_stack/ce/ce_isodep.c rats() (TC(1) = TC1_DID, 02); 974fd4a: subsys/nfc_stack/nci/nci_backend.c (LI_A_RATS_TC1 = TC1_DID). Bench run 2026-11-27 showed 00 -> 02 hops while the PN7160 presented 00; to be confirmed by the next bench run."
+
+# ---- readers compared with each other on one real tag (manual card) ----
+
+[[rule]]
+id = "cross-nfc-counter-rises"
+side = "cross"
+protocols = ["NTAG/Ultralight"]
+keys = ["Counter 2", "Counter 0", "Counter 1"]
+expect = "ge_source"
+max_delta = 8
+why = "A real tag's counters rise with every read (NTAG21x NFC counter, Ultralight EV1 counters), so a later reader may see a higher value than the baseline reader. It may not fall."
+source = "NXP NTAG21x / MF0ULx1 datasheets (NFC counter, READ_CNT). The +8 is a MARGIN for the reads between two readers, not a derived number."
+
+[[rule]]
+id = "felica-listen-mrt-widened"
+protocols = ["FeliCa"]
+keys = ["Manufacture parameter"]
+expect = "mrt_widened"
+value = "48"
+why = "The FeliCa listener presents a PMm whose MRT bytes (2..7) are widened to 48 (T = 3625 us) where the stored value is below FELICA_LISTEN_MRT_MIN_US, so a host-run card can answer in time; the reader saves what it was given. The IC code bytes (0, 1) are kept. Seen 2026-11-17: ST25R emulation read by the PN7160, 05 01 00 10 00 00 4B 4B -> 05 01 48 48 48 48 4B 4B (Standard), 00 F1 00 00 00 01 43 00 -> 00 F1 48 48 48 48 43 48 (Lite-S)."
+source = "felica_listener.c felica_listener_begin (pmm_presented, MRT_WIDE); DECISIONS P5-21. Library policy for every card radio, not chip-specific."
+
+[[rule]]
+id = "felica-key-version-not-read"
+protocols = ["FeliCa"]
+key_regex = ["System [0-9]+", "Area [0-9]+", "Service [0-9]+"]
+expect = "key_version_unknown"
+why = "The FeliCa reader sends no Request Service (no key, read only, P5-21): every key version it saves is FFFF (unknown); the rest of the System/Area/Service line must equal the card's."
+source = "felica_poller.c (FELICA_KEY_VERSION_UNKNOWN); DECISIONS P5-21."
+
+# ---- Write mode (hw_replay.py --mode write) ----
+# The pages `nfc write` fills, by the fixture's type (`NTAG/Ultralight type`, else Device type):
+# 4..last_user_page. The library never writes pages 0..3, the dynamic lock bytes, or the
+# configuration, PWD and PACK pages. Types that are not listed are not written (Ultralight C,
+# NTAG203 and the newer family members: the shell says `Write not supported`).
+# `dynamic_lock` types have their lock bytes in the page after the last user page.
+[write.ultralight]
+dynamic_lock = ["Mifare Ultralight 21", "NTAG213", "NTAG215", "NTAG216"]
+
+[write.ultralight.last_user_page]
+"Mifare Ultralight" = 15
+"Mifare Ultralight 11" = 15
+"Mifare Ultralight 21" = 35
+"NTAG213" = 39
+"NTAG215" = 129
+"NTAG216" = 225
+
+# ---- Known failures and expected skips ----
+# At the end of the file. A row is known when
+# EVERY bad run matches the same block: case kind, protocol, card/reader radio names, verdict
+# and a case-sensitive `re.search` on the symptom. Expected skips are SKIP rows whose summary
+# matches one `reason`. A [[known]] block may set `expires = "YYYY-MM-DD"`; past that date the
+# report lists it as expired (it still applies).
+[[known]]
+id = "K-F1"
+case_kinds = ["write", "write-refusal"]
+card_names = ["nfc-st25r", "st25r@0"]
+reader_names = ["nfc-pn7160", "pn7160@28"]
+protocols = ["NTAG/Ultralight"]
+verdicts = ["FAIL-WRITE", "ERROR"]
+# Not a write that wrote no page: that is not this block's "after about 100 WRITEs".
+symptom = 'ETIMEDOUT(?!\): no pages written)'
+reason = "The PN7160 cannot decode one ST25R reply after about 100 WRITEs; the write stops part way with ETIMEDOUT."
+tracking = "stress pilot; parked, measured in the baseline only"
+
+[[expected_skip]]
+reason = "needs operator"
+why = "A manual reader or card needs a person; the row is a SKIP by design."
+
+[[expected_skip]]
+reason = "no capable coupled pair"
+why = "No radio pair on this bench reads and emulates the protocol; by design."
+
+[[expected_skip]]
+reason = "same content as"
+why = "Dedupe of a fixture with identical content; by design."
+
+[[expected_skip]]
+reason = "type not writable"
+why = "The write probe skips a type the shell cannot write; by design."
+
+[[expected_skip]]
+reason = "no NDEF message"
+why = "A Type 4 fixture with no message; nothing to write; by design."
+
+[[expected_skip]]
+reason = "not a card file"
+why = "A fixture without a Device type is not a card; by design."
+
+[[expected_skip]]
+reason = "ping-pong needs both radios"
+why = "The pair cannot both read and emulate the protocol; by design."
+
+[[expected_skip]]
+reason = "no 7-byte UID to change"
+why = "The refusal case needs a 7-byte UID; the fixture has none; by design."
+
+[[expected_skip]]
+reason = "^operator skipped this reader$"
+why = "The operator chose not to present the card to this reader (attended clone); by design."
+
+[[expected_skip]]
+reason = "^no board radio can read "
+why = "No board radio reads the card's protocol, so the clone has no reader; by design."
+
+[[expected_skip]]
+reason = "^keys not available$"
+why = "A keyed card's replay needs its entry in the git-ignored keys.local.toml; absent here, by design."
+
+[[expected_skip]]
+reason = "^key kind not addable over the shell$"
+why = "The card needs a key kind (mfp, ulaes) that nfc keys add does not take yet; by design."
+
+[[expected_skip]]
+reason = "^not byte-faithful$"
+why = "The card verify needs a replay that read back identical; a random UID, counter or ATS rewrite never compares equal; by design."
+
+[[expected_skip]]
+reason = "^no one-byte change defined for "
+why = "The card verify changes one user-data byte; the protocol has no such byte defined (DESFire, ISO 15693, FeliCa, ...); by design."

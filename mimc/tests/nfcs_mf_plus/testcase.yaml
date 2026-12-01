@@ -1,0 +1,33 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The MIFARE Plus read and write on the nfc-stack path (mf_plus_nfcs.c) against mimc's
+# scripted Plus SL3 card as a card model on zephyr-nfc-stack's emulated readers
+# (tests/common/nfcs_card); the SL1 label on a Type 2 target; the model, file and command suites
+# of the family, which need no radio.
+common:
+  tags:
+    - mimc
+    - ci_unit
+    - nfcs
+  platform_allow:
+    - mps2/an385
+  integration_platforms:
+    - mps2/an385
+  timeout: 600
+tests:
+  # On the emulated ST25R3916B.
+  mimc.nfcs_mf_plus: {}
+  # On the emulated PN7160 (NCI backend).
+  mimc.nfcs_mf_plus.pn7160:
+    extra_args:
+      - TEST_READER=PN7160
+  # The block store (CONFIG_MIMC_MF_PLUS_EMULATION) adds the bytes a read keeps, the refused write
+  # row of a saved model and the Plus SL3 card as the stack's APDU card (test_listen.c), which needs the stack's card emulation
+  # and its APDU kind (both default y under the NCI backend of common/boards/nfcs_emul.conf; stated
+  # here so the scenario does not lean on the default).
+  mimc.nfcs_mf_plus.emulation:
+    extra_configs:
+      - CONFIG_MIMC_MF_PLUS_EMULATION=y
+      - CONFIG_NFC_STACK_CE=y
+      - CONFIG_NFC_STACK_CE_APDU=y

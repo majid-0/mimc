@@ -1,0 +1,564 @@
+{
+ "schema_version": 2,
+ "meta": {
+  "started": "2026-11-19 15:19:45",
+  "commit": "a3d8c8f1",
+  "rules_file": "~/writable_ndef_msg-stress/scripts/hw_replay/rules.toml",
+  "radios": {
+   "dk0/0": {
+    "name": "nfc-st25r",
+    "ready": true,
+    "max_frame": 256,
+    "protocols": {
+     "ISO14443-3A": [
+      true,
+      true
+     ],
+     "NTAG/Ultralight": [
+      true,
+      true
+     ],
+     "ISO14443-4A": [
+      true,
+      true
+     ],
+     "Type 4 Tag": [
+      true,
+      true
+     ],
+     "Mifare DESFire": [
+      true,
+      true
+     ],
+     "EMV": [
+      true,
+      true
+     ],
+     "Aliro": [
+      true,
+      true
+     ],
+     "Mifare Classic": [
+      true,
+      false
+     ],
+     "ISO14443-3B": [
+      true,
+      false
+     ],
+     "ISO14443-4B": [
+      true,
+      false
+     ],
+     "FeliCa": [
+      true,
+      true
+     ],
+     "ISO15693-3": [
+      true,
+      false
+     ],
+     "SLIX": [
+      true,
+      false
+     ]
+    },
+    "write": [
+     "Mifare Classic",
+     "Mifare DESFire",
+     "NTAG/Ultralight",
+     "Type 4 Tag"
+    ]
+   },
+   "dk0/1": {
+    "name": "nfc-ce",
+    "ready": true,
+    "max_frame": 255,
+    "protocols": {
+     "ISO14443-3A": [
+      false,
+      true
+     ],
+     "NTAG/Ultralight": [
+      false,
+      true
+     ],
+     "ISO14443-4A": [
+      false,
+      true
+     ],
+     "Type 4 Tag": [
+      false,
+      true
+     ],
+     "Mifare DESFire": [
+      false,
+      true
+     ],
+     "EMV": [
+      false,
+      true
+     ],
+     "Aliro": [
+      false,
+      true
+     ],
+     "Mifare Classic": [
+      false,
+      true
+     ],
+     "ISO14443-3B": [
+      false,
+      false
+     ],
+     "ISO14443-4B": [
+      false,
+      false
+     ],
+     "FeliCa": [
+      false,
+      false
+     ],
+     "ISO15693-3": [
+      false,
+      false
+     ],
+     "SLIX": [
+      false,
+      false
+     ]
+    },
+    "write": []
+   },
+   "dk0/2": {
+    "name": "nfc-pn7160",
+    "ready": true,
+    "max_frame": 254,
+    "protocols": {
+     "ISO14443-3A": [
+      true,
+      false
+     ],
+     "NTAG/Ultralight": [
+      true,
+      false
+     ],
+     "ISO14443-4A": [
+      true,
+      true
+     ],
+     "Type 4 Tag": [
+      true,
+      true
+     ],
+     "Mifare DESFire": [
+      true,
+      true
+     ],
+     "EMV": [
+      true,
+      true
+     ],
+     "Aliro": [
+      true,
+      true
+     ],
+     "Mifare Classic": [
+      true,
+      false
+     ],
+     "ISO14443-3B": [
+      true,
+      false
+     ],
+     "ISO14443-4B": [
+      true,
+      true
+     ],
+     "FeliCa": [
+      true,
+      false
+     ],
+     "ISO15693-3": [
+      true,
+      false
+     ],
+     "SLIX": [
+      true,
+      false
+     ]
+    },
+    "write": [
+     "Mifare Classic",
+     "Mifare DESFire",
+     "NTAG/Ultralight",
+     "Type 4 Tag"
+    ]
+   }
+  }
+ },
+ "results": [
+  {
+   "fixture": "felica/Felica_lite_v4.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS-EXPECTED",
+   "summary": "1 diffs, all covered: felica-listen-mrt-widened",
+   "diffs": [
+    "read-back: Manufacture parameter differs [felica-listen-mrt-widened]"
+   ],
+   "rules_used": [
+    "felica-listen-mrt-widened"
+   ],
+   "keys_added": {},
+   "timings": {
+    "put": 1.42,
+    "emulate": 0.17,
+    "read": 1.29,
+    "cat": 0.76,
+    "total": 5.73
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 5,
+    "pass": 5,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795101585.0,
+   "t_end": 1795101585.0
+  },
+  {
+   "fixture": "felica/Felica_lite_v4.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "manual/phone",
+   "verdict": "SKIP",
+   "summary": "needs operator (--manual-reader phone)",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {},
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795101586.0,
+   "t_end": 1795101586.0
+  },
+  {
+   "fixture": "felica/Felica_standard.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS-EXPECTED",
+   "summary": "5 diffs, all covered: felica-key-version-not-read, felica-listen-mrt-widened",
+   "diffs": [
+    "read-back: Manufacture parameter differs [felica-listen-mrt-widened]",
+    "read-back: System 00 differs [felica-key-version-not-read]",
+    "read-back: Area 000 differs [felica-key-version-not-read]",
+    "read-back: Service 000 differs [felica-key-version-not-read]",
+    "read-back: Service 001 differs [felica-key-version-not-read]"
+   ],
+   "rules_used": [
+    "felica-key-version-not-read",
+    "felica-listen-mrt-widened"
+   ],
+   "keys_added": {},
+   "timings": {
+    "put": 1.11,
+    "emulate": 0.18,
+    "read": 1.18,
+    "cat": 0.56,
+    "total": 5.09
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 5,
+    "pass": 5,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795101587.0,
+   "t_end": 1795101587.0
+  },
+  {
+   "fixture": "felica/Felica_standard.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "manual/phone",
+   "verdict": "SKIP",
+   "summary": "needs operator (--manual-reader phone)",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {},
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795101588.0,
+   "t_end": 1795101588.0
+  },
+  {
+   "fixture": "felica/Felica_standard_tree.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS-EXPECTED",
+   "summary": "5 diffs, all covered: felica-key-version-not-read, felica-listen-mrt-widened",
+   "diffs": [
+    "read-back: Manufacture parameter differs [felica-listen-mrt-widened]",
+    "read-back: System 00 differs [felica-key-version-not-read]",
+    "read-back: Area 000 differs [felica-key-version-not-read]",
+    "read-back: Service 000 differs [felica-key-version-not-read]",
+    "read-back: Service 001 differs [felica-key-version-not-read]"
+   ],
+   "rules_used": [
+    "felica-key-version-not-read",
+    "felica-listen-mrt-widened"
+   ],
+   "keys_added": {},
+   "timings": {
+    "put": 0.99,
+    "emulate": 0.18,
+    "read": 1.23,
+    "cat": 0.55,
+    "total": 5.0
+   },
+   "notes": [
+    "put-check: header fields normalised by the board: Directory Tree"
+   ],
+   "repeats": {
+    "runs": 5,
+    "pass": 5,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795101589.0,
+   "t_end": 1795101589.0
+  },
+  {
+   "fixture": "felica/Felica_standard_tree.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "manual/phone",
+   "verdict": "SKIP",
+   "summary": "needs operator (--manual-reader phone)",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {},
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795101590.0,
+   "t_end": 1795101590.0
+  },
+  {
+   "fixture": "flipper_ours/Felica.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS-EXPECTED",
+   "summary": "1 diffs, all covered: felica-listen-mrt-widened",
+   "diffs": [
+    "read-back: Manufacture parameter differs [felica-listen-mrt-widened]"
+   ],
+   "rules_used": [
+    "felica-listen-mrt-widened"
+   ],
+   "keys_added": {},
+   "timings": {
+    "put": 1.56,
+    "emulate": 0.17,
+    "read": 1.22,
+    "cat": 0.75,
+    "total": 5.93
+   },
+   "notes": [
+    "put-check: header fields normalised by the board: Data format version"
+   ],
+   "repeats": {
+    "runs": 5,
+    "pass": 5,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795101591.0,
+   "t_end": 1795101591.0
+  },
+  {
+   "fixture": "flipper_ours/Felica.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "manual/phone",
+   "verdict": "SKIP",
+   "summary": "needs operator (--manual-reader phone)",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {},
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795101592.0,
+   "t_end": 1795101592.0
+  },
+  {
+   "fixture": "ntag213",
+   "proto": "NTAG/Ultralight",
+   "card": "manual/ntag213",
+   "reader": "-",
+   "verdict": "SKIP",
+   "summary": "needs operator (--manual-card ntag213)",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {},
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   },
+   "kind": "real",
+   "case_kind": "real",
+   "t_start": 1795101593.0,
+   "t_end": 1795101593.0
+  },
+  {
+   "fixture": "st25tn01k",
+   "proto": "ISO14443-3A",
+   "card": "manual/st25tn01k",
+   "reader": "-",
+   "verdict": "SKIP",
+   "summary": "needs operator (--manual-card st25tn01k)",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {},
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   },
+   "kind": "real",
+   "case_kind": "real",
+   "t_start": 1795101594.0,
+   "t_end": 1795101594.0
+  },
+  {
+   "fixture": "iso15693_a",
+   "proto": "ISO15693-3",
+   "card": "manual/iso15693_a",
+   "reader": "-",
+   "verdict": "SKIP",
+   "summary": "needs operator (--manual-card iso15693_a)",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {},
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   },
+   "kind": "real",
+   "case_kind": "real",
+   "t_start": 1795101595.0,
+   "t_end": 1795101595.0
+  },
+  {
+   "fixture": "iso15693_b",
+   "proto": "ISO15693-3",
+   "card": "manual/iso15693_b",
+   "reader": "-",
+   "verdict": "SKIP",
+   "summary": "needs operator (--manual-card iso15693_b)",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {},
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   },
+   "kind": "real",
+   "case_kind": "real",
+   "t_start": 1795101596.0,
+   "t_end": 1795101596.0
+  },
+  {
+   "fixture": "iso15693_c",
+   "proto": "ISO15693-3",
+   "card": "manual/iso15693_c",
+   "reader": "-",
+   "verdict": "SKIP",
+   "summary": "needs operator (--manual-card iso15693_c)",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {},
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   },
+   "kind": "real",
+   "case_kind": "real",
+   "t_start": 1795101597.0,
+   "t_end": 1795101597.0
+  },
+  {
+   "fixture": "desfire_ev2",
+   "proto": "Mifare DESFire",
+   "card": "manual/desfire_ev2",
+   "reader": "-",
+   "verdict": "SKIP",
+   "summary": "needs operator (--manual-card desfire_ev2)",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {},
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   },
+   "kind": "real",
+   "case_kind": "real",
+   "t_start": 1795101598.0,
+   "t_end": 1795101598.0
+  }
+ ]
+}

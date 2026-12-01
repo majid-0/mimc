@@ -1,0 +1,35 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_ISO14443_3B
+	bool "ISO/IEC 14443 type B (activation)"
+	default y
+	help
+	  ISO14443-3B card model, `.nfc` loader and card-emulation filter:
+	  WUPB, ATQB, ATTRIB, HLTB. Parent of ISO14443-4B. A 3B card is
+	  emulated only with MIMC_ISO14443_3B_EMULATION.
+
+if MIMC_ISO14443_3B
+
+config MIMC_ISO14443_3B_BUF_SIZE
+	int "Frame buffer of a 3B context (bytes)"
+	default 258 if MIMC_ISO14443_4B
+	default 32
+	range 16 4098
+	help
+	  Capacity of the buffers that carry one frame with its CRC_B. The
+	  ISO-DEP child needs its block size plus the two CRC bytes.
+
+config MIMC_ISO14443_3B_EMULATION
+	bool "NFC-B frame emulation (3B cards, 4B cards at RAW)"
+	default n
+	help
+	  Build the NFC-B frame profile of zephyr-nfc-stack's card emulation,
+	  which hosts a 3B card and a 4B card whose listener runs the block
+	  protocol itself. No radio of the pinned stack listens at the frame
+	  kind of NFC-B, so without this option a 3B card has no emulation
+	  profile and a 4B card has one only on a radio that serves the stack's
+	  ISO-DEP card on NFC-B (an NCI controller). The 3B listener stays
+	  built for the 4B one, which embeds it.
+
+endif # MIMC_ISO14443_3B

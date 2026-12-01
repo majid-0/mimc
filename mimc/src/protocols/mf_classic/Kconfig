@@ -1,0 +1,52 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_MF_CLASSIC
+	bool "MIFARE Classic (known-key read)"
+	default y
+	depends on MIMC_ISO14443_3A
+	help
+	  MIFARE Classic card model, stack reader and card-emulation filter (child
+	  of ISO14443-3A). The reader reads with the keys the user saved and, with
+	  MIMC_KEYS_CLASSIC_FACTORY, the published factory keys after them; with
+	  no others. It never recovers a key.
+
+if MIMC_MF_CLASSIC
+
+config MIMC_MF_CLASSIC_MAX_BLOCKS
+	int "Blocks a card model holds"
+	default 64
+	range 20 256
+	help
+	  Capacity of the model's block array (16 bytes each). 64 holds a whole 1K
+	  card; a larger card is read up to this many blocks and recorded as
+	  partial. 256 holds a 4K card.
+
+config MIMC_MF_CLASSIC_KEYS_MAX
+	int "Keys tried per read"
+	default 8
+	range 1 32
+	help
+	  At most this many keys are tried per read: the user's saved keys (the
+	  UID-scoped ones first), then the factory keys of
+	  MIMC_KEYS_CLASSIC_FACTORY in the rows left free. Each sector costs at
+	  most two times this many authentications.
+
+config MIMC_MF_CLASSIC_TEST_FIXED_NONCE
+	bool "Fixed nonces for tests"
+	default n
+	depends on ZTEST
+	help
+	  Test builds only: the listener uses a fixed tag nonce, so a recorded
+	  exchange can be replayed.
+
+config MIMC_MF_CLASSIC_NFCS_WRITE
+	bool "Write data blocks on zephyr-nfc-stack radios"
+	default y
+	depends on NFC_STACK
+	help
+	  The writer of the zephyr-nfc-stack path (mf_classic_nfcs.c). Off: the
+	  writer is not built, a Classic write on an nfc-stack radio is
+	  -ENOTSUP, and a read-only image holds no write command.
+
+endif # MIMC_MF_CLASSIC

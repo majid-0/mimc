@@ -1,0 +1,6 @@
+# The documentation site (docs/conf.py). Exact versions: Read the Docs and scripts/build_docs.sh
+# build the same site.
+sphinx==9.2.0
+breathe==5.1.0
+myst-parser==5.2.0
+sphinx-rtd-theme==3.1.0

@@ -1,0 +1,23 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * nfc-radio0 as zephyr-nfc-stack's NFCT radio on its model of the peripheral, for QEMU
+ * (mps2/an385): an NFCT node (Zephyr's binding nordic,nrf-nfct-v2) at a free address; the
+ * model stands in for the registers (CONFIG_NFC_STACK_NFCT_MODEL). No reader drives the
+ * model here, so the card is presented and never activated. Use with nfcs_emul_nfct.conf.
+ */
+
+/ {
+	aliases {
+		nfc-radio0 = &nfcs_emul_nfct;
+	};
+
+	nfcs_emul_nfct: nfct@bef20000 {
+		compatible = "nordic,nrf-nfct-v2";
+		status = "okay";
+		reg = <0xbef20000 0x1000>; /* a free address: the peripheral is modelled */
+		interrupt-parent = <&nvic>;
+		interrupts = <30 1>;
+	};
+};

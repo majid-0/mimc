@@ -1,0 +1,43 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_MF_PLUS
+	bool "MIFARE Plus"
+	depends on MIMC_ISO14443_4A
+	depends on ENTROPY_HAS_DRIVER || TEST_RANDOM_GENERATOR
+	help
+	  MIFARE Plus card model, ".nfc" I/O and SL3 reader (child of
+	  ISO14443-4A). Card emulation is opt-in with
+	  MIMC_MF_PLUS_EMULATION; without it a listen start returns
+	  -ENOTSUP. The reader draws RndA from sys_csrand_get(), so a
+	  CSPRNG is required: an entropy driver, or TEST_RANDOM_GENERATOR in
+	  tests (which selects the insecure test CSPRNG).
+
+if MIMC_MF_PLUS
+
+config MIMC_MF_PLUS_KEYS_MAX
+	int "Plus SL3 sector keys kept per read"
+	default 32
+	range 1 40
+	help
+	  The user's saved keys copied for one read. One row is one sector
+	  key block (0x4000 + sector * 2 + key type); the reader sends at
+	  most one authentication per row, on its own sector. 32 covers a
+	  2K card (32 sectors) and the first 128 blocks of a 4K card.
+
+config MIMC_MF_PLUS_EMULATION
+	bool "Emulate a MIFARE Plus card at SL3 (block store)"
+	default n
+	depends on MIMC_MF_PLUS
+	help
+	  Add the SL3 card listener and a block store to the Plus model:
+	  256 blocks of 16 B (4096 B) in struct mf_plus_data, so the
+	  device union, the RAM storage slot and the ".nfc" text grow. The
+	  listener serves GET_VERSION, first and following authentication,
+	  encrypted READ 0x31 and WRITE 0xA1 with caller-provided keys;
+	  without the gate a listen start returns -ENOTSUP and no block
+	  byte is stored. A read keeps the bytes of each block it verified
+	  in the store (and the ".nfc" file). SL1 and SL2 cards stay
+	  unemulated.
+
+endif # MIMC_MF_PLUS

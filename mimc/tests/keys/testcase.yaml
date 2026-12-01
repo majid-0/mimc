@@ -1,0 +1,56 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+tests:
+  # T13: the RAM backend variant holds three 6144 B slots and three
+  # 6 KB test buffers; with the ISO-DEP L3 contexts (whole-archive) it no
+  # longer fits qemu's 64 KB (96.6 % with ISO-DEP off, overflow with it on),
+  # so it runs on mps2/an385. The fs variant stays on qemu.
+  mimc.keys:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 300
+  mimc.keys.fs:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - qemu_cortex_m3
+    integration_platforms:
+      - qemu_cortex_m3
+    extra_conf_files:
+      - prj.conf
+      - fs.conf
+    extra_dtc_overlay_files:
+      - fs.overlay
+    timeout: 300
+  # No Classic and no DESFire: the key choice answers -ENOTSUP for them (test_not_built.c).
+  mimc.keys.not_built:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    extra_configs:
+      - CONFIG_MIMC_MF_CLASSIC=n
+      - CONFIG_MIMC_MF_DESFIRE=n
+    timeout: 300
+  # No factory Classic keys: a read offers the saved keys only (test_factory_keys.c).
+  mimc.keys.factory_off:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    extra_configs:
+      - CONFIG_MIMC_KEYS_CLASSIC_FACTORY=n
+    timeout: 300

@@ -1,0 +1,38 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+sample:
+  name: emulate_tag
+  description: The board's NFCT emulates an NDEF URL tag (one URI record)
+tests:
+  # Build only: the nRF54LM20 DK image with the NFCT as its only radio (an nfc-stack radio,
+  # the stack's APDU card hosting mimc's Type 4 listener).
+  samples.emulate_tag.lm20dk:
+    build_only: true
+    tags:
+      - mimc
+      - ci_build
+    platform_allow:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    integration_platforms:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+  # On zephyr-nfc-stack's NFCT radio over its peripheral model in QEMU: the listen session,
+  # the APDU profile of the Type 4 card accepted by nfcs_start(); no reader drives the model, so the card is
+  # never activated and no frame is answered here.
+  samples.emulate_tag.nfcs_model:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 120
+    harness: console
+    harness_config:
+      type: one_line
+      regex:
+        - "Emulating https://example.com on "
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../boards/overlays/nfcs_emul_nfct.overlay"
+      - EXTRA_CONF_FILE="../../boards/overlays/nfcs_emul_nfct.conf"

@@ -1,0 +1,1006 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Written by scripts/hw_report.py --support from committed files; do not edit.
+
+schema = 1
+
+[[feature]]
+id = "nfc-ce:-:replay"
+radio = "nfc-ce"
+protocol = "-"
+operation = "replay"
+level = "mock"
+supported = false
+commit = "6c0bfde"
+date = "2026-11-21"
+note = ""
+
+[[feature.evidence]]
+file = "mock-2026-11-21-6c0bfde.json"
+kind = "mock"
+result = "pass"
+cases = ["mimc/tests/svc"]
+
+[[feature]]
+id = "nfc-ce:Aliro:emulate"
+radio = "nfc-ce"
+protocol = "Aliro"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:aliro/Aliro_sample.nfc@dk0/1,dk0/0", "read:aliro/Aliro_sample.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-ce:EMV:emulate"
+radio = "nfc-ce"
+protocol = "EMV"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:emv/Emv_visa.nfc@dk0/1,dk0/0", "read:emv/Emv_visa.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-ce:ISO14443-3A:emulate"
+radio = "nfc-ce"
+protocol = "ISO14443-3A"
+operation = "emulate"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-ce:ISO14443-4A:emulate"
+radio = "nfc-ce"
+protocol = "ISO14443-4A"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/1,dk0/0", "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/1,dk0/2", "read:isodep/Iso14443_4a_sample.nfc@dk0/1,dk0/0", "read:isodep/Iso14443_4a_sample.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-ce:Mifare Classic:emulate"
+radio = "nfc-ce"
+protocol = "Mifare Classic"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:classic/MfClassic_1K_4b.nfc@dk0/1,dk0/0", "read:classic/MfClassic_1K_4b.nfc@dk0/1,dk0/2", "read:classic/MfClassic_1K_7b.nfc@dk0/1,dk0/0", "read:classic/MfClassic_1K_7b.nfc@dk0/1,dk0/2", "read:classic/MfClassic_1K_partial.nfc@dk0/1,dk0/0", "read:classic/MfClassic_1K_partial.nfc@dk0/1,dk0/2", "read:classic/MfClassic_4K_4b.nfc@dk0/1,dk0/0", "read:classic/MfClassic_4K_4b.nfc@dk0/1,dk0/2", "read:classic/MfClassic_Mini_4b.nfc@dk0/1,dk0/0", "read:classic/MfClassic_Mini_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_1K_7b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_1K_7b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_2K_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_2K_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_2K_7b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_2K_7b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_4K_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_4K_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_4K_7b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_4K_7b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_Mini_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_Mini_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_Mini_7b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_Mini_7b.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-ce:Mifare DESFire:emulate"
+radio = "nfc-ce"
+protocol = "Mifare DESFire"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:desfire/MfDesfire_2app.nfc@dk0/1,dk0/0", "read:desfire/MfDesfire_2app.nfc@dk0/1,dk0/2", "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/1,dk0/0", "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/1,dk0/2", "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/1,dk0/0", "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-ce:NTAG/Ultralight:emulate"
+radio = "nfc-ce"
+protocol = "NTAG/Ultralight"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:flipper_ours/MfUltralight_AES.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_AES.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_Nano.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_Nano.nfc@dk0/1,dk0/2", "read:flipper_ours/Ntag213_locked.nfc@dk0/1,dk0/0", "read:flipper_ours/Ntag213_locked.nfc@dk0/1,dk0/2", "read:flipper_ours/Ntag215.nfc@dk0/1,dk0/0", "read:flipper_ours/Ntag215.nfc@dk0/1,dk0/2", "read:flipper_ours/Ntag216.nfc@dk0/1,dk0/0", "read:flipper_ours/Ntag216.nfc@dk0/1,dk0/2", "read:flipper_ours/Ultralight_11.nfc@dk0/1,dk0/0", "read:flipper_ours/Ultralight_11.nfc@dk0/1,dk0/2", "read:flipper_ours/Ultralight_21.nfc@dk0/1,dk0/0", "read:flipper_ours/Ultralight_21.nfc@dk0/1,dk0/2", "read:flipper_ours/Ultralight_C.nfc@dk0/1,dk0/0", "read:flipper_ours/Ultralight_C.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-ce:Type 4 Tag:emulate"
+radio = "nfc-ce"
+protocol = "Type 4 Tag"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:type4/Type4_1200.nfc@dk0/1,dk0/0", "read:type4/Type4_1200.nfc@dk0/1,dk0/2", "read:type4/Type4_empty.nfc@dk0/1,dk0/0", "read:type4/Type4_empty.nfc@dk0/1,dk0/2", "read:type4/Type4_uri.nfc@dk0/1,dk0/0", "read:type4/Type4_uri.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-pn7160:-:clone"
+radio = "nfc-pn7160"
+protocol = "-"
+operation = "clone"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:aliro/Aliro_sample.nfc@dk0/0,dk0/2", "read:aliro/Aliro_sample.nfc@dk0/1,dk0/2", "read:classic/MfClassic_1K_4b.nfc@dk0/1,dk0/2", "read:classic/MfClassic_1K_7b.nfc@dk0/1,dk0/2", "read:classic/MfClassic_1K_partial.nfc@dk0/1,dk0/2", "read:classic/MfClassic_4K_4b.nfc@dk0/1,dk0/2", "read:classic/MfClassic_Mini_4b.nfc@dk0/1,dk0/2", "read:desfire/MfDesfire_2app.nfc@dk0/0,dk0/2", "read:desfire/MfDesfire_2app.nfc@dk0/1,dk0/2", "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/0,dk0/2", "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/1,dk0/2", "read:emv/Emv_visa.nfc@dk0/0,dk0/2", "read:emv/Emv_visa.nfc@dk0/1,dk0/2", "read:felica/Felica_lite_v4.nfc@dk0/0,dk0/2", "read:felica/Felica_standard.nfc@dk0/0,dk0/2", "read:felica/Felica_standard_tree.nfc@dk0/0,dk0/2", "read:flipper_ours/Felica.nfc@dk0/0,dk0/2", "read:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_1K_7b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_2K_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_2K_7b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_4K_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_4K_7b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_Mini_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_Mini_7b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/0,dk0/2", "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_AES.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_AES.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_Nano.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_Nano.nfc@dk0/1,dk0/2", "read:flipper_ours/Ntag213_locked.nfc@dk0/0,dk0/2", "read:flipper_ours/Ntag213_locked.nfc@dk0/1,dk0/2", "read:flipper_ours/Ntag215.nfc@dk0/0,dk0/2", "read:flipper_ours/Ntag215.nfc@dk0/1,dk0/2", "read:flipper_ours/Ntag216.nfc@dk0/0,dk0/2", "read:flipper_ours/Ntag216.nfc@dk0/1,dk0/2", "read:flipper_ours/Ultralight_11.nfc@dk0/0,dk0/2", "read:flipper_ours/Ultralight_11.nfc@dk0/1,dk0/2", "read:flipper_ours/Ultralight_21.nfc@dk0/0,dk0/2", "read:flipper_ours/Ultralight_21.nfc@dk0/1,dk0/2", "read:flipper_ours/Ultralight_C.nfc@dk0/0,dk0/2", "read:flipper_ours/Ultralight_C.nfc@dk0/1,dk0/2", "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/0,dk0/2", "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/1,dk0/2", "read:isodep/Iso14443_4a_sample.nfc@dk0/0,dk0/2", "read:isodep/Iso14443_4a_sample.nfc@dk0/1,dk0/2", "read:type4/Type4_1200.nfc@dk0/0,dk0/2", "read:type4/Type4_1200.nfc@dk0/1,dk0/2", "read:type4/Type4_empty.nfc@dk0/0,dk0/2", "read:type4/Type4_empty.nfc@dk0/1,dk0/2", "read:type4/Type4_uri.nfc@dk0/0,dk0/2", "read:type4/Type4_uri.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-pn7160:-:replay"
+radio = "nfc-pn7160"
+protocol = "-"
+operation = "replay"
+level = "mock"
+supported = false
+commit = "6c0bfde"
+date = "2026-11-21"
+note = ""
+
+[[feature.evidence]]
+file = "mock-2026-11-21-6c0bfde.json"
+kind = "mock"
+result = "pass"
+cases = ["mimc/tests/svc"]
+
+[[feature]]
+id = "nfc-pn7160:-:verify"
+radio = "nfc-pn7160"
+protocol = "-"
+operation = "verify"
+level = "mock"
+supported = false
+commit = "6c0bfde"
+date = "2026-11-21"
+note = ""
+
+[[feature.evidence]]
+file = "mock-2026-11-21-6c0bfde.json"
+kind = "mock"
+result = "pass"
+cases = ["mimc/tests/svc"]
+
+[[feature]]
+id = "nfc-pn7160:Aliro:emulate"
+radio = "nfc-pn7160"
+protocol = "Aliro"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:aliro/Aliro_sample.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-pn7160:Aliro:read"
+radio = "nfc-pn7160"
+protocol = "Aliro"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:aliro/Aliro_sample.nfc@dk0/0,dk0/2", "read:aliro/Aliro_sample.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-pn7160:EMV:emulate"
+radio = "nfc-pn7160"
+protocol = "EMV"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:emv/Emv_visa.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-pn7160:EMV:read"
+radio = "nfc-pn7160"
+protocol = "EMV"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:emv/Emv_visa.nfc@dk0/0,dk0/2", "read:emv/Emv_visa.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-pn7160:FeliCa:read"
+radio = "nfc-pn7160"
+protocol = "FeliCa"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:felica/Felica_lite_v4.nfc@dk0/0,dk0/2", "read:felica/Felica_standard.nfc@dk0/0,dk0/2", "read:felica/Felica_standard_tree.nfc@dk0/0,dk0/2", "read:flipper_ours/Felica.nfc@dk0/0,dk0/2"]
+
+[[feature]]
+id = "nfc-pn7160:ISO14443-3A:read"
+radio = "nfc-pn7160"
+protocol = "ISO14443-3A"
+operation = "read"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-pn7160:ISO14443-3B:read"
+radio = "nfc-pn7160"
+protocol = "ISO14443-3B"
+operation = "read"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-pn7160:ISO14443-4A:emulate"
+radio = "nfc-pn7160"
+protocol = "ISO14443-4A"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/2,dk0/0", "read:isodep/Iso14443_4a_sample.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-pn7160:ISO14443-4A:read"
+radio = "nfc-pn7160"
+protocol = "ISO14443-4A"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/0,dk0/2", "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/1,dk0/2", "read:isodep/Iso14443_4a_sample.nfc@dk0/0,dk0/2", "read:isodep/Iso14443_4a_sample.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-pn7160:ISO14443-4B:emulate"
+radio = "nfc-pn7160"
+protocol = "ISO14443-4B"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:iso14443_4b/Iso14443_4b_sample.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-pn7160:ISO14443-4B:read"
+radio = "nfc-pn7160"
+protocol = "ISO14443-4B"
+operation = "read"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-pn7160:ISO15693-3:read"
+radio = "nfc-pn7160"
+protocol = "ISO15693-3"
+operation = "read"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-pn7160:Mifare Classic:read"
+radio = "nfc-pn7160"
+protocol = "Mifare Classic"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:classic/MfClassic_1K_4b.nfc@dk0/1,dk0/2", "read:classic/MfClassic_1K_7b.nfc@dk0/1,dk0/2", "read:classic/MfClassic_1K_partial.nfc@dk0/1,dk0/2", "read:classic/MfClassic_4K_4b.nfc@dk0/1,dk0/2", "read:classic/MfClassic_Mini_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_1K_7b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_2K_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_2K_7b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_4K_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_4K_7b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_Mini_4b.nfc@dk0/1,dk0/2", "read:flipper_ours/MfClassic_Mini_7b.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-pn7160:Mifare Classic:write"
+radio = "nfc-pn7160"
+protocol = "Mifare Classic"
+operation = "write"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["write:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-pn7160:Mifare DESFire:emulate"
+radio = "nfc-pn7160"
+protocol = "Mifare DESFire"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:desfire/MfDesfire_2app.nfc@dk0/2,dk0/0", "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/2,dk0/0", "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-pn7160:Mifare DESFire:read"
+radio = "nfc-pn7160"
+protocol = "Mifare DESFire"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:desfire/MfDesfire_2app.nfc@dk0/0,dk0/2", "read:desfire/MfDesfire_2app.nfc@dk0/1,dk0/2", "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/0,dk0/2", "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/1,dk0/2", "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/0,dk0/2", "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-pn7160:Mifare DESFire:write"
+radio = "nfc-pn7160"
+protocol = "Mifare DESFire"
+operation = "write"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-pn7160:NTAG/Ultralight:read"
+radio = "nfc-pn7160"
+protocol = "NTAG/Ultralight"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:flipper_ours/MfUltralight_AES.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_AES.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/1,dk0/2", "read:flipper_ours/MfUltralight_Nano.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_Nano.nfc@dk0/1,dk0/2", "read:flipper_ours/Ntag213_locked.nfc@dk0/0,dk0/2", "read:flipper_ours/Ntag213_locked.nfc@dk0/1,dk0/2", "read:flipper_ours/Ntag215.nfc@dk0/0,dk0/2", "read:flipper_ours/Ntag215.nfc@dk0/1,dk0/2", "read:flipper_ours/Ntag216.nfc@dk0/0,dk0/2", "read:flipper_ours/Ntag216.nfc@dk0/1,dk0/2", "read:flipper_ours/Ultralight_11.nfc@dk0/0,dk0/2", "read:flipper_ours/Ultralight_11.nfc@dk0/1,dk0/2", "read:flipper_ours/Ultralight_21.nfc@dk0/0,dk0/2", "read:flipper_ours/Ultralight_21.nfc@dk0/1,dk0/2", "read:flipper_ours/Ultralight_C.nfc@dk0/0,dk0/2", "read:flipper_ours/Ultralight_C.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-pn7160:NTAG/Ultralight:write"
+radio = "nfc-pn7160"
+protocol = "NTAG/Ultralight"
+operation = "write"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["write:flipper_ours/Ntag215.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-pn7160:SLIX:read"
+radio = "nfc-pn7160"
+protocol = "SLIX"
+operation = "read"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-pn7160:Type 4 Tag:emulate"
+radio = "nfc-pn7160"
+protocol = "Type 4 Tag"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:type4/Type4_1200.nfc@dk0/2,dk0/0", "read:type4/Type4_empty.nfc@dk0/2,dk0/0", "read:type4/Type4_uri.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-pn7160:Type 4 Tag:read"
+radio = "nfc-pn7160"
+protocol = "Type 4 Tag"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:type4/Type4_1200.nfc@dk0/0,dk0/2", "read:type4/Type4_1200.nfc@dk0/1,dk0/2", "read:type4/Type4_empty.nfc@dk0/0,dk0/2", "read:type4/Type4_empty.nfc@dk0/1,dk0/2", "read:type4/Type4_uri.nfc@dk0/0,dk0/2", "read:type4/Type4_uri.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-pn7160:Type 4 Tag:write"
+radio = "nfc-pn7160"
+protocol = "Type 4 Tag"
+operation = "write"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["write:type4/Type4_1200.nfc@dk0/0,dk0/2", "write:type4/Type4_1200.nfc@dk0/1,dk0/2"]
+
+[[feature]]
+id = "nfc-st25r:-:clone"
+radio = "nfc-st25r"
+protocol = "-"
+operation = "clone"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:aliro/Aliro_sample.nfc@dk0/1,dk0/0", "read:aliro/Aliro_sample.nfc@dk0/2,dk0/0", "read:classic/MfClassic_1K_4b.nfc@dk0/1,dk0/0", "read:classic/MfClassic_1K_7b.nfc@dk0/1,dk0/0", "read:classic/MfClassic_1K_partial.nfc@dk0/1,dk0/0", "read:classic/MfClassic_4K_4b.nfc@dk0/1,dk0/0", "read:classic/MfClassic_Mini_4b.nfc@dk0/1,dk0/0", "read:desfire/MfDesfire_2app.nfc@dk0/1,dk0/0", "read:desfire/MfDesfire_2app.nfc@dk0/2,dk0/0", "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/1,dk0/0", "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/2,dk0/0", "read:emv/Emv_visa.nfc@dk0/1,dk0/0", "read:emv/Emv_visa.nfc@dk0/2,dk0/0", "read:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_1K_7b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_2K_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_2K_7b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_4K_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_4K_7b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_Mini_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_Mini_7b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/1,dk0/0", "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/2,dk0/0", "read:flipper_ours/MfUltralight_AES.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_Nano.nfc@dk0/1,dk0/0", "read:flipper_ours/Ntag213_locked.nfc@dk0/1,dk0/0", "read:flipper_ours/Ntag215.nfc@dk0/1,dk0/0", "read:flipper_ours/Ntag216.nfc@dk0/1,dk0/0", "read:flipper_ours/Ultralight_11.nfc@dk0/1,dk0/0", "read:flipper_ours/Ultralight_21.nfc@dk0/1,dk0/0", "read:flipper_ours/Ultralight_C.nfc@dk0/1,dk0/0", "read:iso14443_4b/Iso14443_4b_sample.nfc@dk0/2,dk0/0", "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/1,dk0/0", "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/2,dk0/0", "read:isodep/Iso14443_4a_sample.nfc@dk0/1,dk0/0", "read:isodep/Iso14443_4a_sample.nfc@dk0/2,dk0/0", "read:type4/Type4_1200.nfc@dk0/1,dk0/0", "read:type4/Type4_1200.nfc@dk0/2,dk0/0", "read:type4/Type4_empty.nfc@dk0/1,dk0/0", "read:type4/Type4_empty.nfc@dk0/2,dk0/0", "read:type4/Type4_uri.nfc@dk0/1,dk0/0", "read:type4/Type4_uri.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-st25r:-:replay"
+radio = "nfc-st25r"
+protocol = "-"
+operation = "replay"
+level = "mock"
+supported = false
+commit = "6c0bfde"
+date = "2026-11-21"
+note = ""
+
+[[feature.evidence]]
+file = "mock-2026-11-21-6c0bfde.json"
+kind = "mock"
+result = "pass"
+cases = ["mimc/tests/svc"]
+
+[[feature]]
+id = "nfc-st25r:-:verify"
+radio = "nfc-st25r"
+protocol = "-"
+operation = "verify"
+level = "mock"
+supported = false
+commit = "6c0bfde"
+date = "2026-11-21"
+note = ""
+
+[[feature.evidence]]
+file = "mock-2026-11-21-6c0bfde.json"
+kind = "mock"
+result = "pass"
+cases = ["mimc/tests/svc"]
+
+[[feature]]
+id = "nfc-st25r:Aliro:emulate"
+radio = "nfc-st25r"
+protocol = "Aliro"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:aliro/Aliro_sample.nfc@dk0/0,dk0/2"]
+
+[[feature]]
+id = "nfc-st25r:Aliro:read"
+radio = "nfc-st25r"
+protocol = "Aliro"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:aliro/Aliro_sample.nfc@dk0/1,dk0/0", "read:aliro/Aliro_sample.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-st25r:EMV:emulate"
+radio = "nfc-st25r"
+protocol = "EMV"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:emv/Emv_visa.nfc@dk0/0,dk0/2"]
+
+[[feature]]
+id = "nfc-st25r:EMV:read"
+radio = "nfc-st25r"
+protocol = "EMV"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:emv/Emv_visa.nfc@dk0/1,dk0/0", "read:emv/Emv_visa.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-st25r:FeliCa:emulate"
+radio = "nfc-st25r"
+protocol = "FeliCa"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:felica/Felica_lite_v4.nfc@dk0/0,dk0/2", "read:felica/Felica_standard.nfc@dk0/0,dk0/2", "read:felica/Felica_standard_tree.nfc@dk0/0,dk0/2", "read:flipper_ours/Felica.nfc@dk0/0,dk0/2"]
+
+[[feature]]
+id = "nfc-st25r:FeliCa:read"
+radio = "nfc-st25r"
+protocol = "FeliCa"
+operation = "read"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-st25r:ISO14443-3A:emulate"
+radio = "nfc-st25r"
+protocol = "ISO14443-3A"
+operation = "emulate"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-st25r:ISO14443-3A:read"
+radio = "nfc-st25r"
+protocol = "ISO14443-3A"
+operation = "read"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-st25r:ISO14443-3B:read"
+radio = "nfc-st25r"
+protocol = "ISO14443-3B"
+operation = "read"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-st25r:ISO14443-4A:emulate"
+radio = "nfc-st25r"
+protocol = "ISO14443-4A"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/0,dk0/2", "read:isodep/Iso14443_4a_sample.nfc@dk0/0,dk0/2"]
+
+[[feature]]
+id = "nfc-st25r:ISO14443-4A:read"
+radio = "nfc-st25r"
+protocol = "ISO14443-4A"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/1,dk0/0", "read:isodep/Iso14443_4a_legacy_ats.nfc@dk0/2,dk0/0", "read:isodep/Iso14443_4a_sample.nfc@dk0/1,dk0/0", "read:isodep/Iso14443_4a_sample.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-st25r:ISO14443-4B:read"
+radio = "nfc-st25r"
+protocol = "ISO14443-4B"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:iso14443_4b/Iso14443_4b_sample.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-st25r:ISO15693-3:read"
+radio = "nfc-st25r"
+protocol = "ISO15693-3"
+operation = "read"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-st25r:Mifare Classic:read"
+radio = "nfc-st25r"
+protocol = "Mifare Classic"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:classic/MfClassic_1K_4b.nfc@dk0/1,dk0/0", "read:classic/MfClassic_1K_7b.nfc@dk0/1,dk0/0", "read:classic/MfClassic_1K_partial.nfc@dk0/1,dk0/0", "read:classic/MfClassic_4K_4b.nfc@dk0/1,dk0/0", "read:classic/MfClassic_Mini_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_1K_7b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_2K_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_2K_7b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_4K_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_4K_7b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_Mini_4b.nfc@dk0/1,dk0/0", "read:flipper_ours/MfClassic_Mini_7b.nfc@dk0/1,dk0/0"]
+
+[[feature]]
+id = "nfc-st25r:Mifare Classic:write"
+radio = "nfc-st25r"
+protocol = "Mifare Classic"
+operation = "write"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["write:flipper_ours/MfClassic_1K_4b.nfc@dk0/1,dk0/0"]
+
+[[feature]]
+id = "nfc-st25r:Mifare DESFire:emulate"
+radio = "nfc-st25r"
+protocol = "Mifare DESFire"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:desfire/MfDesfire_2app.nfc@dk0/0,dk0/2", "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/0,dk0/2", "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/0,dk0/2"]
+
+[[feature]]
+id = "nfc-st25r:Mifare DESFire:read"
+radio = "nfc-st25r"
+protocol = "Mifare DESFire"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:desfire/MfDesfire_2app.nfc@dk0/1,dk0/0", "read:desfire/MfDesfire_2app.nfc@dk0/2,dk0/0", "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/1,dk0/0", "read:desfire/MfDesfire_EV1_legacy_ats.nfc@dk0/2,dk0/0", "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/1,dk0/0", "read:flipper_ours/MfDesfire_EV1_sample.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-st25r:Mifare DESFire:write"
+radio = "nfc-st25r"
+protocol = "Mifare DESFire"
+operation = "write"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-st25r:NTAG/Ultralight:emulate"
+radio = "nfc-st25r"
+protocol = "NTAG/Ultralight"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:flipper_ours/MfUltralight_AES.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/0,dk0/2", "read:flipper_ours/MfUltralight_Nano.nfc@dk0/0,dk0/2", "read:flipper_ours/Ntag213_locked.nfc@dk0/0,dk0/2", "read:flipper_ours/Ntag215.nfc@dk0/0,dk0/2", "read:flipper_ours/Ntag216.nfc@dk0/0,dk0/2", "read:flipper_ours/Ultralight_11.nfc@dk0/0,dk0/2", "read:flipper_ours/Ultralight_21.nfc@dk0/0,dk0/2", "read:flipper_ours/Ultralight_C.nfc@dk0/0,dk0/2"]
+
+[[feature]]
+id = "nfc-st25r:NTAG/Ultralight:read"
+radio = "nfc-st25r"
+protocol = "NTAG/Ultralight"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:flipper_ours/MfUltralight_AES.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_NTAG210.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_NTAG212.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_NTAG_I2C_1K.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_NTAG_I2C_Plus_2K.nfc@dk0/1,dk0/0", "read:flipper_ours/MfUltralight_Nano.nfc@dk0/1,dk0/0", "read:flipper_ours/Ntag213_locked.nfc@dk0/1,dk0/0", "read:flipper_ours/Ntag215.nfc@dk0/1,dk0/0", "read:flipper_ours/Ntag216.nfc@dk0/1,dk0/0", "read:flipper_ours/Ultralight_11.nfc@dk0/1,dk0/0", "read:flipper_ours/Ultralight_21.nfc@dk0/1,dk0/0", "read:flipper_ours/Ultralight_C.nfc@dk0/1,dk0/0"]
+
+[[feature]]
+id = "nfc-st25r:NTAG/Ultralight:write"
+radio = "nfc-st25r"
+protocol = "NTAG/Ultralight"
+operation = "write"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["write:flipper_ours/Ntag215.nfc@dk0/1,dk0/0"]
+
+[[feature]]
+id = "nfc-st25r:SLIX:read"
+radio = "nfc-st25r"
+protocol = "SLIX"
+operation = "read"
+level = "none"
+supported = false
+commit = ""
+date = ""
+note = ""
+evidence = []
+
+[[feature]]
+id = "nfc-st25r:Type 4 Tag:emulate"
+radio = "nfc-st25r"
+protocol = "Type 4 Tag"
+operation = "emulate"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:type4/Type4_1200.nfc@dk0/0,dk0/2", "read:type4/Type4_empty.nfc@dk0/0,dk0/2", "read:type4/Type4_uri.nfc@dk0/0,dk0/2"]
+
+[[feature]]
+id = "nfc-st25r:Type 4 Tag:read"
+radio = "nfc-st25r"
+protocol = "Type 4 Tag"
+operation = "read"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["read:type4/Type4_1200.nfc@dk0/1,dk0/0", "read:type4/Type4_1200.nfc@dk0/2,dk0/0", "read:type4/Type4_empty.nfc@dk0/1,dk0/0", "read:type4/Type4_empty.nfc@dk0/2,dk0/0", "read:type4/Type4_uri.nfc@dk0/1,dk0/0", "read:type4/Type4_uri.nfc@dk0/2,dk0/0"]
+
+[[feature]]
+id = "nfc-st25r:Type 4 Tag:write"
+radio = "nfc-st25r"
+protocol = "Type 4 Tag"
+operation = "write"
+level = "radio-to-radio"
+supported = true
+commit = "1a9fdd1"
+date = "2026-11-30"
+note = ""
+
+[[feature.evidence]]
+file = "2026-11-30-stress-1a9fdd1.json"
+kind = "radio-to-radio"
+result = "pass"
+cases = ["write:type4/Type4_1200.nfc@dk0/1,dk0/0", "write:type4/Type4_1200.nfc@dk0/2,dk0/0"]

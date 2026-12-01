@@ -1,0 +1,5 @@
+#!/bin/sh
+# A fake caffeinate: record the arguments and wait for the last one (the pid).
+echo "$*" >> "$FAKE_CAFFEINATE_ARGS"
+for a in "$@"; do last="$a"; done
+while kill -0 "$last" 2>/dev/null; do sleep 0.1; done

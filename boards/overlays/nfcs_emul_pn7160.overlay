@@ -1,0 +1,45 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * nfc-radio0 as zephyr-nfc-stack's emulated PN7160, for QEMU (mps2/an385): the chip node
+ * (binding nxp,pn7160 on I2C) on Zephyr's emulated I2C controller, its IRQ and VEN lines on
+ * Zephyr's emulated GPIO controller (bindings zephyr,i2c-emul-controller and
+ * zephyr,gpio-emul). No card is in the emulated chip's field, so every poll finds nothing.
+ * Use with nfcs_emul_pn7160.conf.
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	aliases {
+		nfc-radio0 = &nfcs_emul_pn7160;
+	};
+
+	nfcs_emul_gpio: nfcs-emul-gpio {
+		compatible = "zephyr,gpio-emul";
+		status = "okay";
+		rising-edge;
+		falling-edge;
+		high-level;
+		low-level;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+
+	nfcs_emul_i2c: i2c@bef10000 {
+		compatible = "zephyr,i2c-emul-controller";
+		status = "okay";
+		reg = <0xbef10000 0x1000>; /* a free address: the controller is emulated */
+		clock-frequency = <100000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		nfcs_emul_pn7160: pn7160@28 {
+			compatible = "nxp,pn7160";
+			reg = <0x28>;
+			irq-gpios = <&nfcs_emul_gpio 2 GPIO_ACTIVE_HIGH>;
+			ven-gpios = <&nfcs_emul_gpio 3 GPIO_ACTIVE_HIGH>;
+		};
+	};
+};

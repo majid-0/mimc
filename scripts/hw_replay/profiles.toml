@@ -1,0 +1,189 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Shipped profiles: smoke, functional, stress, soak, known-rates, cards, verify.
+# `evidence = true` on a profile records the evidence of its run (cards replay tables).
+# A stage maps one-to-one onto the CLI flags of the same name (plan 3.3).
+
+[samples.read]
+fixtures = [
+  "flipper_ours/Ntag215.nfc",
+  "flipper_ours/MfClassic_1K_4b.nfc",
+  "type4/Type4_1200.nfc",
+  "felica/Felica_standard.nfc",
+  "desfire/MfDesfire_2app.nfc",
+  "isodep/Iso14443_4a_sample.nfc",
+]
+
+[samples.write]
+fixtures = [
+  "flipper_ours/Ntag215.nfc",
+  "flipper_ours/MfClassic_1K_4b.nfc",
+  "type4/Type4_1200.nfc",
+]
+
+[samples.chain]
+fixtures = [
+  "flipper_ours/Ntag215.nfc",
+  "flipper_ours/MfClassic_1K_4b.nfc",
+  "type4/Type4_1200.nfc",
+  "felica/Felica_standard.nfc",
+]
+
+[profile.smoke]
+description = "bench ready: one read per family, one write"
+budget_min = 5
+
+[[profile.smoke.stage]]
+id = "reads"
+mode = "read"
+samples = "read"
+repeat = 1
+
+[[profile.smoke.stage]]
+id = "write"
+mode = "write"
+only = ["flipper_ours/Ntag215.nfc"]
+pair = ["dk0/1:dk0/0"]
+
+[profile.functional]
+description = "every read and write case once, chains x1"
+budget_min = 45
+evidence = true
+
+[[profile.functional.stage]]
+id = "reads"
+mode = "read"
+only = ["*"]
+repeat = 1
+
+[[profile.functional.stage]]
+id = "writes"
+mode = "write"
+only = ["*"]
+write_refusal = true
+
+[[profile.functional.stage]]
+id = "pingpong"
+mode = "read"
+case = ["pingpong:type4/Type4_1200.nfc@dk0/0,dk0/2"]
+pingpong = 10
+
+[[profile.functional.stage]]
+id = "generations"
+mode = "read"
+samples = "chain"
+generations = 3
+
+[profile.stress]
+description = "every read x5, samples x30, chains long"
+budget_min = 270
+
+[[profile.stress.stage]]
+id = "reads-x5"
+mode = "read"
+only = ["*"]
+repeat = 5
+
+[[profile.stress.stage]]
+id = "reads-x30"
+mode = "read"
+samples = "read"
+repeat = 30
+
+[[profile.stress.stage]]
+id = "writes-emulated"
+mode = "write"
+samples = "write"
+pair = ["dk0/1:dk0/0", "dk0/1:dk0/2"]
+repeat = 30
+write_refusal = true
+
+[[profile.stress.stage]]
+id = "writes-type4"
+mode = "write"
+only = ["type4/Type4_1200.nfc"]
+pair = ["dk0/0:dk0/2", "dk0/2:dk0/0"]
+repeat = 30
+write_refusal = true
+
+[[profile.stress.stage]]
+id = "pingpong"
+mode = "read"
+case = [
+  "pingpong:type4/Type4_1200.nfc@dk0/0,dk0/2",
+  "pingpong:desfire/MfDesfire_2app.nfc@dk0/0,dk0/2",
+  "pingpong:isodep/Iso14443_4a_sample.nfc@dk0/0,dk0/2",
+  "pingpong:type4/Type4_1200.nfc@dk0/2,dk0/0",
+]
+pingpong = 100
+
+[[profile.stress.stage]]
+id = "generations"
+mode = "read"
+samples = "chain"
+generations = 20
+
+[profile.soak]
+description = "90 minute mixed loop, uptime and reset check"
+budget_min = 95
+
+[[profile.soak.stage]]
+id = "loop"
+mode = "soak"
+minutes = 90
+samples = "read"
+write_case = "write:flipper_ours/Ntag215.nfc@dk0/1,dk0/0"
+
+[profile.known-rates]
+description = "the known K-F1 write rate (its writes are kept out of stress) and the 4B read rate"
+budget_min = 40
+
+[[profile.known-rates.stage]]
+id = "writes"
+mode = "write"
+case = [
+  "write:flipper_ours/Ntag215.nfc@dk0/0,dk0/2",
+  "write:flipper_ours/Ntag213_locked.nfc@dk0/0,dk0/2",
+]
+repeat = 30
+
+[[profile.known-rates.stage]]
+id = "read-4b"
+mode = "read"
+case = ["read:iso14443_4b/Iso14443_4b_sample.nfc@dk0/2,dk0/0"]
+repeat = 10
+
+[profile.cards]
+description = "attended: clone the real cards into cards/, then replay every committed card"
+budget_min = 60
+evidence = true
+
+[[profile.cards.stage]]
+id = "clone"
+mode = "cards-clone"
+
+[[profile.cards.stage]]
+id = "replay"
+mode = "cards-replay"
+
+[profile.verify]
+description = "every read and write case once, then every committed card replayed and verified"
+budget_min = 75
+evidence = true
+
+[[profile.verify.stage]]
+id = "reads"
+mode = "read"
+only = ["*"]
+repeat = 1
+
+[[profile.verify.stage]]
+id = "writes"
+mode = "write"
+only = ["*"]
+write_refusal = true
+
+[[profile.verify.stage]]
+id = "replay"
+mode = "cards-replay"

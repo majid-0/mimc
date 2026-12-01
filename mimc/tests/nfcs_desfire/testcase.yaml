@@ -1,0 +1,31 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The DESFire read on the nfc-stack path (mf_desfire_nfcs.c) against mimc's DESFire card as a
+# card model on zephyr-nfc-stack's emulated ST25R3916B and PN7160 (tests/common/nfcs_card).
+tests:
+  mimc.nfcs_desfire:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+  # The destructive administration (mimc_desfire_admin_start) as a session of the runner on
+  # the emulated ST25R3916B, which this scenario makes nfc-radio0.
+  mimc.nfcs_desfire.session:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - MIMC_NFCS_DESFIRE_SESSION=ON
+      - EXTRA_DTC_OVERLAY_FILE="boards/session.overlay"

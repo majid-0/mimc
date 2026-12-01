@@ -1,0 +1,15 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+tests:
+  # T13: 95.4 % of qemu's 64 KB with the ISO-DEP L3 contexts linked,
+  # so the suite runs on mps2/an385.
+  mimc.storage_fs:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 300

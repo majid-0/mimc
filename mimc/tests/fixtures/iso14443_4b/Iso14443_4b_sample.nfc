@@ -1,0 +1,9 @@
+Filetype: Flipper NFC device
+Version: 4
+# Nfc device type can be UID, Mifare Ultralight, Mifare Classic, ISO14443-4B
+Device type: ISO14443-4B
+# UID is common for all formats
+UID: 3A 41 27 10
+# ISO14443-3B specific data
+Application data: 00 00 00 00
+Protocol info: 80 71 85

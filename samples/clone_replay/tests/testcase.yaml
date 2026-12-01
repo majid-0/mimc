@@ -1,0 +1,36 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+tests:
+  # The clone and verify steps on zephyr-nfc-stack's emulated ST25R3916B as nfc-radio0, the card
+  # a card model of the stack's test support on its antenna (src/test_nfcs.c).
+  samples.clone_replay.nfcs_st25r:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_st25r.overlay"
+      - EXTRA_CONF_FILE="../../../boards/overlays/nfcs_emul_st25r.conf;nfcs_card_model.conf"
+  # The same suite on the bench (the stack's emulated ST25R3916B, NFCT and PN7160 as radios 0 to
+  # 2): the replay has a chip to run on, and the keyed Classic card of the no-key-print
+  # rule is in the field of radio 0 (test_keyed_card_never_prints_a_key). The bench overlay is
+  # the only one.
+  samples.clone_replay.nfcs_bench:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_bench.overlay"
+      - CONF_FILE="prj.conf;../../../boards/overlays/nfcs_bench.conf;nfcs_card_model.conf;nfcs_bench_classic.conf"

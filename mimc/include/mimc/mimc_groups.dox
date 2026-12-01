@@ -1,0 +1,41 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/**
+ * @defgroup nfc_api NFC library API
+ * @brief The public interface of the NFC library (`mimc/include/mimc/`).
+ * @{
+ *   @defgroup nfc_api_radio Radios and capabilities
+ *   @brief Radio devices and what each one can do.
+ *   @defgroup nfc_api_session Sessions
+ *   @brief Scanner, poller, listener, writer and the credentials they take.
+ *   @defgroup nfc_api_device Devices and files
+ *   @brief The card model, its file format, shared types and protocol ids.
+ *   @defgroup nfc_api_keys Keys
+ *   @brief The key store.
+ *   @defgroup nfc_api_ndef NDEF
+ *   @brief Building NDEF messages.
+ * @}
+ *
+ * @defgroup nfc_proto Protocols
+ * @brief One group per card protocol.
+ * @{
+ *   @defgroup nfc_proto_iso14443_3a ISO/IEC 14443-3A
+ *   @defgroup nfc_proto_iso14443_3b ISO/IEC 14443-3B
+ *   @defgroup nfc_proto_iso14443_4a ISO/IEC 14443-4A
+ *   @defgroup nfc_proto_iso14443_4b ISO/IEC 14443-4B
+ *   @defgroup nfc_proto_iso15693_3 ISO/IEC 15693-3
+ *   @defgroup nfc_proto_felica FeliCa
+ *   @defgroup nfc_proto_mf_ultralight MIFARE Ultralight and NTAG
+ *   @defgroup nfc_proto_mf_classic MIFARE Classic
+ *   @defgroup nfc_proto_mf_desfire MIFARE DESFire
+ *   @defgroup nfc_proto_mf_plus MIFARE Plus
+ *   @defgroup nfc_proto_ntag424 NTAG 424 DNA
+ *   @defgroup nfc_proto_slix SLIX
+ *   @defgroup nfc_proto_type4 NFC Forum Type 4 Tag
+ *   @defgroup nfc_proto_emv EMV
+ *   @defgroup nfc_proto_aliro Aliro
+ * @}
+ */

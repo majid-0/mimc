@@ -1,0 +1,12 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+tests:
+  mimc.util.kv:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - qemu_cortex_m3
+    integration_platforms:
+      - qemu_cortex_m3

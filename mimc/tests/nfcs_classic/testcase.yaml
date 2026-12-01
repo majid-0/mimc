@@ -1,0 +1,137 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+common:
+  tags:
+    - mimc
+    - ci_unit
+tests:
+  # mimc's Classic reader (RF link, its Crypto1) against mimc's Classic card emulation
+  # (raw NFC-A handler, its Crypto1), through a test air with no radio. On mps2/an385 like
+  # the other scenarios, so one platform runs the whole suite (scripts/suites/mps2.txt).
+  mimc.nfcs_classic.pair:
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    extra_configs:
+      - CONFIG_TEST_NFCS_CLASSIC_PAIR=y
+  # The same with a model of 256 blocks: the whole 4K card is read and written.
+  mimc.nfcs_classic.pair.max256:
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_configs:
+      - CONFIG_TEST_NFCS_CLASSIC_PAIR=y
+      - CONFIG_MIMC_MF_CLASSIC_MAX_BLOCKS=256
+      - CONFIG_MIMC_STORAGE_RAM_SLOT_SIZE=16384
+      # A 256-block model is 4 KB: the cases that hold one or two on the stack need more.
+      - CONFIG_ZTEST_STACK_SIZE=16384
+  # The Classic model (geometry, access table, size bound) and its ".nfc" file, no radio: the
+  # whole-card round trips need the 4K model of the .max256 variant.
+  mimc.nfcs_classic.model:
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    extra_configs:
+      - CONFIG_TEST_NFCS_CLASSIC_MODEL=y
+  mimc.nfcs_classic.model.max256:
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+    extra_configs:
+      - CONFIG_TEST_NFCS_CLASSIC_MODEL=y
+      - CONFIG_MIMC_MF_CLASSIC_MAX_BLOCKS=256
+      # The Classic text bound is in the RAM slot assert (15.9 KB at 256 blocks)
+      - CONFIG_MIMC_STORAGE_RAM_SLOT_SIZE=16384
+  # The RF link on zephyr-nfc-stack's emulated ST25R3916B, mimc's card emulation in its
+  # field as a listener.
+  mimc.nfcs_classic.st25r:
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_st25r.overlay"
+      - EXTRA_CONF_FILE="boards/st25r.conf"
+  # The vendor link on zephyr-nfc-stack's emulated PN7160 (chip-run Classic interface).
+  mimc.nfcs_classic.pn7160:
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_pn7160.overlay"
+      - EXTRA_CONF_FILE="boards/pn7160.conf"
+  # mimc's card emulation on zephyr-nfc-stack's NFCT radio (its model), mimc's reader as
+  # the model's reader.
+  mimc.nfcs_classic.nfct:
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_nfct.overlay"
+      - EXTRA_CONF_FILE="boards/nfct.conf"
+  # The one mimc Classic API (mimc_poller_start / mimc_writer_start) on each reader.
+  mimc.nfcs_classic.api.st25r:
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_st25r.overlay"
+      - EXTRA_CONF_FILE="boards/api_st25r.conf"
+  # The same with a model of 256 blocks: the runner's stack across the read of a whole 4K card.
+  mimc.nfcs_classic.api.st25r.max256:
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 1800
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_st25r.overlay"
+      - EXTRA_CONF_FILE="boards/api_st25r.conf"
+    extra_configs:
+      - CONFIG_MIMC_MF_CLASSIC_MAX_BLOCKS=256
+      - CONFIG_MIMC_STORAGE_RAM_SLOT_SIZE=16384
+      - CONFIG_ZTEST_STACK_SIZE=16384
+  mimc.nfcs_classic.api.pn7160:
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_pn7160.overlay"
+      - EXTRA_CONF_FILE="boards/api_pn7160.conf"
+  # The same with the NFCT's SEL_RES departure option: the card presents SEL_RES 08h.
+  # Needs a zephyr-nfc-stack with CONFIG_NFC_STACK_NFCT_SELRES_RFU (on its main since 21731b5).
+  mimc.nfcs_classic.nfct.selres:
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_nfct.overlay"
+      - EXTRA_CONF_FILE="boards/nfct_selres.conf"
+  # Classic emulation through mimc_listener_start() on the NFCT model (SEL_RES 08h option).
+  mimc.nfcs_classic.api.listen:
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_nfct.overlay"
+      - EXTRA_CONF_FILE="boards/api_listen.conf"

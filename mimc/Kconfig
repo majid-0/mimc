@@ -1,0 +1,22 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+menuconfig MIMC
+	bool "Layered NFC stack (mimc)"
+	help
+	  Enable the layered NFC stack. Layers (low to high): util,
+	  protocols, scanner/poller/listener, device/storage. Each layer adds
+	  its own MIMC_* symbols in its own Kconfig under mimc/src/<layer>/.
+
+if MIMC
+
+# Layer Kconfig files are sourced here as the layers are added.
+rsource "src/util/Kconfig"
+rsource "src/protocols/Kconfig"
+rsource "src/l3/Kconfig"
+rsource "src/device/Kconfig"
+rsource "src/storage/Kconfig"
+rsource "src/keys/Kconfig"
+rsource "src/svc/Kconfig"
+
+endif # MIMC

@@ -1,0 +1,22 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_TYPE4
+	bool "NFC Forum Type 4 Tag"
+	default y
+	depends on MIMC_ISO14443_4A
+	help
+	  Type 4 Tag (T4T) card model, ".nfc" loader, NDEF reader and card
+	  emulation (child of ISO14443-4A).
+
+if MIMC_TYPE4
+
+config MIMC_TYPE4_NDEF_MAX
+	int "Largest NDEF message held by the card model (bytes)"
+	default 1024
+	range 16 32768
+	help
+	  Size of the NDEF buffer in struct type4_data. A longer file is
+	  read up to this size (a partial card, ndef_read < ndef_len).
+
+endif # MIMC_TYPE4

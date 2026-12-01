@@ -1,0 +1,56 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * nfc_shell on the nRF54LM20 DK with the PN7160, on zephyr-nfc-stack's radios (bench image
+ * "pn7160-stack", HW-22). Not the default DK overlay: pass it with -DDTC_OVERLAY_FILE
+ * (scripts/hw_bench.sh --radio pn7160-stack does).
+ *
+ *   nfc-radio0  the PN7160 on i2c21 @ 0x28, SDA P1.08, SCL P1.09, IRQ P1.10, VEN P1.11
+ *               (boards/overlays/pn7160_i2c.overlay), the chip node itself
+ *   nfc-radio1  the SoC's NFCT (listen A), the board's own nfct node
+ * No ST25R in this image: i2c21 shares its peripheral with spi21. With the ST25R as well,
+ * use three_radio_lm20.overlay (PN7160 on i2c22 as nfc-radio2). P1.08 and P1.09 are the DK's
+ * push buttons 2 and 1; they are disabled so no gpio-keys driver configures those pins as
+ * inputs against the I2C bus.
+ *
+ * Card storage as in nrf54lm20dk_nrf54lm20b_cpuapp.overlay: slot1 becomes 256 KB of LittleFS at /nfc.
+ */
+
+#include <mem.h>
+#include "../../../boards/overlays/pn7160_i2c.overlay"
+
+&button1 {
+	status = "disabled"; /* P1.09, the I2C clock */
+};
+
+&button2 {
+	status = "disabled"; /* P1.08, the I2C data */
+};
+
+/ {
+	aliases {
+		nfc-radio0 = &pn7160;
+		nfc-radio1 = &nfct;
+	};
+
+	fstab {
+		compatible = "zephyr,fstab";
+		lfs_nfc: lfs_nfc {
+			compatible = "zephyr,fstab,littlefs";
+			mount-point = "/nfc";
+			partition = <&nfc_storage>;
+			automount;
+			read-size = <16>;
+			prog-size = <16>;
+			cache-size = <64>;
+			lookahead-size = <32>;
+			block-cycles = <512>;
+		};
+	};
+};
+
+nfc_storage: &slot1_partition {
+	label = "nfc_storage";
+	reg = <0x102000 DT_SIZE_K(256)>;
+};

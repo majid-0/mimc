@@ -1,0 +1,38 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_ISO14443_4B
+	bool "ISO/IEC 14443-4 type B (ISO-DEP)"
+	default y
+	depends on MIMC_ISO14443_3B
+	help
+	  ISO-DEP card model and card-emulation filter over ISO14443-3B
+	  (ATTRIB, I/R/S blocks, chaining, WTX).
+
+if MIMC_ISO14443_4B
+
+config MIMC_ISO14443_4B_BLOCK_SIZE
+	int "ISO-DEP frame size FSD/FSC (bytes)"
+	default 256
+	range 19 4096
+	help
+	  The frame size in the standard's sense, as for type A: PCB, CID, NAD,
+	  INF and the two EDC bytes.
+
+config MIMC_ISO14443_4B_APDU_MAX
+	int "Largest APDU a context assembles (bytes)"
+	default 261
+	range 7 8191
+	help
+	  Capacity of the APDU buffers. 261 holds a short C-APDU and a short
+	  R-APDU.
+
+config MIMC_ISO14443_4B_WTX_MAX_MS
+	int "Longest total S(WTX) wait per block (ms)"
+	default 5000
+	range 100 60000
+	help
+	  Upper bound of the frame waiting time the card model reports
+	  (iso14443_4b_fwt_us), whatever FWI the card's protocol info advertises.
+
+endif # MIMC_ISO14443_4B

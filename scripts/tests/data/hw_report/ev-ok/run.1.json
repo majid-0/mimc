@@ -1,0 +1,17 @@
+{
+ "verdict": "completed",
+ "exit": 0,
+ "child_rc": 0,
+ "argv": [],
+ "commit": "0123abcd",
+ "start": 1000.0,
+ "end": 1500.0,
+ "wall_s": 500.0,
+ "awake_s": 500.0,
+ "slept_s": 0.0,
+ "sleep_events": [],
+ "events": [],
+ "invocation": 1,
+ "tick_s": 5.0,
+ "report_rc": 0
+}

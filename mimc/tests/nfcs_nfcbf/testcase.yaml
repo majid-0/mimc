@@ -1,0 +1,62 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The ISO 14443 type B (3B, 4B) and FeliCa families on the nfc-stack path (iso14443_3b_nfcs.c,
+# iso14443_4b_nfcs.c, felica_nfcs.c): NFC-B and NFC-F cards as card models on zephyr-nfc-stack's
+# emulated ST25R3916B and, in the scenario .pn7160, on its emulated PN7160, and scripted exchanges
+# for what a chip would not pass on. The model and file cases of the three families run here too:
+# they touch no radio.
+tests:
+  mimc.nfcs_nfcbf:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+  # The cards that sit on a chip, on the emulated PN7160 (NCI backend): the NFC-B frame card and
+  # ISO-DEP card, the FeliCa Lite and Standard card, TEST_READER=PN7160 as in mimc.nfcs_mf_plus.pn7160.
+  mimc.nfcs_nfcbf.pn7160:
+    extra_args:
+      - TEST_READER=PN7160
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+  mimc.nfcs_nfcbf.systems3:
+    extra_configs:
+      - CONFIG_MIMC_FELICA_MAX_SYSTEMS=3
+      # The FeliCa text bound is in the RAM slot assert (6.5 KB with 3 systems)
+      - CONFIG_MIMC_STORAGE_RAM_SLOT_SIZE=8192
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+  # Ceilings of 1: the truncation branches of the loader and of the FeliCa read.
+  mimc.nfcs_nfcbf.small:
+    extra_configs:
+      - CONFIG_MIMC_FELICA_MAX_SYSTEMS=1
+      - CONFIG_MIMC_FELICA_MAX_AREAS=1
+      - CONFIG_MIMC_FELICA_MAX_SERVICES=1
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600

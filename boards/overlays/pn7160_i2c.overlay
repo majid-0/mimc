@@ -1,0 +1,53 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/*
+ * PN7160 eval shield on nRF54 DK (i2c21) — adjust bus/pins for your wiring.
+ *
+ * Default: I2C on i2c21 @ 0x28 at 100 kHz, IRQ P1.10, VEN P1.11.
+ * I2C: SDA P1.8, SCL P1.9 (avoids IRQ/VEN on P1.10/P1.11).
+ *
+ * Synced with the driver's boards/overlays/pn7160_i2c.overlay (zephyr-pn7160 at the west.yml
+ * pin), the source of truth: the buffer sizes below are the driver's, a PN7160 transfer is
+ * 3 + 255 = 258 bytes.
+ * On the nRF54LM20 DK, P1.8 and P1.9 are push buttons 2 and 1 (mimc_lm20_dk_pn7160.overlay
+ * disables them).
+ */
+
+&pinctrl {
+	i2c21_default: i2c21_default {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SDA, 1, 8)>,
+				<NRF_PSEL(TWIM_SCL, 1, 9)>;
+			bias-pull-up;
+		};
+	};
+
+	i2c21_sleep: i2c21_sleep {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SDA, 1, 8)>,
+				<NRF_PSEL(TWIM_SCL, 1, 9)>;
+			low-power-enable;
+		};
+	};
+};
+
+&i2c21 {
+	status = "okay";
+	pinctrl-0 = <&i2c21_default>;
+	pinctrl-1 = <&i2c21_sleep>;
+	pinctrl-names = "default", "sleep";
+	clock-frequency = <I2C_BITRATE_STANDARD>;
+	/* PN7160 TML/NCI: max single xfer = 255 payload + 3-byte header = 258 */
+	zephyr,concat-buf-size = <258>;
+	zephyr,flash-buf-max-size = <258>;
+
+	pn7160: pn7160@28 {
+		compatible = "nxp,pn7160";
+		reg = <0x28>;
+		irq-gpios = <&gpio1 10 GPIO_ACTIVE_HIGH>;
+		ven-gpios = <&gpio1 11 GPIO_ACTIVE_HIGH>;
+	};
+};

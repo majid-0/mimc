@@ -1,0 +1,15 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * nfc-radio0 as the emulated ST25R3916B of common/boards/nfcs_emul.overlay: the DESFire
+ * administration session of the public API runs on it, with a card model on its antenna. This scenario links the card host without the
+ * card session of common/nfcs_card (host.cmake), whose own stack on this chip would be a
+ * second one beside the runner's.
+ */
+
+/ {
+	aliases {
+		nfc-radio0 = &nfcs_emul_st25r;
+	};
+};

@@ -1,0 +1,23 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * The scenario mimc.svc.plus: the two emulated readers of mps2_an385.overlay and a third radio,
+ * zephyr-nfc-stack's NFCT on its peripheral model, as nfc-radio2. It is the radio the replay of a
+ * MIFARE Plus card runs on: the emulated ST25R3916B and PN7160 start no listen session,
+ * the NFCT does (mimc/tests/nfcs_families, listen scenario). Use with the options of testcase.yaml.
+ */
+
+/ {
+	aliases {
+		nfc-radio2 = &svc_nfct;
+	};
+
+	svc_nfct: nfct@bef40000 {
+		compatible = "nordic,nrf-nfct-v2";
+		status = "okay";
+		reg = <0xbef40000 0x1000>; /* a free address: the peripheral is modelled */
+		interrupt-parent = <&nvic>;
+		interrupts = <30 1>;
+	};
+};

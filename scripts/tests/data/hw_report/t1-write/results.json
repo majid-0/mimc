@@ -1,0 +1,464 @@
+{
+ "schema_version": 2,
+ "meta": {
+  "started": "2026-11-19 14:12:15",
+  "commit": "a3d8c8f1",
+  "rules_file": "~/writable_ndef_msg-stress/scripts/hw_replay/rules.toml",
+  "radios": {
+   "dk0/0": {
+    "name": "nfc-st25r",
+    "ready": true,
+    "max_frame": 256,
+    "protocols": {
+     "ISO14443-3A": [
+      true,
+      true
+     ],
+     "NTAG/Ultralight": [
+      true,
+      true
+     ],
+     "ISO14443-4A": [
+      true,
+      true
+     ],
+     "Type 4 Tag": [
+      true,
+      true
+     ],
+     "Mifare DESFire": [
+      true,
+      true
+     ],
+     "EMV": [
+      true,
+      true
+     ],
+     "Aliro": [
+      true,
+      true
+     ],
+     "Mifare Classic": [
+      true,
+      false
+     ],
+     "ISO14443-3B": [
+      true,
+      false
+     ],
+     "ISO14443-4B": [
+      true,
+      false
+     ],
+     "FeliCa": [
+      true,
+      true
+     ],
+     "ISO15693-3": [
+      true,
+      false
+     ],
+     "SLIX": [
+      true,
+      false
+     ]
+    },
+    "write": [
+     "Mifare Classic",
+     "Mifare DESFire",
+     "NTAG/Ultralight",
+     "Type 4 Tag"
+    ]
+   },
+   "dk0/1": {
+    "name": "nfc-ce",
+    "ready": true,
+    "max_frame": 255,
+    "protocols": {
+     "ISO14443-3A": [
+      false,
+      true
+     ],
+     "NTAG/Ultralight": [
+      false,
+      true
+     ],
+     "ISO14443-4A": [
+      false,
+      true
+     ],
+     "Type 4 Tag": [
+      false,
+      true
+     ],
+     "Mifare DESFire": [
+      false,
+      true
+     ],
+     "EMV": [
+      false,
+      true
+     ],
+     "Aliro": [
+      false,
+      true
+     ],
+     "Mifare Classic": [
+      false,
+      true
+     ],
+     "ISO14443-3B": [
+      false,
+      false
+     ],
+     "ISO14443-4B": [
+      false,
+      false
+     ],
+     "FeliCa": [
+      false,
+      false
+     ],
+     "ISO15693-3": [
+      false,
+      false
+     ],
+     "SLIX": [
+      false,
+      false
+     ]
+    },
+    "write": []
+   },
+   "dk0/2": {
+    "name": "nfc-pn7160",
+    "ready": true,
+    "max_frame": 254,
+    "protocols": {
+     "ISO14443-3A": [
+      true,
+      false
+     ],
+     "NTAG/Ultralight": [
+      true,
+      false
+     ],
+     "ISO14443-4A": [
+      true,
+      true
+     ],
+     "Type 4 Tag": [
+      true,
+      true
+     ],
+     "Mifare DESFire": [
+      true,
+      true
+     ],
+     "EMV": [
+      true,
+      true
+     ],
+     "Aliro": [
+      true,
+      true
+     ],
+     "Mifare Classic": [
+      true,
+      false
+     ],
+     "ISO14443-3B": [
+      true,
+      false
+     ],
+     "ISO14443-4B": [
+      true,
+      true
+     ],
+     "FeliCa": [
+      true,
+      false
+     ],
+     "ISO15693-3": [
+      true,
+      false
+     ],
+     "SLIX": [
+      true,
+      false
+     ]
+    },
+    "write": [
+     "Mifare Classic",
+     "Mifare DESFire",
+     "NTAG/Ultralight",
+     "Type 4 Tag"
+    ]
+   }
+  }
+ },
+ "results": [
+  {
+   "fixture": "flipper_ours/Ntag213_locked.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "FAIL-WRITE",
+   "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..39 written; run nfc write hwrsrc again",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {
+    "ulpwd": 1
+   },
+   "timings": {
+    "total": 8.08
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": [
+     {
+      "verdict": "FAIL-WRITE",
+      "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..39 written; run nfc write hwrsrc again"
+     }
+    ]
+   },
+   "kind": "write",
+   "case_kind": "write",
+   "t_start": 1795097535.0,
+   "t_end": 1795097535.0
+  },
+  {
+   "fixture": "flipper_ours/Ntag215.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "FAIL-WRITE",
+   "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..129 written; run nfc write hwrsrc again",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {
+    "ulpwd": 1
+   },
+   "timings": {
+    "total": 13.63
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": [
+     {
+      "verdict": "FAIL-WRITE",
+      "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..129 written; run nfc write hwrsrc again"
+     }
+    ]
+   },
+   "kind": "write",
+   "case_kind": "write",
+   "t_start": 1795097536.0,
+   "t_end": 1795097536.0
+  },
+  {
+   "fixture": "flipper_ours/Ntag216.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "FAIL-WRITE",
+   "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..224 written; run nfc write hwrsrc again",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {
+    "ulpwd": 1
+   },
+   "timings": {
+    "total": 19.99
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": [
+     {
+      "verdict": "FAIL-WRITE",
+      "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..224 written; run nfc write hwrsrc again"
+     }
+    ]
+   },
+   "kind": "write",
+   "case_kind": "write",
+   "t_start": 1795097537.0,
+   "t_end": 1795097537.0
+  },
+  {
+   "fixture": "flipper_ours/Ultralight_21.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "FAIL-WRITE",
+   "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..35 written; run nfc write hwrsrc again",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {
+    "total": 7.03
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": [
+     {
+      "verdict": "FAIL-WRITE",
+      "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..35 written; run nfc write hwrsrc again"
+     }
+    ]
+   },
+   "kind": "write",
+   "case_kind": "write",
+   "t_start": 1795097538.0,
+   "t_end": 1795097538.0
+  },
+  {
+   "fixture": "flipper_ours/MfClassic_1K_4b.nfc",
+   "proto": "Mifare Classic",
+   "card": "dk0/1",
+   "reader": "dk0/0",
+   "verdict": "PASS",
+   "summary": "card holds the fixture's data blocks",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {
+    "classic": 1
+   },
+   "timings": {
+    "write": 0.92,
+    "total": 10.3
+   },
+   "notes": [
+    "data blocks 1..62 written"
+   ],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "write",
+   "case_kind": "write",
+   "t_start": 1795097539.0,
+   "t_end": 1795097539.0
+  },
+  {
+   "fixture": "type4/Type4_1200.nfc",
+   "proto": "Type 4 Tag",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS",
+   "summary": "card holds the fixture's NDEF message",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {
+    "write": 0.85,
+    "total": 7.97
+   },
+   "notes": [
+    "NDEF message 1200 B written"
+   ],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "write",
+   "case_kind": "write",
+   "t_start": 1795097540.0,
+   "t_end": 1795097540.0
+  },
+  {
+   "fixture": "flipper_ours/Ntag215.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS-EXPECTED",
+   "summary": "refused: card UID is not the file's",
+   "diffs": [
+    "card vs target: Counter 2: 0 -> 2 [card-nfc-counter-increments]"
+   ],
+   "rules_used": [
+    "card-nfc-counter-increments"
+   ],
+   "keys_added": {
+    "ulpwd": 1
+   },
+   "timings": {
+    "write": 0.34,
+    "total": 14.1
+   },
+   "notes": [
+    "refusal case: another UID, other data in the range"
+   ],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "write",
+   "case_kind": "write-refusal",
+   "t_start": 1795097541.0,
+   "t_end": 1795097541.0
+  },
+  {
+   "fixture": "flipper_ours/Ntag213_locked.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS",
+   "summary": "refused: card UID is not the file's",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {
+    "ulpwd": 1
+   },
+   "timings": {
+    "write": 0.47,
+    "total": 8.89
+   },
+   "notes": [
+    "refusal case: another UID, other data in the range"
+   ],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "write",
+   "case_kind": "write-refusal",
+   "t_start": 1795097542.0,
+   "t_end": 1795097542.0
+  },
+  {
+   "fixture": "flipper_ours/MfUltralight_NTAG210.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "-",
+   "reader": "-",
+   "verdict": "SKIP",
+   "summary": "type not writable",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {},
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   },
+   "kind": "write",
+   "case_kind": "write",
+   "t_start": 1795097543.0,
+   "t_end": 1795097543.0
+  }
+ ]
+}

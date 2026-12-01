@@ -1,0 +1,33 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+tests:
+  # The stamps on zephyr-nfc-stack's emulated ST25R3916B as nfc-radio0, the tag a card
+  # model of the stack's test support on its antenna (src/test_nfcs.c).
+  sample.loyalty_card.nfcs_st25r:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_st25r.overlay"
+      - EXTRA_CONF_FILE="../../../boards/overlays/nfcs_emul_st25r.conf;nfcs_card_model.conf"
+  # The same on the emulated PN7160 (NCI backend, I2C) as nfc-radio0.
+  sample.loyalty_card.nfcs_pn7160:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+    extra_args:
+      - EXTRA_DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_emul_pn7160.overlay"
+      - EXTRA_CONF_FILE="../../../boards/overlays/nfcs_emul_pn7160.conf;nfcs_card_model.conf"

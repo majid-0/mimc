@@ -1,0 +1,28 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config TEST_NFCS_CLASSIC_PAIR
+	bool "Reader against card emulation with no radio"
+
+config TEST_NFCS_CLASSIC_MODEL
+	bool "The Classic model and its .nfc file, no radio"
+
+config TEST_NFCS_CLASSIC_ST25R
+	bool "Classic RF link on the emulated ST25R3916B"
+
+config TEST_NFCS_CLASSIC_PN7160
+	bool "Classic vendor link on the emulated PN7160"
+
+config TEST_NFCS_CLASSIC_NFCT
+	bool "Classic card emulation on the NFCT model"
+
+config TEST_NFCS_CLASSIC_API_ST25R
+	bool "The one Classic API on the emulated ST25R3916B"
+
+config TEST_NFCS_CLASSIC_API_PN7160
+	bool "The one Classic API on the emulated PN7160"
+
+config TEST_NFCS_CLASSIC_API_LISTEN
+	bool "Classic emulation through the one API on the NFCT model"
+
+source "Kconfig.zephyr"

@@ -1,0 +1,318 @@
+{
+ "schema_version": 2,
+ "meta": {
+  "started": "2026-11-19 15:23:03",
+  "commit": "a3d8c8f1",
+  "rules_file": "~/writable_ndef_msg-stress/scripts/hw_replay/rules.toml",
+  "radios": {
+   "dk0/0": {
+    "name": "nfc-st25r",
+    "ready": true,
+    "max_frame": 256,
+    "protocols": {
+     "ISO14443-3A": [
+      true,
+      true
+     ],
+     "NTAG/Ultralight": [
+      true,
+      true
+     ],
+     "ISO14443-4A": [
+      true,
+      true
+     ],
+     "Type 4 Tag": [
+      true,
+      true
+     ],
+     "Mifare DESFire": [
+      true,
+      true
+     ],
+     "EMV": [
+      true,
+      true
+     ],
+     "Aliro": [
+      true,
+      true
+     ],
+     "Mifare Classic": [
+      true,
+      false
+     ],
+     "ISO14443-3B": [
+      true,
+      false
+     ],
+     "ISO14443-4B": [
+      true,
+      false
+     ],
+     "FeliCa": [
+      true,
+      true
+     ],
+     "ISO15693-3": [
+      true,
+      false
+     ],
+     "SLIX": [
+      true,
+      false
+     ]
+    },
+    "write": [
+     "Mifare Classic",
+     "Mifare DESFire",
+     "NTAG/Ultralight",
+     "Type 4 Tag"
+    ]
+   },
+   "dk0/1": {
+    "name": "nfc-ce",
+    "ready": true,
+    "max_frame": 255,
+    "protocols": {
+     "ISO14443-3A": [
+      false,
+      true
+     ],
+     "NTAG/Ultralight": [
+      false,
+      true
+     ],
+     "ISO14443-4A": [
+      false,
+      true
+     ],
+     "Type 4 Tag": [
+      false,
+      true
+     ],
+     "Mifare DESFire": [
+      false,
+      true
+     ],
+     "EMV": [
+      false,
+      true
+     ],
+     "Aliro": [
+      false,
+      true
+     ],
+     "Mifare Classic": [
+      false,
+      true
+     ],
+     "ISO14443-3B": [
+      false,
+      false
+     ],
+     "ISO14443-4B": [
+      false,
+      false
+     ],
+     "FeliCa": [
+      false,
+      false
+     ],
+     "ISO15693-3": [
+      false,
+      false
+     ],
+     "SLIX": [
+      false,
+      false
+     ]
+    },
+    "write": []
+   },
+   "dk0/2": {
+    "name": "nfc-pn7160",
+    "ready": true,
+    "max_frame": 254,
+    "protocols": {
+     "ISO14443-3A": [
+      true,
+      false
+     ],
+     "NTAG/Ultralight": [
+      true,
+      false
+     ],
+     "ISO14443-4A": [
+      true,
+      true
+     ],
+     "Type 4 Tag": [
+      true,
+      true
+     ],
+     "Mifare DESFire": [
+      true,
+      true
+     ],
+     "EMV": [
+      true,
+      true
+     ],
+     "Aliro": [
+      true,
+      true
+     ],
+     "Mifare Classic": [
+      true,
+      false
+     ],
+     "ISO14443-3B": [
+      true,
+      false
+     ],
+     "ISO14443-4B": [
+      true,
+      true
+     ],
+     "FeliCa": [
+      true,
+      false
+     ],
+     "ISO15693-3": [
+      true,
+      false
+     ],
+     "SLIX": [
+      true,
+      false
+     ]
+    },
+    "write": [
+     "Mifare Classic",
+     "Mifare DESFire",
+     "NTAG/Ultralight",
+     "Type 4 Tag"
+    ]
+   }
+  }
+ },
+ "results": [],
+ "sections": {
+  "conformance": [
+   {
+    "id": "st25r_poll_dut",
+    "scenario": "mimc.hal.conformance.dk.st25r_poll_dut",
+    "pair": "dk0/0->dk0/1",
+    "verdict": "PASS",
+    "summary": "20 pass, 0 fail, 52 expected skip, 0 unexpected skip",
+    "counts": {
+     "PASS": 20,
+     "FAIL": 0,
+     "SKIP": 0,
+     "SKIP-EXPECTED": 52,
+     "UNEXPECTED-SKIP": 0
+    },
+    "cases": [
+     {
+      "suite": "hal_conformance_dk",
+      "name": "test_st25r_poll_dut_wired",
+      "status": "PASS",
+      "why": "",
+      "detail": []
+     },
+     {
+      "suite": "hal_conformance",
+      "name": "test_abort_wakes_blocked_wait_event",
+      "status": "PASS",
+      "why": "",
+      "detail": []
+     },
+     {
+      "suite": "hal_conformance",
+      "name": "test_abort_before_call_not_lost",
+      "status": "SKIP-EXPECTED",
+      "why": "HW-2: the FRAME/APDU poll cases, the ST25R polls at RAW only",
+      "detail": []
+     },
+     {
+      "suite": "hal_conformance",
+      "name": "test_abort_wakes_blocked_activate",
+      "status": "SKIP-EXPECTED",
+      "why": "HW-2: the FRAME/APDU poll cases, the ST25R polls at RAW only",
+      "detail": []
+     }
+    ],
+    "histogram": null,
+    "findings": [],
+    "twister": "INFO    - 1 of 1 executed test configurations passed (100.00%), 0 built (not run), 0 failed, 0 errored, with no warnings in 27.61 seconds.",
+    "log": "~/writable_ndef_msg-stress/twister-out/hwm/st25r_poll_dut/nrf54lm20dk_nrf54lm20b_cpuapp/zephyr_gnu~/writable_ndef_msg-stress/mimc/tests/hal_conformance_dk/mimc.hal.conformance.dk.st25r_poll_dut/handler.log",
+    "twister_rc": 0,
+    "run": 1,
+    "case_kind": "conformance",
+    "case_id": "conformance:st25r_poll_dut@dk0/0,dk0/1"
+   },
+   {
+    "id": "nfct_dut",
+    "scenario": "mimc.hal.conformance.dk.nfct_dut",
+    "pair": "dk0/1->dk0/0",
+    "verdict": "PASS",
+    "summary": "19 pass, 0 fail, 55 expected skip, 0 unexpected skip",
+    "counts": {
+     "PASS": 19,
+     "FAIL": 0,
+     "SKIP": 0,
+     "SKIP-EXPECTED": 55,
+     "UNEXPECTED-SKIP": 0
+    },
+    "cases": [
+     {
+      "suite": "hal_conformance_dk",
+      "name": "test_listen_reply_latency_histogram",
+      "status": "PASS",
+      "why": "",
+      "detail": []
+     },
+     {
+      "suite": "hal_conformance",
+      "name": "test_abort_wakes_blocked_wait_event",
+      "status": "PASS",
+      "why": "",
+      "detail": []
+     },
+     {
+      "suite": "hal_conformance",
+      "name": "test_abort_before_call_not_lost",
+      "status": "SKIP-EXPECTED",
+      "why": "HW-3: poll cases, the NFCT does not poll",
+      "detail": []
+     },
+     {
+      "suite": "hal_conformance",
+      "name": "test_abort_wakes_blocked_activate",
+      "status": "SKIP-EXPECTED",
+      "why": "HW-3: poll cases, the NFCT does not poll",
+      "detail": []
+     }
+    ],
+    "histogram": {
+     "reads": 10000,
+     "count": 10000,
+     "min_us": 197,
+     "max_us": 200,
+     "late": 0,
+     "timeouts": 0,
+     "bad": 0,
+     "reselects": 0
+    },
+    "findings": [],
+    "twister": "INFO    - 1 of 1 executed test configurations passed (100.00%), 0 built (not run), 0 failed, 0 errored, with no warnings in 71.24 seconds.",
+    "log": "~/writable_ndef_msg-stress/twister-out/hwm/nfct_dut/nrf54lm20dk_nrf54lm20b_cpuapp/zephyr_gnu~/writable_ndef_msg-stress/mimc/tests/hal_conformance_dk/mimc.hal.conformance.dk.nfct_dut/handler.log",
+    "twister_rc": 0,
+    "run": 1,
+    "case_kind": "conformance",
+    "case_id": "conformance:nfct_dut@dk0/1,dk0/0"
+   }
+  ]
+ }
+}

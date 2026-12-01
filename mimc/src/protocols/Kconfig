@@ -1,0 +1,52 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_PROTOCOLS
+	bool "NFC protocols layer"
+	default y if MIMC_UTIL
+	depends on MIMC_UTIL
+	help
+	  Protocol chains (L2) on top of the session layer's stack path: card
+	  models, readers and card-emulation filters. Each protocol has its own directory and
+	  Kconfig under mimc/src/protocols/<protocol>/.
+
+if MIMC_PROTOCOLS
+
+config MIMC_MAX_FRAME
+	int "Maximum NFC frame size in bytes"
+	default 256
+	range 64 4096
+	help
+	  Maximum frame size in bytes, both directions, that a listener builds its
+	  frames and blocks for until its host states the radio's own bound
+	  (struct mimc_emul_params, caps_set). At APDU level this bounds the whole
+	  APDU.
+
+rsource "iso14443_3a/Kconfig"
+rsource "mf_ultralight/Kconfig"
+rsource "iso14443_4a/Kconfig"
+rsource "type4/Kconfig"
+rsource "mf_desfire/Kconfig"
+rsource "emv/Kconfig"
+rsource "aliro/Kconfig"
+rsource "mf_classic/Kconfig"
+rsource "iso14443_3b/Kconfig"
+rsource "iso14443_4b/Kconfig"
+rsource "felica/Kconfig"
+rsource "iso15693_3/Kconfig"
+rsource "slix/Kconfig"
+rsource "mf_plus/Kconfig"
+rsource "ntag424/Kconfig"
+
+config MIMC_PROTOCOLS_TEST_SUPPORT
+	bool "Protocols test support (functions only the tests call)"
+	default y
+	depends on ZTEST
+	help
+	  Test-only. Compiles the model copies of seven protocols, the MIFARE Ultralight
+	  ACCESS.PROT reader and the SLIX listener's random-number hook, which no
+	  product code calls; their declarations are in
+	  protocols/mimc_protocols_test_support.h. On in every ZTEST build, never in
+	  a product image.
+
+endif # MIMC_PROTOCOLS

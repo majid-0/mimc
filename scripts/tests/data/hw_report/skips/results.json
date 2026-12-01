@@ -1,0 +1,64 @@
+{
+ "schema_version": 2,
+ "meta": {
+  "started": "2026-11-20 10:00:00",
+  "started_epoch": 1000.0,
+  "ended": "2026-11-20 10:05:00",
+  "ended_epoch": 1300.0,
+  "partial": false,
+  "commit": "0123abcd",
+  "argv": [],
+  "rules_file": "~/rules.toml",
+  "rules_sha256": null,
+  "radios": {
+   "dk0/0": {
+    "name": "nfc-st25r"
+   },
+   "dk0/2": {
+    "name": "nfc-pn7160"
+   }
+  },
+  "profile": "p",
+  "stage": "s1"
+ },
+ "results": [
+  {
+   "fixture": "felica/Felica_lite_v4.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "manual/phone",
+   "kind": "replay",
+   "case_kind": "read",
+   "case_id": "read:felica/Felica_lite_v4.nfc@dk0/0,manual/phone",
+   "verdict": "SKIP",
+   "summary": "needs operator (--manual-reader phone)",
+   "t_start": null,
+   "t_end": null,
+   "known": null,
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   }
+  },
+  {
+   "fixture": "felica/Felica_lite_v4.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "dk0/1",
+   "kind": "replay",
+   "case_kind": "read",
+   "case_id": "read:felica/Felica_lite_v4.nfc@dk0/0,dk0/1",
+   "verdict": "SKIP",
+   "summary": "foo",
+   "t_start": null,
+   "t_end": null,
+   "known": null,
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": []
+   }
+  }
+ ]
+}

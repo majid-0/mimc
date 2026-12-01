@@ -1,0 +1,39 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+tests:
+  # On the bench: the stack's emulated ST25R3916B (radio 0), NFCT (radio 1) and PN7160 (radio 2);
+  # the card of a case is on the antenna of radio 0 (src/main.c).
+  apps.nfc_shell.nfcs:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_bench.overlay"
+      - CONF_FILE="prj.conf;../../../boards/overlays/nfcs_bench.conf"
+  # The same suite with the 492-page Ultralight model, which the three-radio DK image sets
+  # (boards/three_radio_lm20.conf). The page array must then be 492 to 510 pages, and a RAM slot
+  # must hold the 2K card's text: the two values of prj.conf the option does not allow.
+  apps.nfc_shell.nfcs_i2c_2k:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 900
+    extra_args:
+      - DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_bench.overlay"
+      - CONF_FILE="prj.conf;../../../boards/overlays/nfcs_bench.conf"
+    extra_configs:
+      - CONFIG_MIMC_MF_ULTRALIGHT_I2C_2K=y
+      - CONFIG_MIMC_MF_ULTRALIGHT_MAX_PAGES=492
+      - CONFIG_MIMC_STORAGE_RAM_SLOT_SIZE=12288

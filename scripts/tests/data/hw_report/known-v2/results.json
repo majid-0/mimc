@@ -1,0 +1,82 @@
+{
+ "schema_version": 2,
+ "meta": {
+  "started": "2026-11-20 10:00:00",
+  "started_epoch": 1000.0,
+  "ended": "2026-11-20 10:05:00",
+  "ended_epoch": 1300.0,
+  "partial": false,
+  "commit": "0123abcd",
+  "argv": [],
+  "rules_file": "~/rules.toml",
+  "rules_sha256": null,
+  "radios": {
+   "dk0/0": {
+    "name": "nfc-st25r"
+   },
+   "dk0/2": {
+    "name": "nfc-pn7160"
+   }
+  },
+  "profile": "p",
+  "stage": "s1"
+ },
+ "results": [
+  {
+   "fixture": "flipper_ours/Ultralight_21.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "kind": "write",
+   "case_kind": "write-refusal",
+   "case_id": "write-refusal:flipper_ours/Ultralight_21.nfc@dk0/0,dk0/2",
+   "verdict": "FAIL-WRITE",
+   "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..35 written",
+   "t_start": 1010.0,
+   "t_end": 1020.0,
+   "known": null,
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": [
+     {
+      "verdict": "FAIL-WRITE",
+      "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..35 written"
+     }
+    ]
+   },
+   "timings": {
+    "total": 1.0
+   },
+   "notes": []
+  },
+  {
+   "fixture": "felica/Felica_lite_v4.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "kind": "replay",
+   "case_kind": "read",
+   "case_id": "read:felica/Felica_lite_v4.nfc@dk0/0,dk0/2",
+   "verdict": "FAIL-READ",
+   "summary": "read failed: No card found (10 s)",
+   "t_start": 1030.0,
+   "t_end": 1040.0,
+   "known": "K-F1",
+   "repeats": {
+    "runs": 1,
+    "pass": 0,
+    "bad": [
+     {
+      "verdict": "FAIL-READ",
+      "summary": "read failed: No card found (10 s)"
+     }
+    ]
+   },
+   "timings": {
+    "total": 1.0
+   },
+   "notes": []
+  }
+ ]
+}

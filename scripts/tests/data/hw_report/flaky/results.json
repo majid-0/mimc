@@ -1,0 +1,62 @@
+{
+ "schema_version": 2,
+ "meta": {
+  "started": "2026-11-20 10:00:00",
+  "started_epoch": 1000.0,
+  "ended": "2026-11-20 10:05:00",
+  "ended_epoch": 1300.0,
+  "partial": false,
+  "commit": "0123abcd",
+  "argv": [],
+  "rules_file": "~/rules.toml",
+  "rules_sha256": null,
+  "radios": {
+   "dk0/0": {
+    "name": "nfc-st25r"
+   },
+   "dk0/2": {
+    "name": "nfc-pn7160"
+   }
+  },
+  "profile": "p",
+  "stage": "s1"
+ },
+ "results": [
+  {
+   "fixture": "flipper_ours/Ultralight_11.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "kind": "write",
+   "case_kind": "write",
+   "case_id": "write:flipper_ours/Ultralight_11.nfc@dk0/0,dk0/2",
+   "verdict": "FLAKY",
+   "summary": "passed 27/30; failing run: FAIL-WRITE write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..15 written",
+   "t_start": 1010.0,
+   "t_end": 1400.0,
+   "known": null,
+   "repeats": {
+    "runs": 30,
+    "pass": 27,
+    "bad": [
+     {
+      "verdict": "FAIL-WRITE",
+      "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..15 written"
+     },
+     {
+      "verdict": "FAIL-WRITE",
+      "summary": "write failed: Write failed part way: -116 (ETIMEDOUT): pages 4..15 written"
+     },
+     {
+      "verdict": "FAIL-WRITE",
+      "summary": "write failed: verify mismatch at page 7"
+     }
+    ]
+   },
+   "timings": {
+    "total": 1.0
+   },
+   "notes": []
+  }
+ ]
+}

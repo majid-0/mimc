@@ -1,0 +1,12 @@
+{
+ "commit": "ddddddd",
+ "date": "2026-11-20",
+ "kind": "mock",
+ "schema": 1,
+ "suites": {
+  "mimc/tests/l3": "PASS",
+  "mimc/tests/mf_ultralight": "PASS",
+  "mimc/tests/pair_ultralight": "PASS",
+  "mimc/tests/type4": "PASS"
+ }
+}

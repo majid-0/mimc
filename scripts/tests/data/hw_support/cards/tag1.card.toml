@@ -1,0 +1,10 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+schema = 1
+label = "tag1"
+protocol = "NTAG/Ultralight"
+
+[[read]]
+radio = "nfc-st25r"
+result = "PASS"
+case_id = "card-clone:cards/tag1.nfc@-,dk0/0"

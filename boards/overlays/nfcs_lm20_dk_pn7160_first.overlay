@@ -1,0 +1,14 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Added after nfcs_lm20_dk_readers.overlay: the PN7160 becomes nfc-radio0 and the
+ * ST25R3916B nfc-radio1, so a sample that uses radio 0 runs on the PN7160.
+ */
+
+/ {
+	aliases {
+		nfc-radio0 = &pn7160;
+		nfc-radio1 = &st25r;
+	};
+};

@@ -1,0 +1,15 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * emulate_tag on the nRF54LM20 DK: the SoC's NFCT is the only radio (nfc-radio0), an
+ * nfc-stack radio: the alias names the board's nfct node itself (zephyr-nfc-stack's NFCT
+ * radio, listen NFC-A), with no mimc radio node above it. The board's nfct node is
+ * already okay; no ST25R3916B and no PN7160 in this image.
+ */
+
+/ {
+	aliases {
+		nfc-radio0 = &nfct;
+	};
+};

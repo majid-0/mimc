@@ -1,0 +1,40 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+tests:
+  # The sixteen Classic, 15693, SLIX, FeliCa and 3B/4B fixtures are embedded text; with them the
+  # qemu image overflows RAM (by 1 KB), so the full build runs on mps2/an385.
+  # The no_ul variant below stays on qemu.
+  mimc.device_file:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+  # 3A only: the comment line lists one protocol and Ultralight files are
+  # refused (-ENOTSUP).
+  mimc.device_file.no_ul:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - qemu_cortex_m3
+    integration_platforms:
+      - qemu_cortex_m3
+    extra_configs:
+      - CONFIG_MIMC_MF_ULTRALIGHT=n
+  # The 4K Classic file round trip: the model holds all 256 blocks (15 KB of text).
+  mimc.device_file.classic256:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    extra_configs:
+      - CONFIG_MIMC_MF_CLASSIC_MAX_BLOCKS=256
+      # a 256-block build needs the bigger slot (build assert, mimc_device_file.c)
+      - CONFIG_MIMC_STORAGE_RAM_SLOT_SIZE=16384

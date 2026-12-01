@@ -1,0 +1,60 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+sample:
+  name: nfc_shell
+  description: NFC shell (scan, read, save, emulate, keys) on the mimc public API
+tests:
+  # The nRF54LM20 DK image: ST25R3916B on spi21 (poll,
+  # nfc-radio0) + the SoC's NFCT (listen, nfc-radio1), LittleFS on slot1
+  # (boards/nrf54lm20dk_nrf54lm20b_cpuapp.overlay/.conf). Built in the PR/push
+  # ci_build matrix; flashing and the RF checks are done by hand at a bench (docs/hardware/HOWTO.md).
+  apps.nfc_shell.lm20dk:
+    build_only: true
+    tags:
+      - mimc
+      - ci_build
+      - nfc_radios
+    platform_allow:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    integration_platforms:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+  # All three radios on the DK: ST25R3916B (spi21), NFCT, PN7160 (i2c22). The
+  # same overlay and conf as `scripts/hw_bench.sh --radio three-radio`.
+  apps.nfc_shell.lm20dk.three_radio:
+    build_only: true
+    tags:
+      - mimc
+      - ci_build
+      - nfc_radios
+    platform_allow:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    integration_platforms:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    extra_args:
+      - DTC_OVERLAY_FILE=boards/three_radio_lm20.overlay
+      - CONF_FILE=prj.conf;boards/three_radio_lm20.conf
+  # PN7160 on i2c21 + NFCT, no ST25R: `scripts/hw_bench.sh --radio pn7160-stack`.
+  apps.nfc_shell.lm20dk.pn7160:
+    build_only: true
+    tags:
+      - mimc
+      - ci_build
+      - nfc_radios
+    platform_allow:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    integration_platforms:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    extra_args:
+      - DTC_OVERLAY_FILE=boards/pn7160_lm20.overlay
+      - CONF_FILE=prj.conf;boards/pn7160_lm20.conf
+  # nRF54L15 DK: NFCT only (boards/nrf54l15dk_nrf54l15_cpuapp.{overlay,conf}).
+  apps.nfc_shell.l15dk:
+    build_only: true
+    tags:
+      - mimc
+      - ci_build
+    platform_allow:
+      - nrf54l15dk/nrf54l15/cpuapp
+    integration_platforms:
+      - nrf54l15dk/nrf54l15/cpuapp

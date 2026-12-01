@@ -1,0 +1,19 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+tests:
+  # On the bench: the stack's emulated ST25R3916B, NFCT and PN7160 as radios 0 to 2; the card
+  # is the NFCT (src/test_nfcs.c).
+  samples.emulate_tag.nfcs:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 300
+    extra_args:
+      - DTC_OVERLAY_FILE="../../../boards/overlays/nfcs_bench.overlay"
+      - CONF_FILE="prj.conf;../../../boards/overlays/nfcs_bench.conf"

@@ -1,0 +1,459 @@
+{
+ "schema_version": 2,
+ "meta": {
+  "started": "2026-11-20 03:12:23",
+  "commit": "a3d8c8f1",
+  "rules_file": "~/writable_ndef_msg-stress/scripts/hw_replay/rules.toml",
+  "radios": {
+   "dk0/0": {
+    "name": "nfc-st25r",
+    "ready": true,
+    "max_frame": 256,
+    "protocols": {
+     "ISO14443-3A": [
+      true,
+      true
+     ],
+     "NTAG/Ultralight": [
+      true,
+      true
+     ],
+     "ISO14443-4A": [
+      true,
+      true
+     ],
+     "Type 4 Tag": [
+      true,
+      true
+     ],
+     "Mifare DESFire": [
+      true,
+      true
+     ],
+     "EMV": [
+      true,
+      true
+     ],
+     "Aliro": [
+      true,
+      true
+     ],
+     "Mifare Classic": [
+      true,
+      false
+     ],
+     "ISO14443-3B": [
+      true,
+      false
+     ],
+     "ISO14443-4B": [
+      true,
+      false
+     ],
+     "FeliCa": [
+      true,
+      true
+     ],
+     "ISO15693-3": [
+      true,
+      false
+     ],
+     "SLIX": [
+      true,
+      false
+     ]
+    },
+    "write": [
+     "Mifare Classic",
+     "Mifare DESFire",
+     "NTAG/Ultralight",
+     "Type 4 Tag"
+    ]
+   },
+   "dk0/1": {
+    "name": "nfc-ce",
+    "ready": true,
+    "max_frame": 255,
+    "protocols": {
+     "ISO14443-3A": [
+      false,
+      true
+     ],
+     "NTAG/Ultralight": [
+      false,
+      true
+     ],
+     "ISO14443-4A": [
+      false,
+      true
+     ],
+     "Type 4 Tag": [
+      false,
+      true
+     ],
+     "Mifare DESFire": [
+      false,
+      true
+     ],
+     "EMV": [
+      false,
+      true
+     ],
+     "Aliro": [
+      false,
+      true
+     ],
+     "Mifare Classic": [
+      false,
+      true
+     ],
+     "ISO14443-3B": [
+      false,
+      false
+     ],
+     "ISO14443-4B": [
+      false,
+      false
+     ],
+     "FeliCa": [
+      false,
+      false
+     ],
+     "ISO15693-3": [
+      false,
+      false
+     ],
+     "SLIX": [
+      false,
+      false
+     ]
+    },
+    "write": []
+   },
+   "dk0/2": {
+    "name": "nfc-pn7160",
+    "ready": true,
+    "max_frame": 254,
+    "protocols": {
+     "ISO14443-3A": [
+      true,
+      false
+     ],
+     "NTAG/Ultralight": [
+      true,
+      false
+     ],
+     "ISO14443-4A": [
+      true,
+      true
+     ],
+     "Type 4 Tag": [
+      true,
+      true
+     ],
+     "Mifare DESFire": [
+      true,
+      true
+     ],
+     "EMV": [
+      true,
+      true
+     ],
+     "Aliro": [
+      true,
+      true
+     ],
+     "Mifare Classic": [
+      true,
+      false
+     ],
+     "ISO14443-3B": [
+      true,
+      false
+     ],
+     "ISO14443-4B": [
+      true,
+      true
+     ],
+     "FeliCa": [
+      true,
+      false
+     ],
+     "ISO15693-3": [
+      true,
+      false
+     ],
+     "SLIX": [
+      true,
+      false
+     ]
+    },
+    "write": [
+     "Mifare Classic",
+     "Mifare DESFire",
+     "NTAG/Ultralight",
+     "Type 4 Tag"
+    ]
+   }
+  }
+ },
+ "results": [
+  {
+   "fixture": "felica/Felica_standard.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS-EXPECTED",
+   "summary": "5 diffs, all covered: felica-key-version-not-read, felica-listen-mrt-widened",
+   "diffs": [
+    "read-back: Manufacture parameter differs [felica-listen-mrt-widened]",
+    "read-back: System 00 differs [felica-key-version-not-read]",
+    "read-back: Area 000 differs [felica-key-version-not-read]",
+    "read-back: Service 000 differs [felica-key-version-not-read]",
+    "read-back: Service 001 differs [felica-key-version-not-read]"
+   ],
+   "rules_used": [
+    "felica-key-version-not-read",
+    "felica-listen-mrt-widened"
+   ],
+   "keys_added": {},
+   "timings": {
+    "put": 0.96,
+    "emulate": 0.19,
+    "read": 1.25,
+    "cat": 0.55,
+    "total": 4.99
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795144343.0,
+   "t_end": 1795144343.0
+  },
+  {
+   "fixture": "felica/Felica_standard.nfc",
+   "proto": "FeliCa",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS",
+   "summary": "20 generations identical",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {
+    "total": 62.19
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "generation",
+   "case_kind": "generation",
+   "t_start": 1795144344.0,
+   "t_end": 1795144344.0
+  },
+  {
+   "fixture": "flipper_ours/MfClassic_1K_4b.nfc",
+   "proto": "Mifare Classic",
+   "card": "dk0/1",
+   "reader": "dk0/0",
+   "verdict": "PASS",
+   "summary": "identical",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {
+    "classic": 1
+   },
+   "timings": {
+    "put": 2.37,
+    "emulate": 0.19,
+    "read": 0.82,
+    "cat": 1.04,
+    "total": 7.76
+   },
+   "notes": [
+    "put-check: header fields normalised by the board: Version"
+   ],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795144345.0,
+   "t_end": 1795144345.0
+  },
+  {
+   "fixture": "flipper_ours/MfClassic_1K_4b.nfc",
+   "proto": "Mifare Classic",
+   "card": "dk0/1",
+   "reader": "dk0/0",
+   "verdict": "PASS",
+   "summary": "20 generations identical",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {
+    "classic": 1
+   },
+   "timings": {
+    "total": 89.13
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "generation",
+   "case_kind": "generation",
+   "t_start": 1795144346.0,
+   "t_end": 1795144346.0
+  },
+  {
+   "fixture": "flipper_ours/Ntag215.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS-EXPECTED",
+   "summary": "2 diffs, all covered: card-nfc-counter-increments, ul-nfc-counter-increments",
+   "diffs": [
+    "read-back: Counter 2: 0 -> 2 [ul-nfc-counter-increments]",
+    "card-side: Counter 2: 0 -> 2 [card-nfc-counter-increments]"
+   ],
+   "rules_used": [
+    "card-nfc-counter-increments",
+    "ul-nfc-counter-increments"
+   ],
+   "keys_added": {
+    "ulpwd": 1
+   },
+   "timings": {
+    "put": 4.54,
+    "emulate": 0.19,
+    "read": 1.31,
+    "cat": 0.94,
+    "total": 10.16
+   },
+   "notes": [
+    "put-check: header fields normalised by the board: Data format version, Device type, Version"
+   ],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795144347.0,
+   "t_end": 1795144347.0
+  },
+  {
+   "fixture": "flipper_ours/Ntag215.nfc",
+   "proto": "NTAG/Ultralight",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS-EXPECTED",
+   "summary": "20 generations, 19 diffs, all covered: gen-nfc-counter-rises",
+   "diffs": [
+    "gen 1->2: Counter 2: 2 -> 4 [gen-nfc-counter-rises]",
+    "gen 2->3: Counter 2: 4 -> 6 [gen-nfc-counter-rises]",
+    "gen 3->4: Counter 2: 6 -> 8 [gen-nfc-counter-rises]",
+    "gen 4->5: Counter 2: 8 -> 10 [gen-nfc-counter-rises]",
+    "gen 5->6: Counter 2: 10 -> 12 [gen-nfc-counter-rises]",
+    "gen 6->7: Counter 2: 12 -> 14 [gen-nfc-counter-rises]",
+    "gen 7->8: Counter 2: 14 -> 16 [gen-nfc-counter-rises]",
+    "gen 8->9: Counter 2: 16 -> 18 [gen-nfc-counter-rises]",
+    "gen 9->10: Counter 2: 18 -> 20 [gen-nfc-counter-rises]",
+    "gen 10->11: Counter 2: 20 -> 22 [gen-nfc-counter-rises]",
+    "gen 11->12: Counter 2: 22 -> 24 [gen-nfc-counter-rises]",
+    "gen 12->13: Counter 2: 24 -> 26 [gen-nfc-counter-rises]",
+    "gen 13->14: Counter 2: 26 -> 28 [gen-nfc-counter-rises]",
+    "gen 14->15: Counter 2: 28 -> 30 [gen-nfc-counter-rises]",
+    "gen 15->16: Counter 2: 30 -> 32 [gen-nfc-counter-rises]",
+    "gen 16->17: Counter 2: 32 -> 34 [gen-nfc-counter-rises]",
+    "gen 17->18: Counter 2: 34 -> 36 [gen-nfc-counter-rises]",
+    "gen 18->19: Counter 2: 36 -> 38 [gen-nfc-counter-rises]",
+    "gen 19->20: Counter 2: 38 -> 40 [gen-nfc-counter-rises]"
+   ],
+   "rules_used": [
+    "gen-nfc-counter-rises"
+   ],
+   "keys_added": {
+    "ulpwd": 1
+   },
+   "timings": {
+    "total": 145.02
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "generation",
+   "case_kind": "generation",
+   "t_start": 1795144348.0,
+   "t_end": 1795144348.0
+  },
+  {
+   "fixture": "type4/Type4_1200.nfc",
+   "proto": "Type 4 Tag",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS",
+   "summary": "identical",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {
+    "put": 2.79,
+    "emulate": 0.18,
+    "read": 0.67,
+    "cat": 1.26,
+    "total": 7.34
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795144349.0,
+   "t_end": 1795144349.0
+  },
+  {
+   "fixture": "type4/Type4_1200.nfc",
+   "proto": "Type 4 Tag",
+   "card": "dk0/0",
+   "reader": "dk0/2",
+   "verdict": "PASS",
+   "summary": "20 generations identical",
+   "diffs": [],
+   "rules_used": [],
+   "keys_added": {},
+   "timings": {
+    "total": 96.05
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "generation",
+   "case_kind": "generation",
+   "t_start": 1795144350.0,
+   "t_end": 1795144350.0
+  }
+ ]
+}

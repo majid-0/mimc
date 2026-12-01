@@ -1,0 +1,75 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * The bench: zephyr-nfc-stack's three emulated chips as the radios of one image, on mps2/an385
+ * in QEMU. nfc-radio0 is the ST25R3916B (binding st,st25r3916b on Zephyr's emulated SPI
+ * controller), nfc-radio1 the NFCT on its model of the peripheral (binding nordic,nrf-nfct-v2,
+ * the chip that emulates a card) and nfc-radio2 the PN7160 (binding nxp,pn7160 on Zephyr's
+ * emulated I2C controller); their IRQ and VEN lines are on one emulated GPIO controller. A card
+ * model of the stack's test support goes on the antenna of radio 0 or radio 2. Use with
+ * nfcs_bench.conf, and as the only overlay (DTC_OVERLAY_FILE), so that no mock radio is there.
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	aliases {
+		nfc-radio0 = &nfcs_bench_st25r;
+		nfc-radio1 = &nfcs_bench_nfct;
+		nfc-radio2 = &nfcs_bench_pn7160;
+	};
+
+	nfcs_bench_gpio: nfcs-bench-gpio {
+		compatible = "zephyr,gpio-emul";
+		status = "okay";
+		rising-edge;
+		falling-edge;
+		high-level;
+		low-level;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+
+	nfcs_bench_spi: spi@bef00000 {
+		compatible = "zephyr,spi-emul-controller";
+		status = "okay";
+		reg = <0xbef00000 0x1000>; /* a free address: the controller is emulated */
+		clock-frequency = <10000000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		nfcs_bench_st25r: st25r3916b@0 {
+			compatible = "st,st25r3916b";
+			reg = <0>;
+			spi-max-frequency = <10000000>;
+			irq-gpios = <&nfcs_bench_gpio 1 GPIO_ACTIVE_HIGH>;
+			st,supply-mode = "3v3";
+			st,strong-io-drive;
+		};
+	};
+
+	nfcs_bench_i2c: i2c@bef10000 {
+		compatible = "zephyr,i2c-emul-controller";
+		status = "okay";
+		reg = <0xbef10000 0x1000>; /* a free address: the controller is emulated */
+		clock-frequency = <100000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		nfcs_bench_pn7160: pn7160@28 {
+			compatible = "nxp,pn7160";
+			reg = <0x28>;
+			irq-gpios = <&nfcs_bench_gpio 2 GPIO_ACTIVE_HIGH>;
+			ven-gpios = <&nfcs_bench_gpio 3 GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+	nfcs_bench_nfct: nfct@bef20000 {
+		compatible = "nordic,nrf-nfct-v2";
+		status = "okay";
+		reg = <0xbef20000 0x1000>; /* a free address: the peripheral is modelled */
+		interrupt-parent = <&nvic>;
+		interrupts = <30 1>;
+	};
+};

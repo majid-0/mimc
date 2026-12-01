@@ -1,0 +1,6 @@
+mimc/tests/mf_ultralight [qemu_cortex_m3] | 51 of 51
+mimc/tests/pair_ultralight [mps2/an385] | 3 of 4
+ERROR - test_pair_ultralight FAILED
+mimc/tests/type4 [qemu_cortex_m3] | 9 of 9
+mimc/tests/emv [qemu_cortex_m3] |
+FAIL=1

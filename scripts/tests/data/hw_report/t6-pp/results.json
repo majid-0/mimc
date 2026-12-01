@@ -1,0 +1,262 @@
+{
+ "schema_version": 2,
+ "meta": {
+  "started": "2026-11-20 02:52:43",
+  "commit": "a3d8c8f1",
+  "rules_file": "~/writable_ndef_msg-stress/scripts/hw_replay/rules.toml",
+  "radios": {
+   "dk0/0": {
+    "name": "nfc-st25r",
+    "ready": true,
+    "max_frame": 256,
+    "protocols": {
+     "ISO14443-3A": [
+      true,
+      true
+     ],
+     "NTAG/Ultralight": [
+      true,
+      true
+     ],
+     "ISO14443-4A": [
+      true,
+      true
+     ],
+     "Type 4 Tag": [
+      true,
+      true
+     ],
+     "Mifare DESFire": [
+      true,
+      true
+     ],
+     "EMV": [
+      true,
+      true
+     ],
+     "Aliro": [
+      true,
+      true
+     ],
+     "Mifare Classic": [
+      true,
+      false
+     ],
+     "ISO14443-3B": [
+      true,
+      false
+     ],
+     "ISO14443-4B": [
+      true,
+      false
+     ],
+     "FeliCa": [
+      true,
+      true
+     ],
+     "ISO15693-3": [
+      true,
+      false
+     ],
+     "SLIX": [
+      true,
+      false
+     ]
+    },
+    "write": [
+     "Mifare Classic",
+     "Mifare DESFire",
+     "NTAG/Ultralight",
+     "Type 4 Tag"
+    ]
+   },
+   "dk0/1": {
+    "name": "nfc-ce",
+    "ready": true,
+    "max_frame": 255,
+    "protocols": {
+     "ISO14443-3A": [
+      false,
+      true
+     ],
+     "NTAG/Ultralight": [
+      false,
+      true
+     ],
+     "ISO14443-4A": [
+      false,
+      true
+     ],
+     "Type 4 Tag": [
+      false,
+      true
+     ],
+     "Mifare DESFire": [
+      false,
+      true
+     ],
+     "EMV": [
+      false,
+      true
+     ],
+     "Aliro": [
+      false,
+      true
+     ],
+     "Mifare Classic": [
+      false,
+      true
+     ],
+     "ISO14443-3B": [
+      false,
+      false
+     ],
+     "ISO14443-4B": [
+      false,
+      false
+     ],
+     "FeliCa": [
+      false,
+      false
+     ],
+     "ISO15693-3": [
+      false,
+      false
+     ],
+     "SLIX": [
+      false,
+      false
+     ]
+    },
+    "write": []
+   },
+   "dk0/2": {
+    "name": "nfc-pn7160",
+    "ready": true,
+    "max_frame": 254,
+    "protocols": {
+     "ISO14443-3A": [
+      true,
+      false
+     ],
+     "NTAG/Ultralight": [
+      true,
+      false
+     ],
+     "ISO14443-4A": [
+      true,
+      true
+     ],
+     "Type 4 Tag": [
+      true,
+      true
+     ],
+     "Mifare DESFire": [
+      true,
+      true
+     ],
+     "EMV": [
+      true,
+      true
+     ],
+     "Aliro": [
+      true,
+      true
+     ],
+     "Mifare Classic": [
+      true,
+      false
+     ],
+     "ISO14443-3B": [
+      true,
+      false
+     ],
+     "ISO14443-4B": [
+      true,
+      true
+     ],
+     "FeliCa": [
+      true,
+      false
+     ],
+     "ISO15693-3": [
+      true,
+      false
+     ],
+     "SLIX": [
+      true,
+      false
+     ]
+    },
+    "write": [
+     "Mifare Classic",
+     "Mifare DESFire",
+     "NTAG/Ultralight",
+     "Type 4 Tag"
+    ]
+   }
+  }
+ },
+ "results": [
+  {
+   "fixture": "type4/Type4_1200.nfc",
+   "proto": "Type 4 Tag",
+   "card": "dk0/2",
+   "reader": "dk0/0",
+   "verdict": "PASS-EXPECTED",
+   "summary": "1 diffs, all covered: pn7160-listen-fsci-8",
+   "diffs": [
+    "read-back: T0: 77 -> 78 [pn7160-listen-fsci-8]"
+   ],
+   "rules_used": [
+    "pn7160-listen-fsci-8"
+   ],
+   "keys_added": {},
+   "timings": {
+    "put": 2.85,
+    "emulate": 0.19,
+    "read": 0.67,
+    "cat": 1.25,
+    "total": 7.32
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "replay",
+   "case_kind": "read",
+   "t_start": 1795143163.0,
+   "t_end": 1795143163.0
+  },
+  {
+   "fixture": "type4/Type4_1200.nfc",
+   "proto": "Type 4 Tag",
+   "card": "dk0/2",
+   "reader": "dk0/0",
+   "verdict": "PASS-EXPECTED",
+   "summary": "100 hops, 1 diffs, all covered: pn7160-listen-fsci-8",
+   "diffs": [
+    "source->hop 100: T0: 77 -> 78 [pn7160-listen-fsci-8]"
+   ],
+   "rules_used": [
+    "pn7160-listen-fsci-8"
+   ],
+   "keys_added": {},
+   "timings": {
+    "total": 473.47
+   },
+   "notes": [],
+   "repeats": {
+    "runs": 1,
+    "pass": 1,
+    "bad": []
+   },
+   "kind": "pingpong",
+   "case_kind": "pingpong",
+   "t_start": 1795143164.0,
+   "t_end": 1795143164.0
+  }
+ ]
+}

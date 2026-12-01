@@ -1,0 +1,32 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The EMV and Aliro reads on the nfc-stack path (emv_nfcs.c, aliro_nfcs.c) against mimc's own
+# EMV and Aliro cards as card models on zephyr-nfc-stack's emulated ST25R3916B and PN7160
+# (tests/common/nfcs_card), and scripted exchanges for hostile answers and errors.
+tests:
+  mimc.nfcs_apps:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+  # This variant is about a size: a 600-byte AUTH0 response needs an APDU bound over 602 B.
+  # (The transcript cap itself is also reached at the defaults.)
+  mimc.nfcs_apps.apdu_1024:
+    tags:
+      - mimc
+      - ci_unit
+      - nfcs
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 600
+    extra_configs:
+      - CONFIG_MIMC_MAX_FRAME=1024
+      - CONFIG_MIMC_ISO14443_4A_APDU_MAX=1024

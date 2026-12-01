@@ -1,0 +1,29 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_EMV
+	bool "EMV contactless (read model and replay)"
+	default y
+	depends on MIMC_ISO14443_4A
+	help
+	  EMV card model, ".nfc" loader, reader and replaying card emulation
+	  (child of ISO14443-4A). Reads only what a card gives to any reader;
+	  no cryptogram is ever computed.
+
+if MIMC_EMV
+
+config MIMC_EMV_MAX_RECORDS
+	int "Records held by the card model"
+	default 4
+	range 1 16
+	help
+	  More records on the card are not read.
+
+config MIMC_EMV_RECORD_MAX
+	int "Largest record held by the card model (bytes)"
+	default 128
+	range 32 256
+	help
+	  A longer record is not stored.
+
+endif # MIMC_EMV

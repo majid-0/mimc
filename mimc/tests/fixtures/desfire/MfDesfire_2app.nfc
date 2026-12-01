@@ -1,0 +1,63 @@
+Filetype: Flipper NFC device
+Version: 4
+Device type: Mifare DESFire
+UID: 04 11 22 33 44 55 66
+ATQA: 03 44
+SAK: 20
+T0: 75
+TA(1): 77
+TB(1): 81
+TC(1): 02
+T1...Tk: 80
+PICC Version: 04 01 01 01 00 18 05 04 01 01 01 04 18 05 04 11 22 33 44 55 66 BA 54 4C 41 72 30 21
+PICC Change Key ID: 00
+PICC Config Changeable: true
+PICC Free Create Delete: false
+PICC Free Directory List: true
+PICC Key Changeable: true
+PICC Flags: 00
+PICC Max Keys: 01
+PICC Key 0 Version: 00
+Application Count: 2
+Application IDs: A1 B2 C3 0A 0B 0C
+Application a1b2c3 Change Key ID: 00
+Application a1b2c3 Config Changeable: true
+Application a1b2c3 Free Create Delete: false
+Application a1b2c3 Free Directory List: true
+Application a1b2c3 Key Changeable: true
+Application a1b2c3 Flags: 08
+Application a1b2c3 Max Keys: 01
+Application a1b2c3 Key 0 Version: 00
+Application a1b2c3 File IDs: 01 02
+Application a1b2c3 File 1 Type: 00
+Application a1b2c3 File 1 Communication Settings: 00
+Application a1b2c3 File 1 Access Rights: EE EE
+Application a1b2c3 File 1 Size: 100
+Application a1b2c3 File 1: 03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D A4 AB B2 B9 C0 C7 CE D5 DC E3 EA F1 F8 FF 06 0D 14 1B 22 29 30 37 3E 45 4C 53 5A 61 68 6F 76 7D 84 8B 92 99 A0 A7 AE B5 BC C3 CA D1 D8 DF E6 ED F4 FB 02 09 10 17 1E 25 2C 33 3A 41 48 4F 56 5D 64 6B 72 79 80 87 8E 95 9C A3 AA B1 B8
+Application a1b2c3 File 2 Type: 02
+Application a1b2c3 File 2 Communication Settings: 00
+Application a1b2c3 File 2 Access Rights: EE EE
+Application a1b2c3 File 2 Hi Limit: 1000
+Application a1b2c3 File 2 Lo Limit: 0
+Application a1b2c3 File 2 Limited Credit Value: 0
+Application a1b2c3 File 2 Limited Credit Enabled: false
+Application a1b2c3 File 2: 64 00 00 00
+Application 0a0b0c Change Key ID: 00
+Application 0a0b0c Config Changeable: true
+Application 0a0b0c Free Create Delete: false
+Application 0a0b0c Free Directory List: true
+Application 0a0b0c Key Changeable: true
+Application 0a0b0c Flags: 00
+Application 0a0b0c Max Keys: 00
+Application 0a0b0c File IDs: 03 04
+Application 0a0b0c File 3 Type: 03
+Application 0a0b0c File 3 Communication Settings: 00
+Application 0a0b0c File 3 Access Rights: EE EE
+Application 0a0b0c File 3 Size: 16
+Application 0a0b0c File 3 Max: 4
+Application 0a0b0c File 3 Cur: 2
+Application 0a0b0c File 3: 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F
+Application 0a0b0c File 4 Type: 00
+Application 0a0b0c File 4 Communication Settings: 00
+Application 0a0b0c File 4 Access Rights: 0E 00
+Application 0a0b0c File 4 Size: 16

@@ -1,0 +1,8 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: mimc
+build:
+  cmake: mimc
+  kconfig: mimc/Kconfig
+  settings:
+    dts_root: mimc

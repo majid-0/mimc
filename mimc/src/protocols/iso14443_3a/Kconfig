@@ -1,0 +1,24 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_ISO14443_3A
+	bool "ISO/IEC 14443-3 type A"
+	default y
+	help
+	  Type A card model, `.nfc` loader and card-emulation filter.
+
+if MIMC_ISO14443_3A
+
+config MIMC_ISO14443_3A_BUF_SIZE
+	int "ISO14443-3A frame buffer size (bytes)"
+	default 258 if MIMC_ISO14443_4A
+	default 64
+	range 34 4098
+	help
+	  Capacity of each of the two frame buffers in a 3A listener
+	  (at RAW level: frame + 2-byte CRC_A). 64 covers
+	  MIFARE Ultralight (a 16-byte READ reply, a 60-byte FAST_READ). With ISO-DEP
+	  (MIMC_ISO14443_4A) it defaults to 258: an FSD of 256 plus the two
+	  EDC bytes.
+
+endif # MIMC_ISO14443_3A

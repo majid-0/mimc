@@ -1,0 +1,17 @@
+Filetype: Flipper NFC device
+Version: 4
+# Device type can be ISO14443-3A, NTAG/Ultralight, ISO14443-4A, Type 4 Tag, Mifare DESFire, EMV, Aliro
+Device type: Type 4 Tag
+# UID is common for all formats
+UID: 04 A1 B2 C3 D4 E5 F6
+# ISO14443-3A specific data
+ATQA: 00 44
+SAK: 20
+# ISO14443-4A specific data
+T0: 77
+TA(1): 80
+TB(1): 70
+TC(1): 02
+# Type 4 Tag specific data
+NDEF Data Size: 16
+NDEF Data: D1 01 0C 55 04 65 78 61 6D 70 6C 65 2E 63 6F 6D

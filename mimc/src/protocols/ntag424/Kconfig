@@ -1,0 +1,16 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_NTAG424
+	bool "NTAG 424 DNA"
+	depends on MIMC_ISO14443_4A
+	depends on ENTROPY_HAS_DRIVER || TEST_RANDOM_GENERATOR
+	help
+	  NTAG 424 DNA card model, native GET_VERSION/EV2 authentication and
+	  NDEF file read, and keyless card emulation (child of ISO14443-4A):
+	  an emulated card refuses the authentication and serves only a
+	  plain file. A write puts file 2 back on the same card (native
+	  0x8D, read back and compared); ".nfc" I/O returns -ENOTSUP until
+	  a 424 key kind exists. RndA (reader) and RndB and TI (card) come
+	  from sys_csrand_get(), so a CSPRNG is required: an entropy driver,
+	  or TEST_RANDOM_GENERATOR in tests.

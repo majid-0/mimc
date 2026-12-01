@@ -1,0 +1,40 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+tests:
+  mimc.storage_ram:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 300
+  # The opt-in 2K model: the 492-page fixture and its .nfc text need the
+  # bigger page array and the raised RAM slot (both Kconfig defaults).
+  mimc.storage_ram.i2c_2k:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 300
+    extra_configs:
+      - CONFIG_MIMC_MF_ULTRALIGHT_I2C_2K=y
+  # The Plus SL3 emulation block store (default off): the gated model/union/
+  # RAM-slot sizes and the 2K block round trip.
+  mimc.storage_ram.mf_plus_emulation:
+    tags:
+      - mimc
+      - ci_unit
+    platform_allow:
+      - mps2/an385
+    integration_platforms:
+      - mps2/an385
+    timeout: 300
+    extra_configs:
+      - CONFIG_MIMC_MF_PLUS=y
+      - CONFIG_MIMC_MF_PLUS_EMULATION=y

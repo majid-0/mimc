@@ -1,0 +1,93 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * The session scenario of nfcs_families on mps2/an385 in QEMU: nfc-radio0 and nfc-radio1 are
+ * two zephyr-nfc-stack emulated ST25R3916B (each on its own emulated SPI controller, their IRQ
+ * lines on one emulated GPIO controller), nfc-radio2 the NFCT on its model, nfc-radio3 the
+ * emulated PN7160. Two radios for the cases that need another radio (a stop on another radio is
+ * a no-op), the NFCT for the listen sessions, the PN7160 for what an NCI controller refuses.
+ * Use with sessions.conf.
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	aliases {
+		nfc-radio0 = &sess_chip0;
+		nfc-radio1 = &sess_chip1;
+		nfc-radio2 = &sess_nfct;
+		nfc-radio3 = &sess_pn7160;
+	};
+
+	sess_gpio: sess-gpio {
+		compatible = "zephyr,gpio-emul";
+		status = "okay";
+		rising-edge;
+		falling-edge;
+		high-level;
+		low-level;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+
+	sess_spi0: spi@bef00000 {
+		compatible = "zephyr,spi-emul-controller";
+		status = "okay";
+		reg = <0xbef00000 0x1000>; /* a free address: the controller is emulated */
+		clock-frequency = <10000000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		sess_chip0: st25r3916b@0 {
+			compatible = "st,st25r3916b";
+			reg = <0>;
+			spi-max-frequency = <10000000>;
+			irq-gpios = <&sess_gpio 2 GPIO_ACTIVE_HIGH>;
+			st,supply-mode = "3v3";
+			st,strong-io-drive;
+		};
+	};
+
+	sess_spi1: spi@bef10000 {
+		compatible = "zephyr,spi-emul-controller";
+		status = "okay";
+		reg = <0xbef10000 0x1000>;
+		clock-frequency = <10000000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		sess_chip1: st25r3916b@0 {
+			compatible = "st,st25r3916b";
+			reg = <0>;
+			spi-max-frequency = <10000000>;
+			irq-gpios = <&sess_gpio 3 GPIO_ACTIVE_HIGH>;
+			st,supply-mode = "3v3";
+			st,strong-io-drive;
+		};
+	};
+
+	sess_i2c: i2c@bef30000 {
+		compatible = "zephyr,i2c-emul-controller";
+		status = "okay";
+		reg = <0xbef30000 0x1000>;
+		clock-frequency = <100000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		sess_pn7160: pn7160@28 {
+			compatible = "nxp,pn7160";
+			reg = <0x28>;
+			irq-gpios = <&sess_gpio 4 GPIO_ACTIVE_HIGH>;
+			ven-gpios = <&sess_gpio 5 GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+	sess_nfct: nfct@bef20000 {
+		compatible = "nordic,nrf-nfct-v2";
+		status = "okay";
+		reg = <0xbef20000 0x1000>; /* a free address: the peripheral is modelled */
+		interrupt-parent = <&nvic>;
+		interrupts = <30 1>;
+	};
+};

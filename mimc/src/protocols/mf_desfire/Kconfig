@@ -1,0 +1,55 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_MF_DESFIRE
+	bool "MIFARE DESFire"
+	default y
+	depends on MIMC_ISO14443_4A
+	depends on ENTROPY_HAS_DRIVER || TEST_RANDOM_GENERATOR
+	help
+	  DESFire card model, ".nfc" loader, reader and keyless card
+	  emulation (child of ISO14443-4A): an emulated card refuses every
+	  authentication and serves only free-read files. The reader sends
+	  the EV2 authentication handshake for an application with a saved
+	  AES key 0 and reads a MACed or Full file with secure messaging. A
+	  write puts a saved card's files back (missing ones created, one
+	  commit, read back and compared); the destructive management
+	  session is separate (<mimc/mimc_desfire_admin.h>). RndA (reader)
+	  and RndB and TI (card) come from sys_csrand_get(), so a CSPRNG is
+	  required: an entropy driver, or TEST_RANDOM_GENERATOR in tests.
+
+if MIMC_MF_DESFIRE
+
+config MIMC_MF_DESFIRE_MAX_APPS
+	int "Applications held by the card model"
+	default 2
+	range 1 28
+	help
+	  More applications on the card are counted (apps_total) but not
+	  read.
+
+config MIMC_MF_DESFIRE_MAX_FILES
+	int "Files held per application"
+	default 2
+	range 1 32
+	help
+	  More files in an application are skipped and counted
+	  (files_skipped).
+
+config MIMC_MF_DESFIRE_FILE_MAX
+	int "Largest file content held by the card model (bytes)"
+	default 128
+	range 8 8192
+	help
+	  A file longer than this is skipped and counted (files_skipped).
+
+config MIMC_MF_DESFIRE_KEYS_MAX
+	int "DESFire keys kept per read"
+	default 8
+	range 1 32
+	help
+	  mimc_poller_start copies at most this many struct mimc_desfire_key rows
+	  from struct mimc_auth; more is -E2BIG before anything starts. The keys
+	  are the user's saved keys only (mimc_keys_lookup_desfire).
+
+endif # MIMC_MF_DESFIRE

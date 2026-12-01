@@ -1,0 +1,62 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: mimc
+Comment: Licence and copyright of the files that cannot carry a header of their own. Source,
+ build and config files carry an SPDX line instead (scripts/check_licence.py, rule L2). The
+ last stanza that matches a file wins. Origins are recorded in docs/PROVENANCE.md.
+
+Files: *.md *.rst docs/requirements.txt mimc/Doxyfile
+Copyright: 2026 Majid Ahmed
+License: GPL-3.0-or-later
+Comment: Documentation and its build inputs.
+
+Files: .gitignore */VERSION scripts/suites/*.txt mimc/dts/bindings/vendor-prefixes.txt
+Copyright: 2026 Majid Ahmed
+License: GPL-3.0-or-later
+Comment: Project metadata without a comment syntax of its own, or read by tools as data.
+
+Files: docs/hardware/*.json
+Copyright: 2026 Majid Ahmed
+License: GPL-3.0-or-later
+Comment: Bench evidence records written by scripts/hw_run.py.
+
+Files: mimc/tests/fixtures/*
+Copyright: 2026 Majid Ahmed
+License: GPL-3.0-or-later
+Comment: Card files and models made for this project's tests (synthetic or generated).
+
+Files: scripts/tests/data/*
+Copyright: 2026 Majid Ahmed
+License: GPL-3.0-or-later
+Comment: Input and expected-output files of the host tests.
+
+Files: mimc/tests/fixtures/flipper_ours/Felica.nfc
+ mimc/tests/fixtures/flipper_ours/Ntag213_locked.nfc
+ mimc/tests/fixtures/flipper_ours/Ntag215.nfc
+ mimc/tests/fixtures/flipper_ours/Ntag216.nfc
+ mimc/tests/fixtures/flipper_ours/Slix_cap_accept_all_pass.nfc
+ mimc/tests/fixtures/flipper_ours/Slix_cap_default.nfc
+ mimc/tests/fixtures/flipper_ours/Slix_cap_missed.nfc
+ mimc/tests/fixtures/flipper_ours/Ultralight_11.nfc
+ mimc/tests/fixtures/flipper_ours/Ultralight_21.nfc
+ mimc/tests/fixtures/flipper_ours/Ultralight_C.nfc
+ mimc/tests/fixtures/ultralight/Ntag213_locked.nfc
+ mimc/tests/fixtures/ultralight/Ntag215.nfc
+ mimc/tests/fixtures/ultralight/Ntag216.nfc
+ mimc/tests/fixtures/ultralight/Ultralight_11.nfc
+ mimc/tests/fixtures/ultralight/Ultralight_21.nfc
+ mimc/tests/fixtures/ultralight/Ultralight_C.nfc
+Copyright: The Flipper Zero firmware authors (the upstream files carry no copyright line)
+License: GPL-3.0-only
+Comment: Unchanged copies of Flipper Zero firmware unit-test resources
+ (applications/debug/unit_tests/resources/unit_tests/nfc/ at a8a24de3ff39).
+
+Files: mimc/tests/fixtures/felica/Felica_lite_v4.nfc
+ mimc/tests/fixtures/iso15693_3/Iso15693_sample.nfc
+ mimc/tests/fixtures/slix/Slix2_privacy.nfc
+ mimc/tests/fixtures/slix/Slix_protected.nfc
+ mimc/tests/fixtures/ultralight/Ntag215_model.bin
+Copyright: The Flipper Zero firmware authors (the upstream files carry no copyright line)
+ 2026 Majid Ahmed (the edits)
+License: GPL-3.0-only
+Comment: Edited copies of Flipper Zero firmware unit-test resources (Felica.nfc,
+ Slix_cap_default.nfc) and the card bytes of Ntag215.nfc. Modified by Majid Ahmed, 2026.

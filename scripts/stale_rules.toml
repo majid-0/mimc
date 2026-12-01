@@ -1,0 +1,241 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Staleness rules for scripts/check_stale.py. Every rule is `enforce = true`: a hit fails the
+# run. The checker's own files are exempt in code.
+
+[history]
+# History documents (they carry a `> **History.**` banner). The history directories left the tree
+# at the release cut; the lists stay for documents that are marked history later.
+files = []
+
+# Files of a history directory that are current documents (checked, never bannered).
+current = []
+
+# Plans of work in progress: never history (no banner), and rules with `active_exempt = true`
+# (S2, S4, S10) skip them: a plan names files it will create. S1, S3, S5 still apply. The globs may match nothing.
+[active_plans]
+files = []
+
+[pins]
+# Every driver SHA ever pinned in west.yml (git log -p west.yml), full or short.
+# A SHA that is a prefix of a current west.yml revision is never a hit.
+ever = [
+  "92efe69",
+  "a957e84",
+  "b441bef",
+  "1a69808",
+  "974b8a9",
+  "eba7db3",
+  "1a69808d9fc087c84cada9e24d756ed213bef8b7",
+  "69b5dc3da05c69877abae448b9da54984f992ef5",
+  "974b8a9df424bb4ff18faf3293195eeb0baee06c",
+  "a33ec5b6d3f197bd6332d53fbc4a533421ec443c",
+  "a957e8405630df1f976f1a5718ad10e31af670f3",
+  "c378cfaa7de2c7d0c9c5cb18ef0c3321eb8ce7fd",
+  "c6019dd3ab5d91da913745d9817d90209ccc5337",
+  "eba7db3fe5e09e7c2ccf1dfc937224b8d483f63c",
+  "f597b17feb98f1599e203ed329fc0eac0e8da619",
+  "faef0be3070fce5db8f7289466243b65961e0b79",
+]
+
+[kconfig_removed]
+# The Kconfig symbols of the old src/nfc tree and the root Kconfig (59), minus
+# names NCS or mimc/ still define (ZMS, NVS, NFC_PROTOCOL_{ALIRO,EMV,FELICA,
+# ISO15693_3,SLIX}, MIMC_ROLE_LISTEN, NFC_ALIRO_PROTOCOL_VERIFIED) and NFC_STACK, which
+# zephyr-nfc-stack defines again. Matched as
+# whole words, with or without CONFIG_.
+symbols = [
+  "FELICA_BLOCKS_MAX", "ISO15693_BLOCKS_MAX", "ISO15693_BLOCK_SIZE_MAX",
+  "NFC_ALIRO_MAX_TRANSCRIPT", "NFC_APDU_BUF_SIZE", "NFC_APDU_EXTENDED_SUPPORT",
+  "NFC_APDU_POOL_COUNT", "NFC_APPLETS", "NFC_APPLETS_SHELL",
+  "NFC_CLASSIC_BLOCK_COUNT", "NFC_CLASSIC_TEST_DETERMINISTIC_NR",
+  "NFC_DESFIRE_FREE_MEMORY", "NFC_DESFIRE_MAX_APPS",
+  "NFC_DESFIRE_MAX_FILES_PER_APP", "NFC_DESFIRE_MAX_FILE_SIZE",
+  "NFC_EMV_MAX_RECORDS", "NFC_EMV_RECORD_SIZE", "NFC_FRAMING",
+  "NFC_HAL_BACKEND_HAS_READER", "NFC_HAL_BACKEND_NRFX", "NFC_HAL_BACKEND_PN7160",
+  "NFC_HAL_SHELL", "NFC_LISTEN_STACK", "NFC_LISTEN_STACK_SHELL",
+  "NFC_NDEF_MAX_SIZE", "NFC_PROFILE_CARD_EMULATION", "NFC_PROFILE_LAB",
+  "NFC_PROFILE_READER", "NFC_PROTOCOL_CLASSIC", "NFC_PROTOCOL_DESFIRE",
+  "NFC_PROTOCOL_NDEF", "NFC_PROTOCOL_ULTRALIGHT", "NFC_READER",
+  "NFC_READER_SCAN_TIMEOUT_MS", "NFC_READER_SHELL", "NFC_ROLE_READER",
+  "NFC_ROUTER", "NFC_ROUTER_MAX_AIDS", "NFC_STACK_DEFAULT_PROFILE",
+  "NFC_STACK_WORKQ_PRIORITY", "NFC_STACK_WORKQ_STACK_SIZE", "NFC_STORE",
+  "NFC_STORE_BLOB_SIZE", "NFC_STORE_GOLDENS", "NFC_STORE_MAX_TAG_LEN",
+  "NFC_STORE_RAM", "NFC_STORE_RAM_SHELL", "NFC_STORE_RAM_SLOT_COUNT",
+  "NFC_ULTRALIGHT_MAX_PAGES",
+]
+
+[[rule]]
+id = "S1"
+why = "old paths and names (src/nfc, tests/unit, *.card.bin, ...) still named"
+kind = "regex"
+pattern = '(?<![\w-])src/nfc(?!\w)|(?<![\w/-])tests/unit\b|(?<![\w/-])tests/common/(?:src|include)\b|\bnfc_transport_|\.card\.bin\b|_card\.inc\b|overlay-pn7160[\w.-]*\.conf|\bconfs/layer|\bnfc_emulation\.[ch]\b|sample\.nfc\.writable_ndef_msg|\bCONTEXT\.md|\bnfc_persist_ids'
+enforce = true
+
+[[rule]]
+id = "S1F"
+why = "the old fixture root tests/fixtures/ (now mimc/tests/fixtures/)"
+kind = "regex"
+pattern = '(?<![\w/-])tests/fixtures/'
+enforce = true
+
+[[rule]]
+id = "S2"
+why = "finished task numbers in comments and current docs"
+kind = "regex"
+pattern = '\bPhase \d+ Task \d+\b|\bTask \d+\b|\bT\d+ fix round\b|\bPT\d+\b|\bS\d+[a-z]?-\d+\b'
+comments_only = true
+scope = [
+  "{mimc,apps,scripts,docs}/**/*.{c,h,py,yaml,yml,conf,cmake,sh,md,overlay}",
+  "{mimc,apps,scripts}/**/{Kconfig*,CMakeLists.txt}",
+  "*.md",
+]
+active_exempt = true
+enforced = [
+  "mimc/src/protocols/**",
+  "mimc/src/util/**", "mimc/src/l3/**", "mimc/src/device/**",
+  "mimc/src/storage/**", "mimc/src/keys/**", "mimc/include/**", "mimc/Kconfig",
+  "mimc/CMakeLists.txt", "apps/nfc_shell/src/**", "apps/nfc_shell/Kconfig",
+  "apps/nfc_shell/CMakeLists.txt", "apps/nfc_shell/prj.conf", "apps/nfc_shell/boards/**",
+  "apps/nfc_shell/sample.yaml",
+  "mimc/tests/**", "apps/*/tests/**", "scripts/**",
+]
+enforce = true
+
+[[rule]]
+id = "S3"
+why = "a short or full SHA of an old driver pin (not a current west.yml revision)"
+kind = "pins"
+enforce = true
+
+[[rule]]
+id = "S4"
+why = "ruling ids and phase words in product code (P7-4)"
+kind = "regex"
+pattern = '\bP\d+[a-z]?-[A-Za-z0-9]|\bPB-|\bPT-|\bOQ-|\bR-FX|\bDCR-|\bCR-6-|\bPhase \d+\b'
+scope = [
+  "mimc/src/**/*.{c,h}", "mimc/include/**", "apps/*/src/**",
+  "**/Kconfig*", "CMakeLists.txt", "mimc/CMakeLists.txt",
+  "mimc/src/**/CMakeLists.txt", "apps/*/CMakeLists.txt", "**/*.conf",
+  "**/API.md", "**/DEFAULTS.md",
+]
+exclude = ["mimc/tests/**", "apps/*/tests/**", "tests/**", "docs/**"]
+stop_at = '^## (Rulings|Design notes)'
+stop_at_scope = ["**/API.md", "**/DEFAULTS.md"]
+active_exempt = true
+enforced = [
+  "mimc/src/protocols/**",
+  "mimc/src/util/**", "mimc/src/l3/**", "mimc/src/device/**",
+  "mimc/src/storage/**", "mimc/src/keys/**", "mimc/include/**", "mimc/Kconfig",
+  "mimc/CMakeLists.txt", "apps/nfc_shell/src/**", "apps/nfc_shell/Kconfig",
+  "apps/nfc_shell/CMakeLists.txt", "apps/nfc_shell/prj.conf", "apps/nfc_shell/boards/**",
+  "apps/nfc_shell/sample.yaml",
+]
+enforce = true
+
+[[rule]]
+id = "S5"
+why = "a Kconfig symbol of the removed old stack"
+kind = "kconfig_removed"
+enforce = true
+
+[[rule]]
+id = "S6"
+why = "history file without a `> **History.**` banner in its first 5 lines"
+kind = "banner"
+enforce = true
+
+[[rule]]
+id = "S7"
+why = "suite lists (scripts/suites/*.txt) out of step with the testcase.yaml files"
+kind = "ci_lists"
+scope = ["scripts/suites/unit.txt", "scripts/suites/mps2.txt"]
+device_only = []
+enforce = true
+
+[[rule]]
+id = "S8"
+why = "a fixture file referenced by no CMakeLists.txt, .c, .h, .py or .toml"
+kind = "orphans"
+scope = ["mimc/tests/fixtures/**"]
+exclude = ["mimc/tests/fixtures/**/README.md", "mimc/tests/fixtures/README.md"]
+referenced_by = ["**/CMakeLists.txt", "**/*.c", "**/*.h", "**/*.py", "**/*.toml"]
+root_dir = "mimc/tests/fixtures"
+enforce = true
+
+[[rule]]
+id = "S9"
+why = "a script not named in scripts/README.md"
+kind = "orphans"
+scope = ["scripts/*"]
+exclude = ["scripts/README.md"]
+referenced_by = ["scripts/README.md"]
+enforce = true
+
+[[rule]]
+id = "S10"
+why = "a relative Markdown link or a backticked repo path that does not exist"
+kind = "links"
+scope = ["**/*.md"]
+active_exempt = true
+enforce = true
+
+[[rule]]
+id = "S11"
+why = "the retired HW-test method (stress pilot tools, v1 formats, the HW_TEST index)"
+kind = "regex"
+pattern = '(?<![\w-])(nfc-stress|run\.sh|agg\.py|shell1\.py|K-RESTORE|time-exclude)(?![\w-])|run\.meta(?![\w-])|docs/HW_TEST\.md'
+exclude = ["docs/refactor/**", "docs/datasheets/**"]
+active_exempt = true
+enforce = true
+
+[[rule]]
+id = "S12"
+why = "process words in product comments and Kconfig help (owner, ruling, brief, research-*, docs/refactor/, DRV/gap/ST section cites, `T<n>'s`)"
+kind = "regex"
+pattern = '''(?<!another )(?<!claim's )(?<!role's )(?<!set the )(?<!@param )\bowner\b(?!\)|_|/radio| is tracked|: cannot| and radio)|(?<![@\\])\b(?:ruling|brief)s?\b|research-[a-z0-9-]+|docs/refactor/|\b(?:(?:DRV|gap|ST) §|T(?:[2-9]|[1-9]\d)'s)'''
+comments_only = true
+scope = ["mimc/src/**/*.{c,h}", "mimc/include/**/*.h", "apps/*/src/**/*.{c,h}", "**/Kconfig*"]
+enforce = true
+
+[[rule]]
+id = "S13"
+why = "a phase or task token in a test name (ZTEST, ZTEST_SUITE, SHELL_TEST)"
+kind = "regex"
+pattern = '''(?:ZTEST|ZTEST_SUITE|SHELL_TEST)\(.*(?:\bp\d+_|_p\d+\b|test_p\d|\bphase\d)'''
+scope = ["mimc/tests/**", "apps/*/tests/**"]
+enforce = true
+
+[[rule]]
+id = "S13P"
+why = "a phase or task token in a test file or directory name"
+kind = "paths"
+pattern = '''\bp\d+_|_p\d+\b|test_p\d|\bphase\d'''
+scope = ["mimc/tests/**", "apps/*/tests/**"]
+enforce = true
+
+[[rule]]
+id = "S14"
+why = "a kept doc names a doc that is dropped at the cut (docs/refactor/, the old driver specs, the vendor PDF)"
+kind = "regex"
+pattern = '''docs/refactor/|(?<![\w-])(?:hal-contract-delta-st25r|st25r-docs-review|st25r-hal-requirements|st25r-reqs-report|st25r-driver-gap|st25r3916-driver-api)\.md|UM11495\.pdf'''
+scope = [
+  "README.md", "apps/nfc_shell/README.md", "scripts/README.md",
+  "docs/ARCHITECTURE.md", "docs/BUILD_AND_TEST.md", "docs/MISRA.md",
+  "docs/contracts/{API_RULES,MODULE_DOCS,TEST_RULES}.md",
+  "docs/hardware/{HOWTO,RESULTS,SUPPORT}.md",
+  "mimc/tests/fixtures/README.md", "mimc/tests/fixtures/classic/crypto1_kat.md",
+  "mimc/include/mimc/API.md", "mimc/src/**/API.md", "mimc/src/**/DEFAULTS.md",
+]
+# A ratchet: enforce = false, and a hit fails only in `scope_enforced`, the kept docs that are clean now.
+# The kept docs outside it (README.md, ARCHITECTURE.md, BUILD_AND_TEST.md, contracts/{API_RULES,TEST_RULES}.md,
+# tests/fixtures/README.md) may still cite a dropped doc; each leaves the list below the day it is clean.
+enforce = false
+scope_enforced = [
+  "apps/nfc_shell/README.md", "scripts/README.md", "docs/MISRA.md",
+  "docs/contracts/MODULE_DOCS.md", "docs/hardware/{HOWTO,RESULTS,SUPPORT}.md",
+  "mimc/tests/fixtures/classic/crypto1_kat.md",
+  "mimc/include/mimc/API.md",
+  "mimc/src/{l3,device,storage,keys,svc,util,protocols}/**/*.md",
+]

@@ -1,0 +1,40 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_ISO15693_3
+	bool "ISO/IEC 15693-3 (vicinity cards)"
+	default y
+	help
+	  ISO15693-3 card model, stack reader and card-emulation filter: inventory,
+	  system information, block reads. Parent of SLIX. The emulation filter
+	  is built only with MIMC_ISO15693_3_EMULATION.
+
+if MIMC_ISO15693_3
+
+config MIMC_ISO15693_3_DATA_MAX
+	int "Data bytes a card model holds"
+	default 512
+	range 32 8192
+	help
+	  Capacity of the model's data array. A larger tag is read up to this many
+	  bytes and recorded as partial.
+
+config MIMC_ISO15693_3_MAX_BLOCKS
+	int "Blocks a card model holds"
+	default 128
+	range 8 256
+	help
+	  Capacity of the model's block-count dependent arrays (security status).
+
+config MIMC_ISO15693_3_EMULATION
+	bool "ISO 15693-3 and SLIX card emulation (NFC-V listeners)"
+	default n
+	help
+	  Build the card listeners of ISO 15693-3 and SLIX and the NFC-V frame
+	  profile that hosts them on zephyr-nfc-stack. No radio of the pinned
+	  stack listens on NFC-V, so without this option the listeners are
+	  not built and an NFC-V card has no emulation profile (a listen start
+	  is -ENOTSUP, as it is on every radio with it). Tests that run the
+	  listeners, or use them as the card a reader reads, set it.
+
+endif # MIMC_ISO15693_3

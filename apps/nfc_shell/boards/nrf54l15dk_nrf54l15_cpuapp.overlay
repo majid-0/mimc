@@ -1,0 +1,14 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * nfc_shell on the nRF54L15 DK: the SoC's NFCT is the only radio (nfc-radio0, listen A),
+ * zephyr-nfc-stack's NFCT radio on the board's own nfct node (already okay), no external
+ * radio chip.
+ */
+
+/ {
+	aliases {
+		nfc-radio0 = &nfct;
+	};
+};

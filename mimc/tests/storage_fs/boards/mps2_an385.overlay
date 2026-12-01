@@ -1,0 +1,41 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * LittleFS on a 16 KB partition of the board's RAM-backed simulated flash, mounted at boot at
+ * /nfc (R2b §C.7: the board has no flash driver; T13: runs on mps2/an385, 4 MB SRAM). 1 KB erase
+ * blocks = 16 LittleFS blocks (2 for the superblock/root pair). Hex sizes: DT_SIZE_K() needs an
+ * include a board overlay does not have. The radio of the shared suite's session callback test,
+ * nfc-radio0, is zephyr-nfc-stack's emulated ST25R3916B (CMakeLists.txt adds its overlay).
+ */
+
+/ {
+	fstab {
+		compatible = "zephyr,fstab";
+		lfs_nfc: lfs_nfc {
+			compatible = "zephyr,fstab,littlefs";
+			mount-point = "/nfc";
+			partition = <&nfc_storage>;
+			automount;
+			read-size = <16>;
+			prog-size = <16>;
+			cache-size = <64>;
+			lookahead-size = <32>;
+			block-cycles = <512>;
+		};
+	};
+};
+
+/* mps2/an385 has its own 32 KB simulated flash (sim_flash_controller,
+ * flash_sim0, erase value 00): its board partition is replaced by a 16 KB
+ * nfc_storage partition, the size the qemu suite used. */
+/delete-node/ &storage_partition;
+
+&flash_sim0 {
+	partitions {
+		nfc_storage: partition@0 {
+			label = "nfc_storage";
+			reg = <0x00000000 0x4000>;
+		};
+	};
+};

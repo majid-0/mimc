@@ -1,0 +1,24 @@
+Filetype: Flipper NFC device
+Version: 4
+# Device type can be ISO14443-3A, ISO14443-3B, ISO14443-4A, ISO14443-4B, ISO15693-3, FeliCa, NTAG/Ultralight, Mifare Classic, Mifare DESFire, SLIX, ST25TB, EMV
+Device type: EMV
+# UID is common for all formats
+UID: 08 B2 C4 D6
+# ISO14443-3A specific data
+ATQA: 00 04
+SAK: 20
+# ISO14443-4A specific data
+T0: 78
+TA(1): 80
+TB(1): 70
+TC(1): 02
+# EMV specific data
+PPSE FCI: 6F 23 84 0E 32 50 41 59 2E 53 59 53 2E 44 44 46 30 31 A5 11 BF 0C 0E 61 0C 4F 07 A0 00 00 00 03 10 10 87 01 01
+Application AID: A0 00 00 00 03 10 10
+Application FCI: 6F 14 84 07 A0 00 00 00 03 10 10 A5 09 50 04 56 49 53 41 87 01 01
+GPO Data: 83 00
+GPO Response: 80 06 00 00 08 01 01 00
+Record Count: 1
+Record 0 SFI: 1
+Record 0 Number: 1
+Record 0: 70 1C 5A 08 99 99 99 99 99 99 99 99 57 10 99 99 99 99 99 99 99 99 D9 12 31 00 00 00 00 0F

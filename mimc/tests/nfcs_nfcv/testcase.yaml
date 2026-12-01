@@ -1,0 +1,24 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# The ISO 15693-3 and SLIX read on the nfc-stack path (iso15693_3_nfcs.c, slix_nfcs.c) against a
+# modelled NFC-V card on zephyr-nfc-stack's emulated ST25R3916B and, in the scenario .pn7160, on
+# its emulated PN7160 (TEST_READER=PN7160, as mimc.nfcs_mf_plus.pn7160), and against a scripted
+# exchange for the faults a chip would not pass on.
+common:
+  tags:
+    - mimc
+    - ci_unit
+    - nfcs
+  platform_allow:
+    - mps2/an385
+  integration_platforms:
+    - mps2/an385
+  timeout: 600
+tests:
+  # On the emulated ST25R3916B.
+  mimc.nfcs_nfcv: {}
+  # On the emulated PN7160 (NCI backend).
+  mimc.nfcs_nfcv.pn7160:
+    extra_args:
+      - TEST_READER=PN7160

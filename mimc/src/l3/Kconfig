@@ -1,0 +1,70 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+config MIMC_L3
+	bool "NFC L3: radios, poller and listener sessions"
+	default y
+	depends on MIMC_ISO14443_3A
+	help
+	  Public session API (<mimc/mimc_radio.h>, <mimc/mimc_poller.h>,
+	  <mimc/mimc_listener.h>): radios from the devicetree aliases
+	  nfc-radio0..3, read a card into a struct mimc_card, emulate one.
+	  One claim per role (poll, listen). Static protocol contexts, no heap.
+
+config MIMC_L3_WRITER
+	bool "NFC L3: write a saved card back"
+	default y
+	depends on MIMC_L3
+	help
+	  Public writer session API (<mimc/mimc_writer.h>). It runs on the poll
+	  claim and shares the poll role's session state and credential copy
+	  with the reader (mimc_nfcs.c), so it adds no protocol RAM; off saves
+	  its code and its few bytes of session state.
+
+config MIMC_NFCS
+	bool "NFC L3: sessions on zephyr-nfc-stack radios"
+	default y
+	depends on MIMC_L3
+	depends on NFC_STACK
+	help
+	  Scan, read and write sessions, and card emulation, on the radios
+	  whose nfc-radio<n> alias names an nfc-stack chip node (readers:
+	  ST25R3916, ST25R3916B, PN7160; emulation: the nRF54 NFCT): one
+	  stack instance per such radio, and a runner thread per running
+	  session that pumps nfcs_process(). The public session functions
+	  run a session on such a radio here; without this option they
+	  start nothing (-ENODEV).
+
+if MIMC_NFCS
+
+config MIMC_NFCS_STACK_SIZE
+	int "Runner thread stack size (bytes)"
+	default 4096
+	range 1024 65536
+	help
+	  Stack of each runner thread (one per nfc-stack radio). The stack's
+	  calls, the family code and the session callbacks run on it.
+
+config MIMC_NFCS_PRIORITY
+	int "Runner thread priority (preemptible)"
+	default 2
+	range 0 14
+	help
+	  Preemptible priority (K_PRIO_PREEMPT) of the runner threads.
+
+config MIMC_NFCS_NCI_ROUND_MS
+	int "Length of a round without a card on an NCI radio (ms)"
+	default 1500
+	range 10 60000
+	help
+	  A session's max_resets counts rounds without a card: a round is this
+	  long on a radio the stack drives through its NCI backend (the
+	  PN7160), which reports no empty poll. It must be longer than the
+	  controller's discovery period, in which it reports a card in the
+	  field at least once (nci_backend.h of nfc-stack): the PN7160's is
+	  1000 ms (drivers/nfc/pn7160/pn7160_priv.h; the stack states no
+	  symbol for it), so the default adds 500 ms. A radio on the digital
+	  backend (the ST25R3916 family) takes
+	  CONFIG_NFC_STACK_DIGITAL_POLL_PERIOD_MS plus 100 ms instead.
+
+endif # MIMC_NFCS

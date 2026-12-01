@@ -1,0 +1,31 @@
+# Doxygen configuration for the NFC library reference.
+# Run from the repository root:  doxygen mimc/Doxyfile
+# The documentation rules are in docs/contracts/API_RULES.md ("Doxygen in headers").
+# Set the output directory (outside the source tree) with an environment variable (required: unset
+# writes into the current directory):
+#   NFC_DOXYGEN_OUT=/path/to/out doxygen mimc/Doxyfile
+
+PROJECT_NAME           = nfc
+OUTPUT_DIRECTORY       = $(NFC_DOXYGEN_OUT)
+INPUT                  = mimc/include/mimc \
+                         mimc/include/mimc/mimc_groups.dox
+RECURSIVE              = YES
+FILE_PATTERNS          = *.h *.dox
+STRIP_FROM_PATH        = mimc/include mimc/src
+
+# The site (Sphinx with Breathe) reads the XML; no HTML or LaTeX here.
+GENERATE_XML           = YES
+GENERATE_HTML          = NO
+GENERATE_LATEX         = NO
+
+EXTRACT_ALL            = NO
+EXTRACT_STATIC         = YES
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = NO
+QUIET                  = YES
+
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_AS_ERROR          = FAIL_ON_WARNINGS

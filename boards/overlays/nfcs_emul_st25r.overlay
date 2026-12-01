@@ -1,0 +1,46 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * nfc-radio0 as zephyr-nfc-stack's emulated ST25R3916B, for QEMU (mps2/an385): the chip
+ * node on Zephyr's emulated SPI controller, its IRQ line on Zephyr's emulated GPIO
+ * controller (bindings zephyr,spi-emul-controller and zephyr,gpio-emul). No card answers
+ * the emulated chip, so every poll finds nothing. Use with nfcs_emul_st25r.conf.
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	aliases {
+		nfc-radio0 = &nfcs_emul_chip;
+	};
+
+	nfcs_emul_gpio: nfcs-emul-gpio {
+		compatible = "zephyr,gpio-emul";
+		status = "okay";
+		rising-edge;
+		falling-edge;
+		high-level;
+		low-level;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+
+	nfcs_emul_spi: spi@bef00000 {
+		compatible = "zephyr,spi-emul-controller";
+		status = "okay";
+		reg = <0xbef00000 0x1000>; /* a free address: the controller is emulated */
+		clock-frequency = <10000000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		nfcs_emul_chip: st25r3916b@0 {
+			compatible = "st,st25r3916b";
+			reg = <0>;
+			spi-max-frequency = <10000000>;
+			irq-gpios = <&nfcs_emul_gpio 2 GPIO_ACTIVE_HIGH>;
+			st,supply-mode = "3v3";
+			st,strong-io-drive;
+		};
+	};
+};

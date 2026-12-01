@@ -1,0 +1,21 @@
+/*
+ * Copyright 2026 Majid Ahmed
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * The nRF54LM20 DK with the ST25R3916B on spi21 as an nfc-stack radio: nfc-radio0 is the
+ * chip node itself (compatible st,st25r3916b, zephyr-nfc-stack's binding), with no mimc
+ * radio node above it. st,supply-mode "5v": the value the bench overlay used for this
+ * board and chip sets (its note: VDD 5 V; the binding's "5v" is above 3.6 V up to 5.5 V).
+ */
+
+#include "st25r3916b_lm20_spi21.overlay"
+
+&st25r {
+	st,supply-mode = "5v";
+};
+
+/ {
+	aliases {
+		nfc-radio0 = &st25r;
+	};
+};

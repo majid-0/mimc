@@ -1,0 +1,124 @@
+# Copyright 2026 Majid Ahmed
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Boards for scripts/hw_replay.py. Adding a board, a radio or a second DK is an edit of this
+# file only. Capabilities (which protocols a radio reads or emulates) are NOT listed here: the
+# tool asks `nfc radios` / `nfc info <r>` at run time.
+#
+# Radio references on the command line are `board/index` (dk0/1) or `board/name`.
+
+[defaults]
+baud = 115200
+put_line_delay_s = 0.02   # pause between pasted lines (the shell ring buffer is 512 B)
+put_timeout_s = 30        # `nfc put` ... END -> Saved
+step_timeout_s = 8        # emulate, stop, cat, keys
+read_timeout_s = 10       # `nfc read` timeout argument (the tool waits this + 5 s)
+
+[[board]]
+id = "dk0"
+port = "/dev/tty.usbmodem<serial>"   # placeholder: set NFC_DK_PORT_DK0 to your DK (`ls /dev/tty.usbmodem*`)
+  [[board.radio]]
+  index = 0
+  name = "st25r@0"        # checked against `nfc radios`; a mismatch prints a warning
+  [[board.radio]]
+  index = 1
+  name = "nfct@d6000"
+  # The PN7160 on i2c22: the three-radio image only (scripts/hw_bench.sh --radio three-radio).
+  # With the default DK image (two radios) `nfc radios` has no index 2 and the
+  # tool reports it as missing: set `enabled = false` here for that image.
+  # Enabled again. mimc_run_caps() states the NCI radio's caps, so `nfc radios` prints
+  # the PN7160 ready and its pairs can be planned.
+  [[board.radio]]
+  index = 2
+  name = "pn7160@28"      # the devicetree node name, as `nfc radios` prints it
+
+# A second DK is one more [[board]] block, e.g.
+# [[board]]
+# id = "dk1"
+# port = "/dev/tty.usbmodem<serial>"   # NFC_DK_PORT_DK1
+
+# Which antennas hear each other. `default = "same-board"`: radios of one board are coupled and
+# radios of different boards are not. `groups` adds coupled sets (use for a card board placed
+# on a reader board); `isolate` removes pairs that cannot hear each other.
+# dk0: the PN7160 antenna sits on the ST25R antenna, which sits on the DK's NFCT antenna, so all
+# three radios hear each other and "same-board" covers every pair. The tool runs one pair at a
+# time and sends `nfc stop` (which stops every radio of a board) to the pair's boards and to
+# every other board first, so the third radio is idle (test_one_pair_at_a_time_other_radios_idle).
+[coupling]
+default = "same-board"
+groups = []               # e.g. [["dk0/0", "dk1/0"]]
+isolate = []              # e.g. [["dk0/1", "dk0/2"]]
+
+# Optional exclusions (a pair or protocol that must not run; give the reason as a comment):
+# [[exclude]]
+# card = "dk0/1"
+# reader = "dk0/0"
+# protocols = ["Mifare Classic"]
+
+# ---- Parties that are not board radios -------------------------------------------------
+# A manual READER (a phone, a commercial reader) is operated by a person. Its capabilities
+# cannot be discovered, so `reads` lists what it can read (protocol rows as `nfc info` names
+# them); edit per phone. Run with `--manual-reader phone`: the tool emulates the fixture on a
+# card radio, prints what the operator should see and asks pass / fail / skip on stdin. Without
+# the flag these pairs are listed as "needs operator".
+[[manual_reader]]
+id = "phone"
+label = "Android phone"
+reads = ["ISO14443-3A", "NTAG/Ultralight", "ISO14443-4A", "Type 4 Tag", "Mifare DESFire",
+         "FeliCa"]
+
+# A manual CARD is a physical tag. Run with `--manual-card tag213` (or `all`): the operator puts
+# the tag on each capable board reader in turn, every reader reads it `--repeat N` times, and
+# each read is compared with the one before it (readers with each other, repeats with each
+# other; only rules with side = "cross", such as a rising counter, excuse a difference).
+# `protocol` is the row name `nfc info` prints. `reference` (optional) is a .nfc file you name:
+# the reads are compared with it as well and its keys (and only its keys) are used.
+# `uid` is a label for the operator (what the tag should report); it is not used to decide.
+# Fill it with your tag's UID as `nfc info` prints it (hex bytes with spaces); `<uid>` is a placeholder.
+[[manual_card]]
+id = "ntag213"
+protocol = "NTAG/Ultralight"
+label = "NTAG213 sticker"
+uid = "<uid>"
+# reference = "/path/to/ntag213.nfc"
+
+[[manual_card]]
+id = "st25tn01k"
+protocol = "ISO14443-3A"      # edit if `nfc info` names it differently on your radios
+label = "ST25TN01K"
+uid = "<uid>"
+
+[[manual_card]]
+id = "iso15693_a"
+protocol = "ISO15693-3"
+label = "ISO 15693 tag 1"
+uid = "<uid>"
+
+[[manual_card]]
+id = "iso15693_b"
+protocol = "ISO15693-3"
+label = "ISO 15693 tag 2"
+uid = "<uid>"
+
+[[manual_card]]
+id = "iso15693_c"
+protocol = "ISO15693-3"
+label = "ISO 15693 tag 3"
+uid = "<uid>"
+
+[[manual_card]]
+id = "desfire_ev2"
+protocol = "Mifare DESFire"
+label = "DESFire EV2 4K"
+uid = "<uid>"
+
+# ---- Write cases (needs the shell command `nfc write <name> <radio> [timeout]`) -----------
+# With --write: for each fixture below the card radio emulates a blank copy of the target (user
+# pages zeroed; NTAG21x only), the reader radio writes the fixture to it, `nfc stop` saves the
+# card back, and the saved card's data pages are compared with the fixture. If `nfc help` lists
+# no `write`, every write case is SKIP "needs nfc write". `ok` / `fail` are regexes for the
+# command's result line; align them with the command when it lands.
+[write]
+fixtures = ["ultralight/Ntag215.nfc"]
+timeout_s = 30   # a Classic 4K (215 blocks) takes about 11 s through the PN7160
+# ok = "Wr(?:ote|itten)|Write (?:ok|done|complete)"
+# fail = "Write failed|No card found|Bad |Save failed|being emulated"
